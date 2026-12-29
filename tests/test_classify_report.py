@@ -70,7 +70,8 @@ def test_report_with_alert_says_what_and_how_much(labels):
 
 def test_report_without_alert_or_without_reviews(labels):
     assert "没有哪一类突然变多" in render(week_rows(2, 20, 10, 100), labels)
-    assert "评论太少，不判断" in render(week_rows(2, 5, 1, 100), labels)
+    few = render(week_rows(2, 5, 1, 100), labels)
+    assert "评论太少，不判断" in few and "这不等于没有问题" in few and "没有报警。" not in few
     assert "这一周没有抓到评论" in render(week_rows(0, 0, 1, 100), labels)
 
 

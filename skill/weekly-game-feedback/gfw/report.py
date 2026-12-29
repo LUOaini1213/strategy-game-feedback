@@ -54,6 +54,8 @@ def actions(s: dict, names: dict, checks: dict) -> str:
     v = s["volume"]
     first = [f"- **评论总数突然变多**：这一周 {s['n']} 条，前几周平均每周 {v['usual']:.1f} 条。多半出了一件大家都在说的事，"
              "今天先把这一周的原文全部读一遍，再看下面哪几类最多。"] if v["alert"] else []
+    if not up and not first and all(it["reason"] == "评论太少" for it in s["items"]):
+        return f"评论太少，看不出有没有突然变多，**这不等于没有问题**。这一周只有 {s['n']} 条，直接把原文读一遍最快。"
     if not up and not first:
         return "没有报警。按平时的节奏处理，不用因为这份报告临时加人。"
     return "\n".join(first + [f"- **{names[it['label']]}**：这一周 {it['k']} 条，占 {pct(it['share'])}，{times(it['ratio'])}"
