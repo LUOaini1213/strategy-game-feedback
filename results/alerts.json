@@ -32,9 +32,20 @@
     }
    ],
    "real_weeks_with_alert": 1,
+   "real_weeks_by_rule": {
+    "ours": 1,
+    "two_sigma": 1,
+    "two_sigma_guarded": 1
+   },
    "reports_simulated": 1000,
    "false_alarm_per_report": 0.018,
    "two_sigma_false_alarm_per_report": 0.738,
+   "two_sigma_guarded_false_alarm_per_report": 0.298,
+   "by_day": {
+    "ours": 0.347,
+    "two_sigma": 0.857,
+    "two_sigma_guarded": 0.583
+   },
    "false_alarm_by_label": {
     "pay_balance": 0.004,
     "stability": 0.002,
@@ -113,9 +124,20 @@
     }
    ],
    "real_weeks_with_alert": 3,
+   "real_weeks_by_rule": {
+    "ours": 3,
+    "two_sigma": 2,
+    "two_sigma_guarded": 2
+   },
    "reports_simulated": 3000,
    "false_alarm_per_report": 0.037,
    "two_sigma_false_alarm_per_report": 0.5593333333,
+   "two_sigma_guarded_false_alarm_per_report": 0.2023333333,
+   "by_day": {
+    "ours": 0.1536666667,
+    "two_sigma": 0.6143333333,
+    "two_sigma_guarded": 0.3056666667
+   },
    "false_alarm_by_label": {
     "pay_balance": 0.0063333333,
     "stability": 0.0056666667,
@@ -197,9 +219,20 @@
     }
    ],
    "real_weeks_with_alert": 1,
+   "real_weeks_by_rule": {
+    "ours": 1,
+    "two_sigma": 12,
+    "two_sigma_guarded": 7
+   },
    "reports_simulated": 19000,
    "false_alarm_per_report": 0.0277368421,
    "two_sigma_false_alarm_per_report": 0.5575789474,
+   "two_sigma_guarded_false_alarm_per_report": 0.2344736842,
+   "by_day": {
+    "ours": 0.0366842105,
+    "two_sigma": 0.5431578947,
+    "two_sigma_guarded": 0.2437368421
+   },
    "false_alarm_by_label": {
     "pay_balance": 0.0047894737,
     "stability": 0.0021578947,
@@ -269,9 +302,20 @@
     }
    ],
    "real_weeks_with_alert": 1,
+   "real_weeks_by_rule": {
+    "ours": 1,
+    "two_sigma": 2,
+    "two_sigma_guarded": 2
+   },
    "reports_simulated": 5000,
    "false_alarm_per_report": 0.0292,
    "two_sigma_false_alarm_per_report": 0.4418,
+   "two_sigma_guarded_false_alarm_per_report": 0.2026,
+   "by_day": {
+    "ours": 0.1828,
+    "two_sigma": 0.443,
+    "two_sigma_guarded": 0.263
+   },
    "false_alarm_by_label": {
     "pay_balance": 0.0026,
     "stability": 0.0056,
@@ -337,9 +381,20 @@
    "median_per_week": 2.0,
    "real_alerts": [],
    "real_weeks_with_alert": 0,
+   "real_weeks_by_rule": {
+    "ours": 0,
+    "two_sigma": 0,
+    "two_sigma_guarded": 0
+   },
    "reports_simulated": 1000,
    "false_alarm_per_report": 0.015,
    "two_sigma_false_alarm_per_report": 0.0,
+   "two_sigma_guarded_false_alarm_per_report": 0.0,
+   "by_day": {
+    "ours": 0.182,
+    "two_sigma": 0.0,
+    "two_sigma_guarded": 0.0
+   },
    "false_alarm_by_label": {
     "pay_balance": 0.009,
     "stability": 0.001,
@@ -416,9 +471,20 @@
    "median_per_week": 7.0,
    "real_alerts": [],
    "real_weeks_with_alert": 0,
+   "real_weeks_by_rule": {
+    "ours": 0,
+    "two_sigma": 9,
+    "two_sigma_guarded": 3
+   },
    "reports_simulated": 11000,
    "false_alarm_per_report": 0.018,
    "two_sigma_false_alarm_per_report": 0.5860909091,
+   "two_sigma_guarded_false_alarm_per_report": 0.1234545455,
+   "by_day": {
+    "ours": 0.0266363636,
+    "two_sigma": 0.5846363636,
+    "two_sigma_guarded": 0.137
+   },
    "false_alarm_by_label": {
     "pay_balance": 0.0038181818,
     "stability": 0.0030909091,
@@ -491,9 +557,20 @@
     }
    ],
    "real_weeks_with_alert": 1,
+   "real_weeks_by_rule": {
+    "ours": 1,
+    "two_sigma": 5,
+    "two_sigma_guarded": 3
+   },
    "reports_simulated": 6000,
    "false_alarm_per_report": 0.034,
    "two_sigma_false_alarm_per_report": 0.6286666667,
+   "two_sigma_guarded_false_alarm_per_report": 0.3826666667,
+   "by_day": {
+    "ours": 0.0321666667,
+    "two_sigma": 0.6541666667,
+    "two_sigma_guarded": 0.4013333333
+   },
    "false_alarm_by_label": {
     "pay_balance": 0.0056666667,
     "stability": 0.0071666667,
@@ -556,9 +633,20 @@
    "median_per_week": 7.0,
    "real_alerts": [],
    "real_weeks_with_alert": 0,
+   "real_weeks_by_rule": {
+    "ours": 0,
+    "two_sigma": 0,
+    "two_sigma_guarded": 0
+   },
    "reports_simulated": 1000,
    "false_alarm_per_report": 0.011,
    "two_sigma_false_alarm_per_report": 0.0,
+   "two_sigma_guarded_false_alarm_per_report": 0.0,
+   "by_day": {
+    "ours": 0.135,
+    "two_sigma": 0.0,
+    "two_sigma_guarded": 0.0
+   },
    "false_alarm_by_label": {
     "pay_balance": 0.005,
     "stability": 0.002,
@@ -687,6 +775,98 @@
    "usual_share": 0.1,
    "found": 0.9955,
    "false_alarm_one_label": 0.00075
+  },
+  {
+   "per_week": 150,
+   "usual_share": 0.2,
+   "found": 1.0,
+   "false_alarm_one_label": 0.0
+  }
+ ],
+ "volume_guarded": [
+  {
+   "per_week": 10,
+   "usual_share": 0.05,
+   "found": 0.18075,
+   "false_alarm_one_label": 0.0115
+  },
+  {
+   "per_week": 10,
+   "usual_share": 0.1,
+   "found": 0.49975,
+   "false_alarm_one_label": 0.046
+  },
+  {
+   "per_week": 10,
+   "usual_share": 0.2,
+   "found": 0.80425,
+   "false_alarm_one_label": 0.05925
+  },
+  {
+   "per_week": 20,
+   "usual_share": 0.05,
+   "found": 0.4845,
+   "false_alarm_one_label": 0.054
+  },
+  {
+   "per_week": 20,
+   "usual_share": 0.1,
+   "found": 0.72175,
+   "false_alarm_one_label": 0.0705
+  },
+  {
+   "per_week": 20,
+   "usual_share": 0.2,
+   "found": 0.93675,
+   "false_alarm_one_label": 0.0355
+  },
+  {
+   "per_week": 40,
+   "usual_share": 0.05,
+   "found": 0.692,
+   "false_alarm_one_label": 0.059
+  },
+  {
+   "per_week": 40,
+   "usual_share": 0.1,
+   "found": 0.89175,
+   "false_alarm_one_label": 0.044
+  },
+  {
+   "per_week": 40,
+   "usual_share": 0.2,
+   "found": 0.98775,
+   "false_alarm_one_label": 0.00525
+  },
+  {
+   "per_week": 80,
+   "usual_share": 0.05,
+   "found": 0.857,
+   "false_alarm_one_label": 0.0395
+  },
+  {
+   "per_week": 80,
+   "usual_share": 0.1,
+   "found": 0.96525,
+   "false_alarm_one_label": 0.01275
+  },
+  {
+   "per_week": 80,
+   "usual_share": 0.2,
+   "found": 0.9995,
+   "false_alarm_one_label": 0.00025
+  },
+  {
+   "per_week": 150,
+   "usual_share": 0.05,
+   "found": 0.94625,
+   "false_alarm_one_label": 0.01375
+  },
+  {
+   "per_week": 150,
+   "usual_share": 0.1,
+   "found": 0.994,
+   "false_alarm_one_label": 0.00125
   },
   {
    "per_week": 150,

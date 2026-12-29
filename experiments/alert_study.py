@@ -3,6 +3,9 @@
     python experiments/alert_study.py
 
 误报：把一个游戏里评论的日期打乱，标签跟着评论走，每周条数不变。打乱之后不存在真的变多，报出来的都是误报。
+打乱有两种。一条一条打乱，等于假设每条评论互不相干，算出来偏低；同一天的评论常在说同一件事，所以再做一种：
+同一天的评论绑在一起，整天整天地打乱。真出过事的那几天也会被整块搬到别的周，所以这个数偏高。实际情况在两者之间。
+对照有两个：平均值加两倍标准差；同一条规则再加上本项目也有的两个条件（至少 3 条、至少 2 倍），这样比才公平。
 漏报：在打乱的数据里，把某一类在某一周人为变多到原来的几倍，看能不能报出来。
 """
 import csv
@@ -35,8 +38,11 @@ class Memo:
         return self.seen[a]
 
 
-def judge(n, K, w: int, cfg, memo) -> tuple[np.ndarray, np.ndarray]:
-    """第 w 周每类要不要报警：本项目的规则、平均值加两倍标准差。"""
+RULES = ("ours", "two_sigma", "two_sigma_guarded")
+
+
+def judge(n, K, w: int, cfg, memo) -> dict[str, np.ndarray]:
+    """第 w 周每类要不要报警：本项目的规则、平均值加两倍标准差、后者再加「至少几条、至少几倍」。"""
     lo = max(0, w - cfg["weeks_before"])
     n0, K0 = int(n[lo:w].sum()), K[lo:w].sum(0)
     ours = np.array([memo(int(K[w, j]), int(n[w]), int(K0[j]), n0) for j in range(K.shape[1])])
@@ -44,7 +50,17 @@ def judge(n, K, w: int, cfg, memo) -> tuple[np.ndarray, np.ndarray]:
     shares = K[lo:w][ok] / n[lo:w][ok][:, None]
     now = K[w] / n[w]
     sig = np.array([K[w, j] > 0 and alerts.two_sigma(list(shares[:, j]), now[j]) for j in range(K.shape[1])])
-    return ours, sig
+    enough = (K[w] >= cfg["min_hits"]) & (K[w] * n0 >= cfg["min_ratio"] * K0 * n[w])
+    return {"ours": ours, "two_sigma": sig, "two_sigma_guarded": sig & enough}
+
+
+def shuffle_days(days: np.ndarray, rng) -> np.ndarray:
+    """整天整天地打乱：同一天的评论仍然挨在一起，一天一天换次序，再按时间先后填回去。返回每个位置换成原来的第几条。"""
+    names, which = np.unique(days, return_inverse=True)
+    mixed = np.concatenate([np.flatnonzero(which == d) for d in rng.permutation(len(names))])
+    out = np.empty(len(days), int)
+    out[np.argsort(which, kind="stable")] = mixed
+    return out
 
 
 def usable_weeks(n, cfg) -> list[int]:
@@ -77,27 +93,35 @@ def study(dates, L, cfg, rng) -> dict:
     n, K = counts(idx, L, weeks)
     use, memo = usable_weeks(n, cfg), Memo(cfg)
     names = [weekly.shift(first, i) for i in range(weeks)]
-    real = []
+    real, real_weeks = [], dict.fromkeys(RULES, 0)
     for w in use:
-        ours, _ = judge(n, K, w, cfg, memo)
+        said = judge(n, K, w, cfg, memo)
+        ours = said["ours"]
+        real_weeks = {x: real_weeks[x] + int(said[x].any()) for x in RULES}
         real += [{"week": names[w], "label": LABELS[j], "k": int(K[w, j]), "n": int(n[w])} for j in np.flatnonzero(ours)]
     out = {"reviews": len(dates), "weeks": weeks, "usable_weeks": len(use), "median_per_week": float(np.median(n[n > 0])),
-           "real_alerts": real, "real_weeks_with_alert": len({r["week"] for r in real})}
+           "real_alerts": real, "real_weeks_with_alert": len({r["week"] for r in real}), "real_weeks_by_rule": real_weeks}
     if not use:
         return out
-    fa = {"ours": 0, "two_sigma": 0}
+    fa, fa_days = dict.fromkeys(RULES, 0), dict.fromkeys(RULES, 0)
+    days, rng2 = np.array(dates), np.random.default_rng([SEED, len(dates)])
     fa_by_label = np.zeros(len(LABELS))
     reports = 0
     for _ in range(REPS):
         n2, K2 = counts(idx, L[rng.permutation(len(idx))], weeks)
         for w in use:
-            a, b = judge(n2, K2, w, cfg, memo)
-            fa["ours"] += bool(a.any())
-            fa["two_sigma"] += bool(b.any())
-            fa_by_label += a
+            said = judge(n2, K2, w, cfg, memo)
+            fa = {x: fa[x] + bool(said[x].any()) for x in RULES}
+            fa_by_label += said["ours"]
             reports += 1
+        n3, K3 = counts(idx, L[shuffle_days(days, rng2)], weeks)
+        for w in use:
+            said = judge(n3, K3, w, cfg, memo)
+            fa_days = {x: fa_days[x] + bool(said[x].any()) for x in RULES}
     out |= {"reports_simulated": reports, "false_alarm_per_report": fa["ours"] / reports,
             "two_sigma_false_alarm_per_report": fa["two_sigma"] / reports,
+            "two_sigma_guarded_false_alarm_per_report": fa["two_sigma_guarded"] / reports,
+            "by_day": {x: fa_days[x] / reports for x in RULES},
             "false_alarm_by_label": {x: v / reports for x, v in zip(LABELS, fa_by_label)}}
     out["power"] = {f"{m}x": power(idx, L, n, use, weeks, m, cfg, memo, rng) for m in (2, 3, 5)}
     return out
@@ -137,6 +161,21 @@ def volume_table(cfg, rng, reps: int = 4000) -> list[dict]:
     return out
 
 
+def guarded_table(cfg, rng, reps: int = 4000) -> list[dict]:
+    """「两倍标准差加两个条件」在同样的假设下能报出来多少，和 volume_table 对着看。"""
+    out, weeks = [], cfg["weeks_before"]
+    for per_week in (10, 20, 40, 80, 150):
+        for base in (0.05, 0.10, 0.20):
+            before = rng.binomial(per_week, base, (reps, weeks))
+            limit = (before / per_week).mean(1) + 2 * (before / per_week).std(1, ddof=1)
+            row = {"per_week": per_week, "usual_share": base}
+            for name, share in (("found", min(0.9, 3 * base)), ("false_alarm_one_label", base)):
+                k = rng.binomial(per_week, share, reps)
+                row[name] = float(np.mean((k / per_week > limit) & (k >= cfg["min_hits"]) & (k * weeks >= cfg["min_ratio"] * before.sum(1))))
+            out.append(row)
+    return out
+
+
 def main():
     with open(DATA / "labeled.csv", encoding="utf-8") as f:
         rows = list(csv.DictReader(f))
@@ -154,8 +193,9 @@ def main():
             out["games"][g] = {"reviews": len(sub), "median_per_week": float(np.median([w["n"] for w in per_week.values()])),
                                "real_alerts": []}
         out["games"][g]["volume"] = volume_alerts(sub, load_json(DATA / "pull_summary.json")["games"][g]["gaps"], cfg)
-        print(g, {k: v for k, v in out["games"][g].items() if k not in ("real_alerts", "power", "false_alarm_by_label")}, flush=True)
+        print(g, {k: v for k, v in out["games"][g].items() if k not in ("real_alerts", "power", "false_alarm_by_label", "volume")}, flush=True)
     out["volume"] = volume_table(cfg, rng)
+    out["volume_guarded"] = guarded_table(cfg, np.random.default_rng([SEED, 2]))
     save_json(RESULTS / "alerts.json", out)
 
 
