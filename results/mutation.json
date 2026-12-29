@@ -1,6 +1,6 @@
 {
- "planted": 59,
- "caught": 59,
+ "planted": 101,
+ "caught": 101,
  "rows": [
   {
    "file": "fetch.py",
@@ -216,7 +216,7 @@
    "file": "weekly.py",
    "bug": "多看了一周",
    "caught": true,
-   "by": "FAILED tests/test_repository.py::test_documents_match_the_results - Assertion..."
+   "by": "FAILED tests/test_experiments.py::test_the_judge_agrees_with_the_weekly_report_on_random_weeks"
   },
   {
    "file": "weekly.py",
@@ -355,6 +355,258 @@
    "bug": "之前没出现过的类写成无穷倍",
    "caught": true,
    "by": "FAILED tests/test_classify_report.py::test_report_for_a_problem_never_seen_before"
+  },
+  {
+   "file": "alerts.py",
+   "bug": "前几周太少也判断",
+   "caught": true,
+   "by": "FAILED tests/test_classify_report.py::test_report_says_when_the_total_jumps_even_if_shares_cannot_be_judged"
+  },
+  {
+   "file": "alerts.py",
+   "bug": "两倍标准差写成一倍",
+   "caught": true,
+   "by": "FAILED tests/test_stats_alerts_weekly.py::test_two_sigma_rule - assert (True ..."
+  },
+  {
+   "file": "alerts.py",
+   "bug": "总数不到 10 条也报",
+   "caught": true,
+   "by": "FAILED tests/test_experiments.py::test_volume_alerts_count_empty_weeks_too - ..."
+  },
+  {
+   "file": "stats.py",
+   "bug": "95% 区间写成 90%",
+   "caught": true,
+   "by": "FAILED tests/test_stats_alerts_weekly.py::test_the_interval_really_is_95_percent"
+  },
+  {
+   "file": "stats.py",
+   "bug": "重抽样写成不放回",
+   "caught": true,
+   "by": "FAILED tests/test_stats_alerts_weekly.py::test_boot_covers_the_mean_and_repeats"
+  },
+  {
+   "file": "stats.py",
+   "bug": "查全率算成查准率",
+   "caught": true,
+   "by": "FAILED tests/test_stats_alerts_weekly.py::test_recall_and_precision_are_not_mixed_up"
+  },
+  {
+   "file": "stats.py",
+   "bug": "微平均漏算误打",
+   "caught": true,
+   "by": "FAILED tests/test_experiments.py::test_score_by_hand - assert (0.5 == 0.5 ± 5..."
+  },
+  {
+   "file": "evidence.py",
+   "bug": "一个字也算依据",
+   "caught": true,
+   "by": "FAILED tests/test_text_evidence_rules.py::test_evidence_must_be_the_reviewers_own_words[\\u9000-made_up]"
+  },
+  {
+   "file": "llm.py",
+   "bug": "编造的不重问",
+   "caught": true,
+   "by": "FAILED tests/test_llm.py::test_made_up_quote_is_asked_again_then_dropped - as..."
+  },
+  {
+   "file": "llm.py",
+   "bug": "温度写成 1",
+   "caught": true,
+   "by": "FAILED tests/test_llm.py::test_what_is_sent_to_the_local_model - assert (1 == 0)"
+  },
+  {
+   "file": "llm.py",
+   "bug": "重答的结果没用上",
+   "caught": true,
+   "by": "FAILED tests/test_llm.py::test_second_try_can_fix_the_quote - AssertionError:..."
+  },
+  {
+   "file": "llm.py",
+   "bug": "标题没给模型看",
+   "caught": true,
+   "by": "FAILED tests/test_llm.py::test_title_and_text_are_both_shown_to_the_model - A..."
+  },
+  {
+   "file": "rules.py",
+   "bug": "不管几星都算数的说法没起作用",
+   "caught": true,
+   "by": "FAILED tests/test_make_report.py::test_default_is_the_last_complete_week_with_every_review_counted"
+  },
+  {
+   "file": "report.py",
+   "bug": "周报里写的规则和实际不一样",
+   "caught": true,
+   "by": "FAILED tests/test_repository.py::test_documents_match_the_results - Assertion..."
+  },
+  {
+   "file": "report.py",
+   "bug": "说不准的类没有标出来",
+   "caught": true,
+   "by": "FAILED tests/test_classify_report.py::test_report_with_alert_says_what_and_how_much"
+  },
+  {
+   "file": "report.py",
+   "bug": "前几周缺页不提醒",
+   "caught": true,
+   "by": "FAILED tests/test_classify_report.py::test_missing_pages_are_mentioned_only_when_they_touch_these_weeks"
+  },
+  {
+   "file": "weekly.py",
+   "bug": "没提到问题的条数算了所有周",
+   "caught": true,
+   "by": "FAILED tests/test_repository.py::test_documents_match_the_results - Assertion..."
+  },
+  {
+   "file": "make_report.py",
+   "bug": "例子没有先挑报警的类",
+   "caught": true,
+   "by": "FAILED tests/test_make_report.py::test_examples_start_with_the_alerting_type"
+  },
+  {
+   "file": "make_report.py",
+   "bug": "这一周的评论没有算进来",
+   "caught": true,
+   "by": "FAILED tests/test_make_report.py::test_default_is_the_last_complete_week_with_every_review_counted"
+  },
+  {
+   "file": "make_report.py",
+   "bug": "默认用了还没过完的一周",
+   "caught": true,
+   "by": "FAILED tests/test_make_report.py::test_default_is_the_last_complete_week_with_every_review_counted"
+  },
+  {
+   "file": "make_report.py",
+   "bug": "说了不要原文还是带出原文",
+   "caught": true,
+   "by": "FAILED tests/test_make_report.py::test_no_quotes_leaves_every_review_out - As..."
+  },
+  {
+   "file": "evaluate.py",
+   "bug": "编造率把重答也算进去",
+   "caught": true,
+   "by": "FAILED tests/test_experiments.py::test_made_up_rate_counts_first_answers_only"
+  },
+  {
+   "file": "evaluate.py",
+   "bug": "编造率除以评论数",
+   "caught": true,
+   "by": "FAILED tests/test_experiments.py::test_made_up_rate_counts_first_answers_only"
+  },
+  {
+   "file": "alert_study.py",
+   "bug": "打乱没有真的打乱",
+   "caught": true,
+   "by": "FAILED tests/test_experiments.py::test_shuffled_dates_rarely_alarm_and_a_real_jump_does"
+  },
+  {
+   "file": "alert_study.py",
+   "bug": "报警研究用的规则和周报不一样",
+   "caught": true,
+   "by": "FAILED tests/test_experiments.py::test_the_study_passes_the_four_numbers_on_unchanged"
+  },
+  {
+   "file": "score_author.py",
+   "bug": "拿标准答案当成作者的答案",
+   "caught": true,
+   "by": "FAILED tests/test_experiments.py::test_methods_are_scored_against_the_author_not_the_reference"
+  },
+  {
+   "file": "rerun_check.py",
+   "bug": "重做的抽样混进了前面的评论",
+   "caught": true,
+   "by": "FAILED tests/test_experiments.py::test_rerun_sample_comes_only_from_the_later_part"
+  },
+  {
+   "file": "make_sample.py",
+   "bug": "没有随机抽",
+   "caught": true,
+   "by": "FAILED tests/test_experiments.py::test_sampling_is_random_not_the_first_few"
+  },
+  {
+   "file": "facts.py",
+   "bug": "条数太少的类没有标成要人看",
+   "caught": true,
+   "by": "FAILED tests/test_repository.py::test_documents_match_the_results - Assertion..."
+  },
+  {
+   "file": "build_docs.py",
+   "bug": "模板里名字写错也不报错",
+   "caught": true,
+   "by": "FAILED tests/test_experiments.py::test_unknown_placeholder_in_a_document_is_an_error"
+  },
+  {
+   "file": "recheck.py",
+   "bug": "另算一遍对不上也说通过",
+   "caught": true,
+   "by": "FAILED tests/test_experiments.py::test_the_second_calculation_complains_when_a_saved_number_is_wrong"
+  },
+  {
+   "file": "stats.py",
+   "bug": "按组重抽样没有抽",
+   "caught": true,
+   "by": "FAILED tests/test_stats_alerts_weekly.py::test_group_resampling_takes_whole_groups"
+  },
+  {
+   "file": "stats.py",
+   "bug": "按组重抽样又变回一条一条",
+   "caught": true,
+   "by": "FAILED tests/test_stats_alerts_weekly.py::test_group_resampling_takes_whole_groups"
+  },
+  {
+   "file": "evidence.py",
+   "bug": "只抄一个字的算成改了字",
+   "caught": true,
+   "by": "FAILED tests/test_text_evidence_rules.py::test_failed_quotes_are_sorted_by_what_went_wrong[-too_short]"
+  },
+  {
+   "file": "alert_study.py",
+   "bug": "公平对照漏了最少条数",
+   "caught": true,
+   "by": "FAILED tests/test_experiments.py::test_fair_control_adds_the_same_count_and_ratio"
+  },
+  {
+   "file": "alert_study.py",
+   "bug": "公平对照没有加条件",
+   "caught": true,
+   "by": "FAILED tests/test_experiments.py::test_fair_control_adds_the_same_count_and_ratio"
+  },
+  {
+   "file": "alert_study.py",
+   "bug": "整天打乱没有打乱",
+   "caught": true,
+   "by": "FAILED tests/test_experiments.py::test_day_shuffle_keeps_each_day_together - ..."
+  },
+  {
+   "file": "alert_study.py",
+   "bug": "整天打乱变成一条一条打乱",
+   "caught": true,
+   "by": "FAILED tests/test_experiments.py::test_day_shuffle_keeps_each_day_together - ..."
+  },
+  {
+   "file": "relabel_check.py",
+   "bug": "重标的答案没有用上",
+   "caught": true,
+   "by": "FAILED tests/test_experiments.py::test_relabelled_sixty_are_compared_with_both_answers"
+  },
+  {
+   "file": "evaluate.py",
+   "bug": "更强的关键词对照写成了两版都要命中",
+   "caught": true,
+   "by": "FAILED tests/test_experiments.py::test_extra_controls_match_a_second_calculation"
+  },
+  {
+   "file": "evaluate.py",
+   "bug": "「不算小类」把小类也算进去了",
+   "caught": true,
+   "by": "FAILED tests/test_experiments.py::test_extra_controls_match_a_second_calculation"
+  },
+  {
+   "file": "train_small.py",
+   "bug": "小分类器方向反了",
+   "caught": true,
+   "by": "FAILED tests/test_experiments.py::test_small_trained_classifier_learns_an_easy_case"
   }
  ]
 }

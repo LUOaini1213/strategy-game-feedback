@@ -6,6 +6,7 @@
 每次把整个仓库复制到临时文件夹里改，不动原文件。
 """
 import json
+import os
 import shutil
 import subprocess
 import sys
@@ -80,7 +81,7 @@ BUGS = [
     ("experiments/alert_study.py", "lo = max(0, w - cfg[\"weeks_before\"])\n    n0, K0", "lo = max(0, w - cfg[\"weeks_before\"] - 3)\n    n0, K0", "报警研究里多看了三周"),
     ("experiments/alert_study.py", "extra = (target - base[j]) / (1 - base[j])", "extra = 0", "人为加的问题没有加上"),
     (G + "report.py", "math.isinf(ratio)", "False", "之前没出现过的类写成无穷倍"),
-    # 复核时补的：头 31 处里，原来的测试漏掉 15 处
+    # 复核时补的：头 31 处里，原来的测试漏掉 16 处
     (G + "alerts.py", 'n_before < cfg["min_before"]', "n_before < 0", "前几周太少也判断"),
     (G + "alerts.py", "return share_now > mean + 2 * sd", "return share_now > mean + sd", "两倍标准差写成一倍"),
     (G + "alerts.py", 'n_now >= cfg["volume_min_now"] and', "", "总数不到 10 条也报"),
@@ -122,18 +123,20 @@ BUGS = [
     ("experiments/alert_study.py", "out[np.argsort(which, kind=\"stable\")] = mixed", "out[:] = rng.permutation(len(days))", "整天打乱变成一条一条打乱"),
     ("experiments/relabel_check.py", 'score(keys, again, m)["macro_f1"], "gap": diff(keys, again, r, m)', 'score(keys, g, m)["macro_f1"], "gap": diff(keys, g, r, m)', "重标的答案没有用上"),
     ("experiments/evaluate.py", "both = {k: v1[k] | v2[k] for k in keys}", "both = {k: v1[k] & v2[k] for k in keys}", "更强的关键词对照写成了两版都要命中"),
+    ("experiments/evaluate.py", 'if G[:, j].sum() >= 10]', "if G[:, j].sum() >= 1]", "「不算小类」把小类也算进去了"),
     ("experiments/train_small.py", "p = 1 / (1 + np.exp(", "p = 1 / (1 + np.exp(-", "小分类器方向反了"),
 ]
 
 
 def run(folder: Path) -> tuple[bool, str]:
     p = subprocess.run([sys.executable, "-m", "pytest", "-x"], cwd=folder, capture_output=True, text=True,
-                       encoding="utf-8", errors="replace")
+                       encoding="utf-8", errors="replace", env={**os.environ, "PYTHONUTF8": "1"})
     fails = [x for x in p.stdout.splitlines() if x.startswith("FAILED") or x.startswith("ERROR")]
     return p.returncode == 0, (fails[0][:110] if fails else "")
 
 
 def main():
+    sys.stdout.reconfigure(encoding="utf-8", errors="replace")      # Windows 上写进文件时默认不是 UTF-8，会半路报错
     lo, hi = (int(x) for x in sys.argv[2:4]) if sys.argv[1:2] == ["--part"] else (0, len(BUGS))
     path_out = ROOT / "results" / "mutation.json"
     before = json.loads(path_out.read_text(encoding="utf-8"))["rows"][:lo] if lo else []

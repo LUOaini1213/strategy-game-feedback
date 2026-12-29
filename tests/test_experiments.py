@@ -271,6 +271,25 @@ def test_relabelled_sixty_are_compared_with_both_answers(tmp_path):
         relabel_check.read(p, {"1": "1"})
 
 
+def test_extra_controls_match_a_second_calculation(monkeypatch):
+    monkeypatch.setattr(evaluate.stats, "boot", lambda f, n, **k: (0.0, 0.0))                  # 只核对点数，不等重抽样
+    monkeypatch.setattr(evaluate.stats, "boot_groups", lambda f, groups, **k: (0.0, 0.0))
+    g, r, m = evaluate.gold("test"), evaluate.rules("v2"), evaluate.model("test", "qwen3.5-4b__v3")
+    x, v1 = evaluate.extra_checks("test", sorted(g), g, r, m), evaluate.rules("v1")
+
+    def average(pred, labels=evaluate.LABELS):
+        have = [float(v) for v in recheck.f1_scores(g, pred, labels).values() if v is not None]
+        return sum(have) / len(have)
+
+    big = [t for t in evaluate.LABELS if sum(t in v for v in g.values()) >= 10]
+    union = {k: v1[k] | r[k] for k in g}
+    assert x["more_rules"]["macro_f1"] == pytest.approx(average(union))
+    assert x["model_vs_more_rules"]["diff"] == pytest.approx(average(m) - average(union))
+    assert x["big_labels"]["n"] == len(big) == 6 and x["big_labels"]["model"] == pytest.approx(average(m, big))
+    assert x["big_labels"]["diff"] == pytest.approx(average(m, big) - average(r, big))
+    assert x["by_week"]["diff"] == pytest.approx(average(m) - average(r)) and x["by_week"]["groups"] == 136
+
+
 def test_small_trained_classifier_learns_an_easy_case():
     yes, no = ["一直閃退", "又閃退了", "閃退不能玩", "打開就閃退"], ["很好玩", "畫面好看", "很喜歡", "推薦給朋友", "好玩推薦"]
     bags = [train_small.pieces(x) for x in yes + no]
