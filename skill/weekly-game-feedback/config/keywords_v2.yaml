@@ -1,0 +1,47 @@
+# 第二版关键词：看过调试段的错例之后改的。改动思路：
+#  1. 补上玩家常用的叫法（吃相难看、课长、韭菜、死要钱、工作室、伺服器、赔偿、开不起来），包括台湾和香港的说法。
+#  2. 去掉光提到、不算抱怨的词（赛季、玩法、活动、复杂、平衡、礼包），改成带抱怨意思的搭配。
+#  3. 五星评论只认 strong 里的说法，因为五星评论里提到「课金」「玩法」多半是在夸。
+# 中文写简体（程序会先转简体）；re: 开头和 strong 里的是正则。
+max_stars: 4
+skip_all: [不用课金, 不课金也, 无课也能, 无课也可以, 不氪金也, 不花钱也, 微课也能, 小课也能, 平衡很好, 平衡不错, "don't have to spend", "no need to spend", "without spending", "not pay to win", "isn't pay to win", "not p2w"]
+labels:
+  pay_balance:
+    zh: [氪金, 课金, 充值才, 充钱, 砸钱, 烧钱, 花钱, 花大钱, 抽卡, 太贵, 坑钱, 坑杀, 骗钱, 诈财, 抢钱, 捞钱, 死要钱, 只想赚钱, 只想赚, 只会赚钱, 贪, 吃相, 吃像, 韭菜, 韮菜, 课长, 课佬, 课金佬, 货金, 大课, 重课, 无课, 微课, 小课, 嗑钱, 嗑金, 台币玩家, 暗改, 不平衡, 失衡, 数值崩, 锁卡, 保底, 吸血, "re:平衡.{0,8}(差|烂|没有|破坏|崩|问题)", "re:(没有|毫无|完全没|破坏了?).{0,2}平衡", "re:(机率|概率|爆率|掉率).{0,8}(低|小|假|不|暗|调|降|高)", "re:(低|假|不透明|降低).{0,6}(机率|概率|爆率)", "re:(抽|出)(不到|唔到|不出|了.{1,8}没)", "re:(难抽|难出|歪卡)", "re:(礼包|月卡|金珠|宝石|元宝|钻石).{0,10}(贵|少|坑|不够|没用|不值|逼|一堆|太多)", "re:(买|推|出|卖).{0,3}礼包", "re:(太强|过强|太弱|超模|无脑|削弱|改弱|改烂)", "re:投入.{0,8}(金钱|钱)", "re:强迫.{0,3}(课|消费|储值)", "re:改.{0,3}(数据|数值)"]
+    en: ["pay[ -]?(to|2)[ -]?(win|play|progress)", "p2w", "p2p", "(money|cash)[ -]?(grab|hungry|pit|sink)", "expensive", "overpriced", "spend(ing|ers?)?", "spent", "whales?", "greed(y)?", "drop rates?", "unbalanced", "balance", "pay ?wall", "wallets?", "costs? (too|so|a lot|hundreds|thousands)", "thousands of dollars", "hundreds of dollars", "microtransactions?", "free to play", "f2p", "packs?", "scarcity", "nerf(ed)?", "money"]
+    strong: ["机率.{0,3}(超级|超|很|太|极)?低", "太难抽", "pay ?to ?win", "p2w"]
+    skip: [别花钱, 花钱买外挂]
+  stability:
+    zh: [卡顿, 很卡, 太卡, 超卡, 好卡, 卡死, 卡住, 卡爆, 当机, 死机, 当掉, 黑屏, 黑画面, 白屏, 发热, 发烫, 过热, 耗电, 吃电, 断线, 掉线, 断网, 延迟, 载入, 加载, 进不去, 进不了, 开不了, 打不开, 开不起来, 不能开启, 无法开启, 不可开, 跳出, 伺服器, 服务器, 停机, 维修, 维护, 优化, 漏洞, 异常, 报错, 无法连, 连不上, 连线, lag, bug, server, 不能玩, 玩不了, 玩唔到, 没反应, 点不动, 死ser, 关服, "re:(显示|出现).{0,8}(错|无效|失败)", "re:更新.{0,8}(玩不|开不|进不|不能|无法|坏)"]
+    en: ["crash(es|ed|ing|y)?", "lag(s|gy|ging)?", "freez(e|es|ing)", "froze", "glitch(es|y|ed)?", "bugs?", "buggy", "black screen", "loading", "disconnect(s|ed|ing)?", "(won'?t|doesn'?t|can'?t|cannot|not) (open|load|launch|start|play|work|working)", "overheat(s|ing)?", "server(s)? (down|issues?|errors?|problems?)", "connection", "kick(s|ed)? me out", "stuck", "unplayable", "maintenance", "optimi[sz](e|ed|ation)", "error"]
+    strong: ["闪退", "闪崩", "一直.{0,4}(断线|当机|跳出)", "crash(es|ed|ing)"]
+    skip: [专属客服资格]
+  account:
+    zh: [验证码, 盗号, 被盗, 找回, 注销, 绑定, 禁言, "re:(登入|登录|登陆|登).{0,6}(不|唔|无法|失败|坏|异常)", "re:(不能|无法|未能|没办法|不给|唔).{0,4}(登入|登录|登陆|上线)", "re:(帐号|账号|帐户|账户|角色).{0,12}(消失|不见|被|没了|遗失|丢|删|找不|异常|无法)", "re:(被|乱|误|随便).{0,3}(封号|封锁|停权|禁|锁)", 封号, 停权, 尚未上线, 不支援该地区, 所在地区, 所属区域]
+    en: ["log(ged|ging)? ?(in|out)", "sign(ed|ing)? in", "(my|old|lost|original|new) accounts?", "banned", "ban(s)?", "suspended", "muted", "verification", "bind", "recover(y)?", "lost (all|everything|my)", "censor(ship|ed|ing)?", "delete my account"]
+    strong: ["(帐号|账号).{0,8}(消失|不见|被盗)", "不支援该地区", "无法登入"]
+  purchase:
+    zh: [退款, 退费, 退钱, 没到账, 未到账, 没入帐, 扣款, 重复扣, 多扣, 储值失败, 盗刷, "re:(买|储值|付费|付款|课金|充值).{0,20}(没有?|未|冇)(收到|到|给|拿到|入)", "re:没有?(收到|给).{0,10}(东西|商品|奖励|道具|元宝|金珠|宝石|礼包)"]
+    en: ["refund(s|ed|ing)?", "(double|triple|over)?charg(ed|es|ing)", "never (received|got)", "(didn'?t|did not|not) (receive|get) (what|my|the|it)", "billed", "purchas(e|es|ed|ing)", "unauthorized"]
+    strong: ["退款", "refund"]
+  support:
+    zh: [客服, 不回复, 不处理, 不理, 申诉, 补偿, 赔偿, 赔偿金, 补得, 施舍, 罐头, 官方语, 敷衍, 应付, 不重视, 不作为, 无作为, 没人处理, 没有人处理, 反映, 反应好几次, "re:回报.{0,4}没", 乞丐, 诚意, 态度, 打发, 诉求, 意见, 营运差, 营运太差, 营运烂, 管理差, "re:官方.{0,8}(不|没|冷淡|摆烂|装死|摆|敷)", "re:(del|删).{0,3}(留言|评论|评价)", "re:处理.{0,6}(差|慢|烂|不|能力)"]
+    en: ["customer (service|support|care)", "support", "no (response|reply|answer|help)", "(never|don'?t|doesn'?t|didn'?t|won'?t) (respond|reply|answer|care|listen|help)", "compensat(e|ed|ion)", "ticket", "developers? (don'?t|doesn'?t|never|ignore)", "automated", "reached out", "contact(ed)?"]
+    strong: ["客服.{0,8}(不|没|烂|差|慢|摆)", "不重视", "customer (service|support)"]
+  matchmaking:
+    zh: [匹配, 配对, 分区, 合区, 合服, 转区, 转服, 移服, 转盟, 鬼服, 死服, 均弱, 大恰细, 大欺小, 以大欺小, "re:赛季.{0,6}(太长|太短|太久|重置|重设|归零|清空|重来)", "re:(拆|硬拆|打散).{0,8}(盟|同盟)", "re:(新区|老区|旧区|区|服).{0,6}(没人|人太少|太少人)", "re:(实力|等级|战力).{0,4}(差距|悬殊|差太多|碾压)", "re:高等级?.{0,4}打", 剧本杀时间, 老玩家打新]
+    en: ["match ?making", "(mis)?matched", "match ?ups?", "server merge", "merg(e|ed|ing)", "seasons?", "kvk", "dead (server|kingdom|game)s?", "migrat(e|ion|ing)", "(change|switch|leave|stuck in) (kingdom|server)s?", "stuck in kingdom", "way stronger", "too strong", "higher level", "stronger players?"]
+  content:
+    zh: [无聊, 枯燥, 乏味, 沉闷, 太肝, 很肝, 爆肝, 好肝, 花时间, 耗时, 浪费时间, 浪费生命, 换皮, 沉没成本, 千篇一律, 没新意, 没有新意, 冇满足感, 不好玩, 唔好玩, 越改越烂, 限制太多, 体力, 行军令, "re:(广告|宣传).{0,8}(不符|骗|假|不一样|不同|唔同)", "re:(时间|大量时间).{0,6}(太|很|投入|成本)", "re:投入.{0,4}时间", "re:活动.{0,8}(烂|差|少|无聊|没|不|花|重复)", "re:(烂|差|少).{0,3}活动", "re:(希望|建议|可以|可否|可不可以|想要|期待).{0,12}(增加|加入|新增|改成|改为|取消|去掉|开放|调整|多一点|出)", "re:玩法.{0,6}(单一|单调|重复|无聊|旧|少|差|烂)", "re:重复.{0,4}(玩|做|操作|性)", 自动铺路, 自动战斗]
+    en: ["bor(ing|ed)", "repetitive", "grind(y|ing)?", "time[ -]?consuming", "wast(e|ing) (of |your |my )?time", "too (long|much time|slow)", "takes? (forever|so long|too long|a lot of time|years|months)", "(false|misleading|fake) (advertis(ing|ement|ements)|ads?)", "false advertis\\w*", "(ads?|advertis\\w+).{0,40}(not|nothing|different|lie|false|fake|mislead\\w*)", "(not|nothing) (like|as) (the )?(ad|ads|advertised|advertisement)", "nothing like", "i wish", "(should|could|please|pls) (add|make|bring|fix|give|change)", "would be (nice|better|great|cool)", "need(s)? more", "suggest(ion|ions)?", "tedious"]
+    strong: ["i wish (they|you|there)", "(false|misleading|fake) (advertis\\w+|ads?)"]
+  onboarding_ui:
+    zh: [看不懂, 不会玩, 唔识玩, 搞不懂, 字太小, 字体太小, 字很小, 字体, 介面, 界面, 横屏, 直式, 误触, 难操作, 按不到, 点不到, 看不清, 眼睛, "re:(教程|教学|引导|说明).{0,8}(不|太|没|烂|差|少|长|乱)", "re:(太|很|过于|有点)复杂", "re:操作.{0,5}(难|不|烂|差|繁|麻烦|复杂)", "re:新手.{0,6}(不懂|不会|看不|难懂|唔识|不知)"]
+    en: ["tutorial", "confus(ing|ed)", "complicated", "interface", "ui", "hard to (understand|follow|navigate|read|learn)", "don'?t (understand|know (how|what))", "controls", "learning curve", "text is too small", "cluttered", "overwhelm(ing|ed)", "navigate"]
+  translation:
+    zh: ["re:(翻译|语言|中文|英文|国语|粤语|配音|简体|繁体).{0,8}(没|不|错|烂|差|怪|冇|唔|希望|增加)", "re:(没有|希望有|希望出|冇|增加|加入).{0,5}(中文|繁体|简体|国语|粤语|配音)", 翻译]
+    en: ["translat(e|es|ed|ion|ions|or|ing)", "(in|no|add|other) (english|chinese|spanish|arabic|french|german|language)", "language"]
+  cheating_env:
+    zh: [外挂, 开挂, 挂机程式, 脚本, 机器人, 工作室, 小号, 分身, 多开, 作弊, 骂人, 靠北, 排挤, 霸凌, 恶霸, 骚扰, 内奸, 卧底, 私下交易, 卖号, "re:(玩家|盟友|聊天|世界频道).{0,6}(素质|没品|骂|嘴臭|诈骗)", "re:不抓.{0,3}(外|脚|机)"]
+    en: ["cheat(s|er|ers|ing)?", "hack(s|er|ers|ing|ed)", "bots?", "scammers?", "toxic", "harass(ment|ing|ed)?", "bull(y|ying|ies|ied)", "farm accounts?", "racis(t|m)", "perverts?", "sexual\\w*", "predators?", "power trip", "tyran(t|ts|ny|nical)", "rude", "reporting", "multi(ple)? accounts?", "spam(mers?|ming)?"]
+    strong: ["外挂.{0,4}(不抓|横行|一堆|很多|太多)", "工作室", "pervert"]

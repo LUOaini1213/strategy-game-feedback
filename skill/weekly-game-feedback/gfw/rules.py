@@ -10,9 +10,10 @@ from .text import full_text, normalise
 
 
 class KeywordRules:
-    """每一类有三组词：zh 直接找（re: 开头的是正则，要写简体），en 按整词找，skip 是「看着像、其实不是」的说法，先从原文里挖掉。
+    """每一类有几组词：zh 直接找（re: 开头的是正则，要写简体），en 按整词找，skip 是「看着像、其实不是」的说法，先从原文里挖掉。
 
-    max_stars：星级高于它的评论，这一类不打标签（五星评论里提到花钱，多半是在夸）。
+    max_stars：星级高于它的评论，zh 和 en 不算数（五星评论里提到花钱，多半是在夸）。
+    strong 是不管几星都算数的说法，比如「闪退」「客服不理」。
     """
 
     def __init__(self, path):
@@ -23,7 +24,8 @@ class KeywordRules:
         for name, spec in raw["labels"].items():
             zh = [re.compile(x[3:] if x.startswith("re:") else re.escape(normalise(x))) for x in spec.get("zh", [])]
             en = [re.compile(rf"(?<![a-z]){x}(?![a-z])") for x in spec.get("en", [])]
-            self.labels[name] = {"find": zh + en, "skip": [normalise(x) for x in spec.get("skip", [])],
+            strong = [re.compile(x) for x in spec.get("strong", [])]
+            self.labels[name] = {"find": zh + en, "strong": strong, "skip": [normalise(x) for x in spec.get("skip", [])],
                                  "max_stars": spec.get("max_stars", self.default_max_stars)}
 
     def classify(self, review: dict) -> dict[str, str]:
@@ -33,12 +35,11 @@ class KeywordRules:
             text = text.replace(s, " ")
         out = {}
         for name, spec in self.labels.items():
-            if review.get("stars", 1) > spec["max_stars"]:
-                continue
+            low = review.get("stars", 1) <= spec["max_stars"]
             t = text
             for s in spec["skip"]:
                 t = t.replace(s, " ")
-            for pat in spec["find"]:
+            for pat in spec["strong"] + (spec["find"] if low else []):
                 m = pat.search(t)
                 if m:
                     out[name] = m.group(0)

@@ -7,7 +7,7 @@
 """
 import csv
 
-from common import DATA, RESULTS, SKILL, load_json, save_json
+from common import DATA, RESULTS, SKILL, save_json
 
 from gfw import llm, stats
 
@@ -58,7 +58,9 @@ def agreement(one: dict, two: dict) -> dict:
 def main():
     with open(DATA / "sample.csv", encoding="utf-8") as f:
         sample = {d["key"][:6]: d for d in csv.DictReader(f)}
-    splits = sorted({d["split"] for d in sample.values()})
+    ready = {p.stem.split("_")[1] for p in DIR.glob("pass2_*.txt")}      # 两遍都标完的段
+    sample = {k: d for k, d in sample.items() if d["split"] in ready}
+    splits = sorted(ready)
     one, two = read_pass("pass1", splits), read_pass("pass2", splits)
     if set(one) != set(sample):
         raise ValueError(f"标注和抽样对不上：{sorted(set(one) ^ set(sample))[:10]}")

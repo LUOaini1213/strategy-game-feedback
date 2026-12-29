@@ -34,7 +34,7 @@ max_stars: 4
 skip_all: [不用花钱]
 labels:
   pay: {zh: [花钱, 're:抽.{0,3}不到'], en: ["p2w", "whales?"], max_stars: 3}
-  bug: {zh: [闪退], en: ["ads?"], skip: [没有闪退]}
+  bug: {zh: [闪退], en: ["ads?"], skip: [没有闪退], strong: ["一直.{0,2}黑屏"]}
 """, encoding="utf-8")
     return rules.KeywordRules(p)
 
@@ -43,7 +43,7 @@ labels:
     ("要一直花錢", 1, {"pay"}), ("不用花錢也能玩", 1, set()), ("抽了都抽半天不到", 1, {"pay"}),
     ("this is P2W!", 1, {"pay"}), ("whale game", 2, {"pay"}), ("too many ads", 1, {"bug"}),
     ("a sad story", 1, set()), ("閃退", 4, {"bug"}), ("閃退", 5, set()), ("花錢", 4, set()),
-    ("沒有閃退", 1, set()), ("閃退又花錢", 1, {"pay", "bug"}),
+    ("沒有閃退", 1, set()), ("一直給我黑屏", 5, {"bug"}), ("閃退又花錢", 1, {"pay", "bug"}),
 ])
 def test_keyword_rules(rule_file, t, stars, want):
     assert set(rule_file.classify({"title": "", "text": t, "stars": stars})) == want

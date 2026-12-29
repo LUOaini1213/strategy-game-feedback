@@ -1,0 +1,117 @@
+{
+ "split": "dev",
+ "n": 162,
+ "gold_counts": {
+  "pay_balance": 35,
+  "stability": 22,
+  "account": 13,
+  "purchase": 3,
+  "support": 25,
+  "matchmaking": 5,
+  "content": 13,
+  "onboarding_ui": 3,
+  "translation": 0,
+  "cheating_env": 12
+ },
+ "gold_none": 67,
+ "methods": {
+  "rules_v1": {
+   "n": 162,
+   "macro_f1": 0.5710927883315374,
+   "macro_ci": [
+    0.43159006721375887,
+    0.6769832880011908
+   ],
+   "micro_f1": 0.6753246753246753,
+   "micro_ci": [
+    0.5932837143363459,
+    0.7471821548227825
+   ],
+   "exact": 0.6172839506172839,
+   "false_alarm_on_clean": 0.13432835820895522,
+   "labels": {
+    "pay_balance": {
+     "n_gold": 35,
+     "n_pred": 34,
+     "tp": 27,
+     "precision": 0.7941176470588235,
+     "recall": 0.7714285714285715,
+     "f1": 0.782608695652174
+    },
+    "stability": {
+     "n_gold": 22,
+     "n_pred": 14,
+     "tp": 13,
+     "precision": 0.9285714285714286,
+     "recall": 0.5909090909090909,
+     "f1": 0.7222222222222222
+    },
+    "account": {
+     "n_gold": 13,
+     "n_pred": 11,
+     "tp": 11,
+     "precision": 1.0,
+     "recall": 0.8461538461538461,
+     "f1": 0.9166666666666666
+    },
+    "purchase": {
+     "n_gold": 3,
+     "n_pred": 2,
+     "tp": 1,
+     "precision": 0.5,
+     "recall": 0.3333333333333333,
+     "f1": 0.4
+    },
+    "support": {
+     "n_gold": 25,
+     "n_pred": 13,
+     "tp": 13,
+     "precision": 1.0,
+     "recall": 0.52,
+     "f1": 0.6842105263157895
+    },
+    "matchmaking": {
+     "n_gold": 5,
+     "n_pred": 4,
+     "tp": 1,
+     "precision": 0.25,
+     "recall": 0.2,
+     "f1": 0.2222222222222222
+    },
+    "content": {
+     "n_gold": 13,
+     "n_pred": 11,
+     "tp": 3,
+     "precision": 0.2727272727272727,
+     "recall": 0.23076923076923078,
+     "f1": 0.25
+    },
+    "onboarding_ui": {
+     "n_gold": 3,
+     "n_pred": 2,
+     "tp": 1,
+     "precision": 0.5,
+     "recall": 0.3333333333333333,
+     "f1": 0.4
+    },
+    "translation": {
+     "n_gold": 0,
+     "n_pred": 0,
+     "tp": 0,
+     "precision": null,
+     "recall": null,
+     "f1": null
+    },
+    "cheating_env": {
+     "n_gold": 12,
+     "n_pred": 9,
+     "tp": 8,
+     "precision": 0.8888888888888888,
+     "recall": 0.6666666666666666,
+     "f1": 0.7619047619047619
+    }
+   }
+  }
+ },
+ "health": {}
+}
