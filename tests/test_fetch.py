@@ -62,6 +62,20 @@ def test_sweep_retries_empty_pages_with_another_address_and_stops_when_done():
     assert len(seen) == 3                            # 取到的页不再重复取
 
 
+def test_pages_beyond_the_last_one_are_not_asked_for():
+    seen = []
+
+    def get(url):
+        seen.append(url)
+        return {"feed": {"entry": [entry(len(seen))], "link": [{"attributes": {"rel": "last", "href": "https://x/page=2/id=1"}}]}}
+
+    res = fetch.sweep([("a", p) for p in range(1, 6)], GAMES, get=get, sleep=lambda s: None)
+    assert len(seen) == 2 and res["left"] == [] and res["last"] == {"a": 2}
+    assert fetch.last_page({"feed": {}}) is None
+    xml = XML.replace("<entry><id>遊", '<link rel="last" href="https://x/page=7/id=1"/><entry><id>遊')
+    assert fetch.last_page(fetch.parse_xml(xml)) == 7
+
+
 def test_sweep_logs_errors_and_reports_what_is_left():
     def get(url):
         raise OSError("断网")
@@ -72,7 +86,7 @@ def test_sweep_logs_errors_and_reports_what_is_left():
 
 def test_sweep_stops_at_deadline():
     res = fetch.sweep([("a", 1)], GAMES, get=lambda u: 1 / 0, sleep=lambda s: None, clock=lambda: 10, deadline=5)
-    assert res == {"left": [("a", 1)], "log": []}
+    assert res == {"left": [("a", 1)], "log": [], "last": {}}
 
 
 @pytest.mark.parametrize("bad", ["0", "6"])

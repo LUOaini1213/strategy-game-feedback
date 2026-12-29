@@ -7,6 +7,7 @@ from __future__ import annotations
 
 import hashlib
 import json
+import re
 import time
 import urllib.request
 import xml.etree.ElementTree as ET  # noqa: S405 内容来自苹果官方订阅源
@@ -62,7 +63,18 @@ def parse_xml(text: str) -> dict:
                         "im:version": {"label": e.findtext(f"{IM}version")},
                         "updated": {"label": e.findtext(f"{ATOM}updated")},
                         "title": {"label": e.findtext(f"{ATOM}title")}, "content": {"label": body}})
-    return {"feed": {"entry": entries}}
+    links = [{"attributes": dict(x.attrib)} for x in ET.fromstring(text).findall(f"{ATOM}link")]    # noqa: S314
+    return {"feed": {"entry": entries, "link": links}}
+
+
+def last_page(payload: dict) -> int | None:
+    """订阅源自己说一共有几页。没说就返回 None。"""
+    for x in payload.get("feed", {}).get("link", []):
+        a = x.get("attributes", {})
+        m = re.search(r"page=(\d+)", a.get("href", "")) if a.get("rel") == "last" else None
+        if m:
+            return int(m.group(1))
+    return None
 
 
 def http_page(url: str, timeout: float = 25.0) -> dict:
@@ -88,28 +100,35 @@ def sweep(todo: list[tuple[str, int]], games: dict, *, rounds: int = 5, pause: f
 
     这个订阅源时好时坏：同一个网址这一分钟返回空页，下一分钟又有内容。盯着一页反复试没有用，
     所以每一圈把还没取到的页各试一次，每圈换一种网址写法。取到一页就从清单里划掉。
-    返回还没取到的页和请求记录。超过 deadline（时间戳）就提前结束，下次运行接着来。
+    返回还没取到的页、请求记录、每个游戏一共几页。超过 deadline（时间戳）就提前结束，下次运行接着来。
     """
-    left, log = list(todo), []
+    left, log, lasts = list(todo), [], {}
     for r in range(rounds):
         variant = VARIANTS[r % len(VARIANTS)]
         for item in list(left):
+            if item not in left:
+                continue
             if deadline is not None and clock() > deadline:
-                return {"left": left, "log": log}
+                return {"left": left, "log": log, "last": lasts}
             game, page = item
             spec = games[game]
             url = URL.format(country=spec["country"], page=page, app_id=spec["app_id"], variant=variant)
             rows, err = [], None
             try:
-                rows = parse_page(get(url), game, spec["country"], str(spec["app_id"]))
+                payload = get(url)
+                rows = parse_page(payload, game, spec["country"], str(spec["app_id"]))
+                last = last_page(payload)
+                if rows and last:       # 超过最后一页的都不存在，不用再试
+                    lasts[game] = last
+                    left = [(g, p) for g, p in left if g != game or p <= last]
             except Exception as e:      # noqa: BLE001 网络或格式错误记下来，下一圈再试
                 err = repr(e)[:120]
             log.append({"game": game, "page": page, "round": r + 1, "variant": variant, "n": len(rows), "error": err})
-            if rows:
+            if rows and item in left:
                 left.remove(item)
                 if on_page:
                     on_page(game, page, rows)
             sleep(pause)
         if not left:
             break
-    return {"left": left, "log": log}
+    return {"left": left, "log": log, "last": lasts}
