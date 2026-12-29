@@ -6,7 +6,7 @@
 
 最大的局限有两个。**标准答案是 AI 助手标的，作者尚未核对**，而 AI 助手和小模型可能错在相似的地方，对小模型有利。另外，会去商店写评论的人很少，三國志・戰略版在台灣一周只有 2 条左右，只有出了大事才看得出变化。
 
-- 先看周报样例：[最近的一周](docs/weekly_sample_recent.md)，[一次更新事故](docs/weekly_sample_alert.md)，[评论很少的游戏](docs/weekly_sample_quiet_game.md)，网页版（下载后双击 `docs/index.html`，不用联网）
+- 先看周报样例：[最近的一周](docs/weekly_sample_recent.md)，[一次更新事故](docs/weekly_sample_alert.md)，[评论很少的游戏](docs/weekly_sample_quiet_game.md)，[网页版](https://luoaini1213.github.io/strategy-game-feedback/)（也可以下载后双击 `docs/index.html`，不用联网）
 - 再看：[完整结果](docs/results.md)，[动手之前写的设计](docs/design.md)，[技能包](skill/weekly-game-feedback/SKILL.md)，[换一个游戏的试用记录](docs/new_game_trial.md)
 
 ![网页截图](docs/img/page.png)
