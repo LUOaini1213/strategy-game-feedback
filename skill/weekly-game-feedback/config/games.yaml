@@ -1,0 +1,8 @@
+# 要看的游戏。加一个新游戏只需要在这里加一段，不用改代码。
+# app_id 和 country 可以从应用商店网页的网址里读到：apps.apple.com/<country>/app/.../id<app_id>
+games:
+  sgz_tw:   {name: 三國志・戰略版（台灣版）,   app_id: "1530758357", country: tw}
+  sgz_hk:   {name: 三國志・戰略版（港澳版）,   app_id: "1524786691", country: hk}
+  zhanqi_hk: {name: 三國志・戰棋版（香港）,    app_id: "6444007216", country: hk}
+  hongtu_tw: {name: 鴻圖之下（台灣）,          app_id: "1529560458", country: tw}
+  rok_us:   {name: Rise of Kingdoms（美國）,   app_id: "1354260888", country: us}

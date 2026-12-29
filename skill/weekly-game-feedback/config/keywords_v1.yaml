@@ -1,0 +1,34 @@
+# 第一版关键词：看任何评论之前凭常识写的。中文写简体，程序会先把评论转成简体再找。
+max_stars: 5
+skip_all: []
+labels:
+  pay_balance:
+    zh: [氪金, 课金, 充值才, 充钱, 花钱, 砸钱, 烧钱, 抽卡, 抽奖机率, 概率, 机率, 保底, 礼包, 太贵, 坑钱, 骗钱, 吃相, 平衡, 太强, 削弱, 大R, 无课, 微课, 重课]
+    en: ["pay to win", "pay2win", "p2w", "money grab", "cash grab", "expensive", "spend money", "spending", "whales?", "greedy", "drop rates?", "unbalanced", "paywall"]
+  stability:
+    zh: [闪退, 卡顿, 很卡, 太卡, 卡死, 当机, 死机, 黑屏, 发热, 发烫, 耗电, 断线, 掉线, 延迟, 加载, 载入, bug, 跳出, 进不去, 开不了, 打不开, 更新后]
+    en: ["crash(es|ed|ing)?", "lag(s|gy|ging)?", "freez(e|es|ing)", "glitch(es|y)?", "bugs?", "black screen", "loading", "disconnect(s|ed|ing)?", "won'?t (open|load)", "overheat(s|ing)?"]
+  account:
+    zh: [登录, 登入, 登陆, 账号, 帐号, 验证码, 绑定, 封号, 被封, 禁言, 盗号, 找回, 注销]
+    en: ["log ?in", "sign in", "my account", "banned", "lost my account", "verification code", "hacked", "bind"]
+  purchase:
+    zh: [退款, 没到账, 未到账, 没收到, 扣款, 重复扣, 付款, 储值失败]
+    en: ["refund(s|ed)?", "charged", "never received", "didn'?t receive", "purchase(s|d)?"]
+  support:
+    zh: [客服, 官方不, 不回复, 不处理, 申诉, 补偿, 赔偿]
+    en: ["customer (service|support)", "support", "no (response|reply)", "compensation"]
+  matchmaking:
+    zh: [匹配, 配对, 分区, 合区, 转区, 赛季, 剧本, 新区, 老区, 鬼服, 没人]
+    en: ["match ?making", "matched", "server merge", "seasons?", "kvk", "dead (server|kingdom)", "migrat(e|ion)"]
+  content:
+    zh: [无聊, 重复, 太肝, 很肝, 花时间, 耗时, 浪费时间, 活动, 希望增加, 建议增加, 玩法, 广告]
+    en: ["boring", "repetitive", "time consuming", "waste of time", "false advertis(ing|ement)", "ads?", "events?", "nothing like"]
+  onboarding_ui:
+    zh: [教程, 教学, 引导, 看不懂, 不会玩, 复杂, 界面, 介面, 字太小, 操作, 横屏]
+    en: ["tutorial", "confusing", "complicated", "interface", "ui", "hard to understand", "controls"]
+  translation:
+    zh: [翻译, 语言, 中文, 英文, 配音]
+    en: ["translat(e|ion|or|ing)", "language", "in english", "in chinese"]
+  cheating_env:
+    zh: [外挂, 开挂, 脚本, 机器人, 小号, 作弊, 骂人, 排挤, 诈骗, 骚扰]
+    en: ["cheat(s|er|ers|ing)?", "hack(s|er|ers)", "bots?", "scam(s|mer|mers)?", "toxic", "harass(ment|ing)?", "bull(y|ying|ies)"]
