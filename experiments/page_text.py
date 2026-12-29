@@ -14,4 +14,4 @@ CASES = [
 
 def paragraphs(v: dict) -> dict[str, list[str]]:
     from page_words import WORDS
-    return {k: [s.format(**v) for s in lines] for k, lines in WORDS.items()}
+    return {k: [s.format(**v).replace("**", "") for s in lines] for k, lines in WORDS.items()}

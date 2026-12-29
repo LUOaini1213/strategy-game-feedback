@@ -76,6 +76,20 @@ def volume_table(d: dict) -> str:
               [[n] + [pct(F.volume(d, n, b)) for b in (0.05, 0.1, 0.2)] for n in sorted({r["per_week"] for r in vs})])
 
 
+PROMPT_STORY = (
+    "四版的宏平均 F1 依次是 {macro_v1}、{macro_v2}、{macro_v3}、{macro_v4}，看着一路往上，但 {n_dev} 条评论太少，每一步的差都在误差范围里。"
+    "从第一版到选中的第 {prompt_no} 版，差是 {first_to_chosen}。**所以不能说「改提示词明显提高了准确率」。**\n\n"
+    "学到的是另一件事：第四版让模型先抄句子、再选标签，它就每句都抄，依据从 {q_v3} 条变成 {q_v4} 条，再给每句硬安一个标签。"
+    "没有问题的评论被误打标签从 {clean_v3} 升到 {clean_v4}，微平均 F1 从 {micro_v3} 降到 {micro_v4}。"
+    "按事先定的规则（宏平均差不到 0.01 就选更早的），用第 {prompt_no} 版。")
+NEW_STORY = (
+    "这个游戏的评论和之前的很不一样：{new_content} 的评论在说「实际玩法和广告不一样」一类的事，别的 9 类都不到 10 条，所以宏平均 F1 晃得很厉害，更要看微平均。\n\n"
+    "- 小模型：宏平均 {new_model}（95% 区间 {new_model_ci}），微平均 {new_model_micro}。检验段上是 {model_macro} 和 {model_micro}。{new_model_say}\n"
+    "{new_ones}- 关键词规则：宏平均 {new_rules}（95% 区间 {new_rules_ci}），微平均 {new_rules_micro}。检验段上是 {rules_macro} 和 {rules_micro}。小模型比它{new_vs}。\n"
+    "- 评论最多的「玩法内容与时间投入」，小模型查全率 {new_content_recall}，查准率 {new_content_precision}。\n"
+    "- 出报告不用改代码，只改一个配置文件。但准确率要自己抽样核对，不能照搬原来的数。")
+
+
 def values(d: dict, rows: list[dict]) -> dict:
     t, n, dev = d["test"], d["new"], d["dev"]
     R, M, H = (x[2] for x in F.three(d, "test"))
@@ -89,6 +103,7 @@ def values(d: dict, rows: list[dict]) -> dict:
     few = [x for x in F.LABELS if t["gold_counts"][x] < F.MIN_GOLD]
     author = d["author"]
     un = t["methods"][c["model"] + "__unchecked"]
+    drop = {k: dev["methods"][m]["macro_f1"] - x["macro_f1"] for k, m, x in (("rules", f"rules_{c['rules']}", R), ("model", c["model"], M))}
     v = {
         "n_reviews": f"{sum(g['n'] for g in d['pull']['games'].values()):,}", "n_games": len(d["pull"]["games"]),
         "requests": f"{d['pull']['requests']:,}", "requests_ok": d["pull"]["requests_with_data"],
@@ -108,8 +123,8 @@ def values(d: dict, rows: list[dict]) -> dict:
         "overall_new": F.overall_table(d, "new"), "labels_new": F.label_table(d, "new"),
         "rules_dev": f2(dev["methods"][f"rules_{c['rules']}"]["macro_f1"]), "rules1_dev": f2(dev["methods"]["rules_v1"]["macro_f1"]),
         "model_dev": f2(dev["methods"][c["model"]]["macro_f1"]),
-        "rules_drop": f"{dev['methods'][f'rules_' + c['rules']]['macro_f1'] - R['macro_f1']:.2f}",
-        "model_drop": f"{dev['methods'][c['model']]['macro_f1'] - M['macro_f1']:.2f}",
+        "rules_drop": f"{drop['rules']:.2f}", "model_move": f"{'降到' if drop['model'] > 0 else '升到'} {f2(M['macro_f1'])}",
+        "rules1_test": f2(t["rules_v1_afterwards"]), "few_line": F.MIN_GOLD,
         "clean_rules": pct(R["false_alarm_on_clean"]), "clean_model": pct(M["false_alarm_on_clean"]), "n_clean": t["gold_none"],
         "weak": name_list(weak), "few": name_list(few), "good": name_list([x for x in F.LABELS if x not in weak]),
         "model_name": F.MODEL_NAME[base], "prompt_no": ver[1],
@@ -140,15 +155,28 @@ def values(d: dict, rows: list[dict]) -> dict:
         "n_alert_weeks": len({(r["game"], r["week"]) for r in d["real"]["alerts"]}),
         "jump_table": jump_rows(d), "n_jumps": sum(len(a["volume"]["alerts"]) for a in al.values()),
         "jump_weeks": sum(a["volume"]["usable_weeks"] for a in al.values()), "n_jumps_true": sum(r["same_event"] for r in d["real"]["volume"]),
+        "n_true_all": sum(r["same_event"] for k in ("alerts", "volume") for r in d["real"][k]),
         "volume_table": volume_table(d), "v20": pct(F.volume(d, 20, 0.1)), "v40": pct(F.volume(d, 40, 0.1)), "v80": pct(F.volume(d, 80, 0.1)),
         "usable": sum(a["usable_weeks"] for a in al.values()), "sgz_week": f"{al['sgz_tw']['median_per_week']:.0f}",
         "new_rules": f2(Rn["macro_f1"]), "new_rules_ci": ci2(Rn["macro_ci"]), "new_model": f2(Mn["macro_f1"]), "new_model_ci": ci2(Mn["macro_ci"]),
         "new_rules_micro": f2(Rn["micro_f1"]), "new_model_micro": f2(Mn["micro_f1"]), "new_hybrid": f2(Hn["macro_f1"]),
         "new_drop": f"{R['macro_f1'] - Rn['macro_f1']:.2f}", "new_model_drop": f"{M['macro_f1'] - Mn['macro_f1']:.2f}",
-        "new_content": pct(n["gold_counts"]["content"] / n["n"]), "new_content_recall": pct(Rn["labels"]["content"]["recall"]),
-        "new_content_precision": pct(Rn["labels"]["content"]["precision"]),
+        "new_content": pct(n["gold_counts"]["content"] / n["n"]), "new_content_recall": pct(Mn["labels"]["content"]["recall"]),
+        "new_content_precision": pct(Mn["labels"]["content"]["precision"]),
+        "new_ones": (lambda x: f"- 掉分主要来自小类：{name_list(x)}在标准答案里各只有 1 条，小模型一条没认出来，这一类就是 0 分。\n" if x else "")(
+            [k for k in F.LABELS if n["gold_counts"][k] == 1 and Mn["labels"][k]["f1"] == 0]),
+        "new_vs": f"{'高' if n['vs_rules']['model']['diff'] >= 0 else '低'} {abs(n['vs_rules']['model']['diff']):.2f}（95% 区间 {signed(n['vs_rules']['model']['ci'][0])} 到 {signed(n['vs_rules']['model']['ci'][1])}）",
+        "new_model_say": (f"宏平均掉了 {M['macro_f1'] - Mn['macro_f1']:.2f}，" + ("超过了事先定的 0.10，**不能说换个游戏直接能用**。"
+                          if M["macro_f1"] - Mn["macro_f1"] >= 0.10 else "没有超过事先定的 0.10。")),
         "planted": d["mut"]["planted"], "caught": d["mut"]["caught"],
     }
+    b = d["basics"]
+    for k, name in (("trad", "繁体"), ("simp", "简体"), ("en", "英文")):
+        v[f"tok_{k}"], v[f"tok_{k}_chars"] = b["tokens"][name]["tokens"], b["tokens"][name]["chars"]
+    v["temp0"], v["temp1"] = (b["temperature"][x]["different_answers"] for x in ("0", "1"))
+    small = dev["health"]["qwen2.5-3b__v2"]
+    v["q25_quotes"], v["q25_absent"] = small["quotes"], small["why"]["absent"]
+    v["prompt_story"], v["new_story"] = PROMPT_STORY.format(**v), NEW_STORY.format(**v)
     return v
 
 

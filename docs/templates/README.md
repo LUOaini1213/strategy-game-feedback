@@ -2,9 +2,9 @@
 
 把策略手游在苹果应用商店的公开评论，自动分成 10 类问题，每周算出哪一类占多少、哪一类突然变多，写成运营能直接用的周报，再把整套做法打包成别人也能用的技能包。
 
-@@得到什么@@
+在 {{n_test}} 条没看过的评论上，本机小模型的准确程度（宏平均 F1，0 到 1）是 {{model_macro}}，关键词规则只有 {{rules_macro}}，差距超过事先定的门槛，所以周报用小模型。报警很少误报（一份周报 {{fa}}），真实数据里报过的 {{n_alerts}} 次占比报警和 {{n_jumps}} 次总数报警，读原文后 {{n_true_all}} 次确实是同一件事。
 
-@@最大的局限@@
+最大的局限有两个。**标准答案是 AI 助手标的，{{author}}**，而 AI 助手和小模型可能错在相似的地方，对小模型有利。另外，会去商店写评论的人很少，三國志・戰略版在台灣一周只有 {{sgz_week}} 条左右，只有出了大事才看得出变化。
 
 - 先看：[有报警的一周](docs/weekly_sample_alert.md)，[最近的一周](docs/weekly_sample_recent.md)，网页版（下载后双击 `docs/index.html`，不用联网）
 - 再看：[完整结果](docs/results.md)，[动手之前写的设计](docs/design.md)，[技能包](skill/weekly-game-feedback/SKILL.md)，[换一个游戏的试用记录](docs/new_game_trial.md)
@@ -32,7 +32,10 @@
 
 {{labels_test}}
 
-@@结果一@@
+- **用小模型。** 它的宏平均 F1 比关键词规则{{model_vs}}。每条评论约 {{sec}} 秒，一周几十条，几分钟就能跑完。
+- **看着错例补关键词，等于背答案。** 关键词在调试段上从 {{rules1_dev}} 补到 {{rules_dev}}，到了新评论只剩 {{rules_macro}}，和一次没调过的第一版（{{rules1_test}}）差不多。
+- **两个合起来没有更好。** 比关键词规则{{hybrid_vs}}。
+- 小模型的错多半是「打多了」：一条评论里每提到一件事，它就想给一个标签。
 
 ## 结果二：提示词改了四版
 
@@ -44,7 +47,10 @@
 
 模型每打一个标签，都要抄一句评论当依据，程序去原文里找。检验段上，{{health}}。
 
-@@结果三@@
+- 真正原文里没有这个意思的只有 {{absent}} 条，其余是改了几个字，或者用省略号把两句拼在一起。选别的小模型就不一样：qwen2.5:3b 在 80 条评论上给了 {{q25_quotes}} 条依据，{{q25_absent}} 条原文里根本没有。
+- 找不到的，程序让模型重答一次，再不行就丢掉那个标签。所以报告里的依据一定是原话。
+- 但准确率几乎没变（宏平均 F1 核对前 {{unchecked_macro}}，核对后 {{model_macro}}）。**原话是真的，不等于标签是对的。**
+- 格式错误 {{bad_format}} 次，超时 {{timeouts}} 次，因为强制它按固定格式写。
 
 ## 结果四：报警
 
@@ -52,7 +58,8 @@
 
 - **误报少。** 把评论日期打乱 1,000 次来试，一份周报出现误报的机会是 {{fa}}。常见的「超过平均值加两倍标准差」是 {{sig}}。
 - **漏报多。** 每周 20 条评论，平时占 10% 的问题翻到 3 倍，只有 {{v20}} 的机会被报出来；每周 80 条是 {{v80}}。
-- **真实的报警。** {{n_alert_weeks}} 周里报了 {{n_alerts}} 次，读完原文，{{n_true}} 次说的确实是同一件事。比如鴻圖之下 2021 年 5 月 14 日更新后苹果手机登不进去，萬國覺醒 2020 年底外挂成堆。
+- **真实的报警。** {{n_alert_weeks}} 周里报了 {{n_alerts}} 次，读完原文，{{n_true}} 次说的确实是同一件事。最典型的是鴻圖之下 2021 年 5 月 14 日更新后，苹果手机登不进去。
+- **评论少的游戏要另想办法。** 三國志・戰略版平时一周两条，占比没法判断。看过数据之后，又加了一条「评论总数至少 10 条，并且是平时的 3 倍」：在 {{jump_weeks}} 个能判断的周里报了 {{n_jumps}} 次，读原文都是大事（2023 年 4 月的程序漏洞，2025 年 5 月要求改版一名武将）。这条规则的门槛是看着这批数据定的，还没有在别的数据上验证。
 
 ## 结果五：换一个没用过的游戏
 
@@ -61,7 +68,7 @@
 ## 哪些类可以直接用
 
 - 可以直接引用数字的：{{good}}。
-- 要人看过再用的：{{weak}}。原因是检验段上查全率或查准率不到 60%，或者标准答案不到 10 条、说不准。周报里会自动标出来。
+- 要人看过再用的：{{weak}}。原因是检验段上标准答案不到 10 条，说不准，或者查全率、查准率不到 60%。周报里会自动标出来。
 
 ## 怎么运行
 
@@ -105,6 +112,6 @@ python experiments/score_author.py 下载到的文件.json   # 一条命令算�
 
 Weekly feedback reports for strategy mobile games, built from {{n_reviews}} public App Store reviews. Reviews are sorted into 10 problem types; the report gives each type's share with an interval and flags sudden increases with an exact test.
 
-@@英文结果@@
+On {{n_test}} later, unseen reviews, a 4B model running on a laptop scored a macro F1 of {{model_macro}} against {{rules_macro}} for a tuned keyword list. The keyword list looked good on the development set ({{rules_dev}}) but that was memorisation. Every label must come with a quote that the program finds in the review: {{made_up}} of {{quotes}} quotes failed. On shuffled dates a weekly report raises a false alarm {{fa}} of the time; the usual mean-plus-two-standard-deviations rule does so {{sig}} of the time. The cost is missed alarms when there are few reviews.
 
 Reference labels were made by an AI assistant in two passes and have not been checked by the author yet. No review text is stored in this repository. Personal study project; not affiliated with any of the games or with Apple.
