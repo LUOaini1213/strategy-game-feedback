@@ -1,0 +1,41 @@
+"""把全部评论的日期、星级、版本和标签放进一张表 data/labeled.csv。没有原文、标题和昵称。需要本机原文。
+
+标签来自 data/choices.json 里选定的做法。报警研究、网页和周报样例都从这张表算。
+"""
+import csv
+import hashlib
+import json
+
+from common import DATA, RAW, load_json, raw_reviews, save_json
+from evaluate import LABELS, rules
+
+
+def main():
+    choice, reviews = load_json(DATA / "choices.json"), raw_reviews()
+    if choice["weekly_labels_from"] != "rules":
+        raise SystemExit("现在只支持用关键词规则的结果做周报；换做法要先把全部评论用小模型跑一遍")
+    tags = rules(choice["rules"])
+    with open(DATA / "labeled.csv", "w", encoding="utf-8", newline="") as f:
+        w = csv.writer(f, lineterminator="\n")
+        w.writerow(["key", "game", "date", "stars", "version", "chars", "labels"])
+        for k, r in sorted(reviews.items(), key=lambda t: (t[1]["game"], t[1]["date"], t[0])):
+            w.writerow([k, r["game"], r["date"], r["stars"], r["version"], len(r["title"]) + len(r["text"]),
+                        " ".join(x for x in LABELS if x in tags[k])])
+    pages = json.loads((RAW.parent / "pages_done.json").read_text(encoding="utf-8"))
+    log = [json.loads(x) for x in (RAW.parent / "pull_log.jsonl").read_text(encoding="utf-8").splitlines()]
+    games = {}
+    for r in reviews.values():
+        g = games.setdefault(r["game"], {"n": 0, "first": "9999", "last": ""})
+        g["n"], g["first"], g["last"] = g["n"] + 1, min(g["first"], r["date"]), max(g["last"], r["date"])
+    for g, d in games.items():
+        d["pages_missing"] = [p for p in range(1, 11) if p not in pages.get(g, [])]
+        d["raw_sha256"] = hashlib.sha256((RAW / f"{g}.jsonl").read_bytes()).hexdigest()
+    save_json(DATA / "pull_summary.json", {"source": "苹果应用商店公开评论订阅源", "runs": len(log), "first_run": log[0]["started"],
+                                           "last_run": log[-1]["started"], "requests": sum(x["requests"] for x in log),
+                                           "requests_with_data": sum(x["pages_with_data"] for x in log),
+                                           "games": dict(sorted(games.items()))})
+    print(len(reviews), {g: d["n"] for g, d in sorted(games.items())})
+
+
+if __name__ == "__main__":
+    main()

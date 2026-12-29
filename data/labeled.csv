@@ -1,0 +1,1901 @@
+key,game,date,stars,version,chars,labels
+b7b05303b18d2e1b,hongtu_tw,2021-04-16,2,1.0.8,20,pay_balance
+76af3128b7cdf666,hongtu_tw,2021-04-17,5,1.0.8,7,
+8cfb0cee7310b936,hongtu_tw,2021-04-17,5,1.0.8,20,
+bf6f944239d87f96,hongtu_tw,2021-04-17,4,1.0.8,5,
+7e31bfa279cb68fd,hongtu_tw,2021-04-18,5,1.0.8,50,
+7efad00bb280f3c2,hongtu_tw,2021-04-18,5,1.0.8,17,
+c1b7d9cc68c4486b,hongtu_tw,2021-04-18,5,1.0.8,4,
+d119909123270c72,hongtu_tw,2021-04-18,5,1.0.8,5,
+b77784452d19f248,hongtu_tw,2021-04-19,5,1.0.8,20,
+ef728770b33eef7a,hongtu_tw,2021-04-19,5,1.0.8,19,
+15a347f9a94c43d8,hongtu_tw,2021-04-20,5,1.0.8,4,
+8aa44a918987d503,hongtu_tw,2021-04-20,5,1.0.8,30,
+5ce00a80d9837ccc,hongtu_tw,2021-04-21,1,1.0.8,51,
+7dc185fe2167e296,hongtu_tw,2021-04-21,4,1.0.8,23,content
+860541bec203d21c,hongtu_tw,2021-04-21,5,1.0.8,10,
+fce96fed86b4b895,hongtu_tw,2021-04-21,1,1.0.8,9,pay_balance
+4d28cd63dc4605cc,hongtu_tw,2021-04-22,5,1.0.8,23,
+dce0caf77dc34deb,hongtu_tw,2021-04-22,3,1.0.8,100,pay_balance onboarding_ui
+e5818be7ba954cac,hongtu_tw,2021-04-22,5,1.0.8,12,
+01a388f0d7207b22,hongtu_tw,2021-04-23,5,1.0.8,12,
+0592ae08f6b872c7,hongtu_tw,2021-04-23,1,1.0.8,4,
+20a2f146c3704e39,hongtu_tw,2021-04-24,5,1.0.8,6,
+c5a197888c51f79f,hongtu_tw,2021-04-24,3,1.0.8,125,pay_balance content
+daac526e2b1c34df,hongtu_tw,2021-04-24,1,1.0.8,11,stability
+a6b73644728dc414,hongtu_tw,2021-04-26,5,1.0.8,75,pay_balance
+88530e414e440d91,hongtu_tw,2021-04-27,5,1.0.8,7,
+d6f485468f187f01,hongtu_tw,2021-04-27,5,1.0.8,23,
+275d0fe74cdf3690,hongtu_tw,2021-04-28,5,1.0.8,3,
+3cd38c2cc0f90dba,hongtu_tw,2021-04-28,5,1.0.8,11,
+a7a302af34522e1d,hongtu_tw,2021-04-28,5,1.0.8,149,stability
+1ac3774e480ca8b3,hongtu_tw,2021-04-30,5,1.0.8,26,
+71f16e9f4979dd3d,hongtu_tw,2021-04-30,1,1.0.8,32,stability
+c804c5346ebb679e,hongtu_tw,2021-05-01,5,1.0.8,23,
+83ac051cc697ee79,hongtu_tw,2021-05-02,1,1.0.8,6,content
+295c406c7a86d735,hongtu_tw,2021-05-03,5,1.0.8,12,
+00c15dd586c4fa4c,hongtu_tw,2021-05-04,4,1.0.8,7,
+917b11258147da2c,hongtu_tw,2021-05-04,5,1.0.8,5,
+ac85dcb835b250e3,hongtu_tw,2021-05-04,2,1.0.8,166,pay_balance content onboarding_ui
+0d5fe9d34c8298aa,hongtu_tw,2021-05-07,5,1.0.8,13,
+6eb6997ec437c02b,hongtu_tw,2021-05-08,5,1.0.8,30,
+97da2f5d84e92c13,hongtu_tw,2021-05-09,5,1.0.8,8,
+e542ef69e284a82f,hongtu_tw,2021-05-09,5,1.0.8,575,
+fb3a0698b2d1c626,hongtu_tw,2021-05-10,1,1.0.8,86,support
+5355dc1827269d5d,hongtu_tw,2021-05-12,5,1.0.8,54,
+943e803bdb13c22b,hongtu_tw,2021-05-12,1,1.0.8,140,pay_balance
+e1a48a514e0144a6,hongtu_tw,2021-05-13,4,1.0.8,6,
+0676b3f98585eec1,hongtu_tw,2021-05-14,1,1.0.8,11,stability account
+09ea2fedd41e9979,hongtu_tw,2021-05-14,5,1.0.8,14,
+0d0e693692e502e2,hongtu_tw,2021-05-14,4,1.0.8,32,stability account
+119ce913d521d9e5,hongtu_tw,2021-05-14,2,1.0.8,74,stability account
+1546b391317e17b5,hongtu_tw,2021-05-14,2,1.0.8,20,
+15ac5328c25b49df,hongtu_tw,2021-05-14,5,1.0.8,9,account
+195d1ebebf0d0dbc,hongtu_tw,2021-05-14,1,1.0.8,15,stability
+215ca47d31d72e7b,hongtu_tw,2021-05-14,1,1.0.8,57,stability account support
+31723ceb8a6f38c5,hongtu_tw,2021-05-14,1,1.0.8,10,account
+3542f7a874a8ca1c,hongtu_tw,2021-05-14,1,1.0.8,10,account
+3ebd84939b36bf3d,hongtu_tw,2021-05-14,1,1.0.8,44,account support
+41aaee424a91a6ce,hongtu_tw,2021-05-14,2,1.0.8,13,stability
+5af5de5af487e1a3,hongtu_tw,2021-05-14,1,1.0.8,16,stability
+5b3edb18f1b3836d,hongtu_tw,2021-05-14,4,1.0.8,18,stability account
+65ff2689e15d59c4,hongtu_tw,2021-05-14,5,1.0.8,17,
+6b740fad5e6acbf7,hongtu_tw,2021-05-14,1,1.0.8,33,stability account
+7410266306337e92,hongtu_tw,2021-05-14,1,1.0.8,77,stability account support
+82c9144047d79294,hongtu_tw,2021-05-14,1,1.0.8,84,stability account support
+84b29e075ad5d336,hongtu_tw,2021-05-14,1,1.0.8,55,stability
+851b7c283002f19b,hongtu_tw,2021-05-14,2,1.0.8,15,
+94ff095177365b5b,hongtu_tw,2021-05-14,1,1.0.8,52,stability account
+9505ab53eb30ccd2,hongtu_tw,2021-05-14,1,1.0.8,11,stability
+a0c9227f5a9b2f4d,hongtu_tw,2021-05-14,2,1.0.8,21,account
+a0f98f2d4cd73ec9,hongtu_tw,2021-05-14,2,1.0.8,16,stability
+a140f0fa3f133ea6,hongtu_tw,2021-05-14,3,1.0.8,41,stability account
+a3e09da41e88c198,hongtu_tw,2021-05-14,1,1.0.8,19,stability
+a5d745df802d8e05,hongtu_tw,2021-05-14,1,1.0.8,27,account
+a8d76d03d0f01367,hongtu_tw,2021-05-14,1,1.0.8,44,stability account
+a9da0cbc0b3006ca,hongtu_tw,2021-05-14,1,1.0.8,18,stability
+c33e2b535cf48ed0,hongtu_tw,2021-05-14,1,1.0.8,25,stability
+c989f5e8870df9df,hongtu_tw,2021-05-14,1,1.0.8,58,stability support
+ce92a60fbcfd6778,hongtu_tw,2021-05-14,1,1.1.1,21,stability
+eb5bd09fc3909ea5,hongtu_tw,2021-05-14,1,1.0.8,9,stability
+faea9caf81b7b539,hongtu_tw,2021-05-14,1,1.0.8,60,stability
+2bcbf28a7208edca,hongtu_tw,2021-05-15,1,1.1.1,50,
+5ad2ddf74f707f3e,hongtu_tw,2021-05-15,1,1.1.1,72,account support
+6e6e91682d9fe070,hongtu_tw,2021-05-15,1,1.1.1,28,stability account
+71ab5aa7f0342562,hongtu_tw,2021-05-15,1,1.1.1,22,stability
+7a109539d55efa13,hongtu_tw,2021-05-15,5,1.1.1,26,stability
+c4111c7649299811,hongtu_tw,2021-05-15,1,1.1.1,2,
+400973f98b1f2015,hongtu_tw,2021-05-16,1,1.1.2,21,stability
+6b599512399f62c2,hongtu_tw,2021-05-16,4,1.1.2,16,stability
+5988c62576da484e,hongtu_tw,2021-05-18,5,1.1.2,5,
+9591655288b86305,hongtu_tw,2021-05-18,2,1.1.2,106,pay_balance
+d1b26adbd1040162,hongtu_tw,2021-05-19,1,1.1.2,71,stability
+ce6e2774533d94c5,hongtu_tw,2021-05-20,1,1.1.2,40,
+e3bf6ef266c67f06,hongtu_tw,2021-05-22,1,1.1.2,20,pay_balance
+0b0bfc363c7e6708,hongtu_tw,2021-05-27,5,1.1.2,3,
+84c74f6c12fd2dea,hongtu_tw,2021-06-01,1,1.1.2,33,content
+d4318b8851732848,hongtu_tw,2021-06-04,5,1.1.2,41,stability
+a267afaba5c69c69,hongtu_tw,2021-06-06,5,1.1.2,28,
+d142150c84bd5e34,hongtu_tw,2021-06-06,5,1.1.2,330,
+121573a2ee4bf1ea,hongtu_tw,2021-06-07,5,1.1.2,4,
+8d3a6ba618ae0dc2,hongtu_tw,2021-06-11,5,1.1.2,22,
+abf8d4aa79ad6261,hongtu_tw,2021-06-13,5,1.1.2,154,
+5b76b03aad69f65f,hongtu_tw,2021-06-22,4,1.1.4,25,account
+8cda7d8706bd4760,hongtu_tw,2021-06-22,5,1.1.4,14,
+b69681d97ef04ba6,hongtu_tw,2021-06-28,1,1.1.4,49,
+e4f463dcb352c80f,hongtu_tw,2021-06-28,5,1.1.4,160,
+918937409a304d21,hongtu_tw,2021-06-29,5,1.1.4,17,
+0977a0525db61b2a,hongtu_tw,2021-07-04,1,1.1.4,50,stability account
+0968bd415ae16c23,hongtu_tw,2021-07-06,1,1.1.4,64,account
+52e6aa2dd08316a0,hongtu_tw,2021-07-09,1,1.1.6,10,
+9b2d88c06902d96c,hongtu_tw,2021-07-11,5,1.1.6,10,
+fabcc6e8af3161fe,hongtu_tw,2021-07-11,1,1.1.6,81,cheating_env
+bdb8a026a606a6c7,hongtu_tw,2021-07-12,5,1.1.6,143,
+ca9ee8ef072ac7cc,hongtu_tw,2021-07-12,4,1.1.6,5,
+4f770e7979d40ada,hongtu_tw,2021-07-14,5,1.1.6,36,account
+88f8fdd5f0fcb8c1,hongtu_tw,2021-07-14,1,1.1.6,11,
+66ac30883ac2a7e0,hongtu_tw,2021-07-17,1,1.1.6,54,
+62275e07e0757702,hongtu_tw,2021-07-18,5,1.1.6,15,
+59d47b9cc15ca0b8,hongtu_tw,2021-07-20,3,1.1.6,128,
+427486b38b6209af,hongtu_tw,2021-07-26,5,1.1.6,116,
+dc62fe6962703f15,hongtu_tw,2021-07-30,5,1.1.6,92,
+88bbcb081544a05f,hongtu_tw,2021-08-19,5,1.1.8,28,
+6a3c30e656d913e4,hongtu_tw,2021-08-22,1,1.1.8,122,support cheating_env
+fc90159eee2333a8,hongtu_tw,2021-08-24,5,1.1.8,17,
+8271d13dcd1d04f4,hongtu_tw,2021-09-15,1,1.1.8,72,
+023af29c678627d0,hongtu_tw,2021-09-17,2,1.1.8,49,cheating_env
+d78d170b803c50f7,hongtu_tw,2021-09-17,1,1.1.8,29,pay_balance
+aa8e51ac5bc26605,hongtu_tw,2021-10-01,1,1.1.8,60,account content
+d09767029f51a7f1,hongtu_tw,2021-10-23,4,1.1.9,25,onboarding_ui
+40dfac7e14b4ff2a,hongtu_tw,2021-10-25,3,1.1.9,38,account
+346b4007e63ea8fe,hongtu_tw,2021-11-19,5,1.1.9,49,
+54b267f6b3a3fc40,hongtu_tw,2021-12-03,1,1.1.9,46,support
+e44631f63c9d8fe2,hongtu_tw,2022-01-07,5,1.2.3,163,
+b588daf0f7ebf6a9,hongtu_tw,2022-02-21,3,1.2.6,97,stability onboarding_ui
+f379bdb96e0c6747,hongtu_tw,2022-03-05,1,1.2.6,299,pay_balance purchase
+a8364d701ed1f82d,hongtu_tw,2022-03-06,5,1.2.6,46,
+e3ef6d948c412dc6,hongtu_tw,2022-03-10,5,1.2.6,14,
+8a9e4a98c269b3e8,hongtu_tw,2022-04-12,3,1.2.7,221,pay_balance
+0a3d487abb5624b2,hongtu_tw,2022-04-29,1,1.2.7,24,account
+d6abcf1a0ffcdf5a,hongtu_tw,2022-06-03,1,1.2.9,73,
+d3925ced3e9afd0d,hongtu_tw,2022-06-09,1,1.3.1,108,pay_balance
+e16ea5edbe210b7a,hongtu_tw,2022-07-07,1,1.3.1,9,
+30c8bb0724acf49f,hongtu_tw,2022-08-05,5,1.3.3,118,pay_balance
+9b8b7db3a2dec6d4,hongtu_tw,2022-08-17,1,1.3.5,198,pay_balance
+5f54a74b95c6b3e4,hongtu_tw,2022-10-08,4,1.3.6,63,stability
+9610f3bab525db7c,hongtu_tw,2023-03-10,5,1.3.9,13,
+0e5ffa6954811202,hongtu_tw,2023-04-10,4,1.4.1,33,pay_balance
+29a1b27fa1cf0d2f,hongtu_tw,2023-04-20,1,1.4.1,22,stability
+929e15ca4d1c5ab0,hongtu_tw,2024-05-24,1,1.4.6,26,account
+6dc36cf11a3868ae,hongtu_tw,2025-04-18,1,1.4.8,49,
+c88e5533c5bbb0de,hongtu_tw,2025-09-21,5,1.6.2,28,account
+0c54d87ac38e0509,rok_tw,2020-11-30,3,1.0.40.16,39,stability
+4405938387673613,rok_tw,2020-11-30,1,1.0.40.16,28,account support
+f9787c7fa68d4c9d,rok_tw,2020-11-30,2,1.0.40.16,23,
+80f50568f06d99ff,rok_tw,2020-12-01,1,1.0.40.16,51,
+7b0654c9467af09e,rok_tw,2020-12-02,3,1.0.40.16,43,
+36140598d3e96451,rok_tw,2020-12-04,3,1.0.40.18,22,
+7feea061702731e5,rok_tw,2020-12-06,1,1.0.40.18,15,stability support
+7c9528c1dbd9b794,rok_tw,2020-12-10,1,1.0.40.18,198,pay_balance account cheating_env
+afe0c0a1d725d24e,rok_tw,2020-12-10,3,1.0.40.18,57,stability
+40a7970773519cef,rok_tw,2020-12-13,4,1.0.40.18,40,
+e538ef6dc10c016b,rok_tw,2020-12-13,1,1.0.40.18,281,pay_balance cheating_env
+1c816f98910327c0,rok_tw,2020-12-16,1,1.0.41.12,37,pay_balance
+35297e90d7f123be,rok_tw,2020-12-16,1,1.0.41.12,41,pay_balance
+5274533db60034ea,rok_tw,2020-12-16,1,1.0.41.12,24,pay_balance
+550e534410e23398,rok_tw,2020-12-16,1,1.0.41.12,36,pay_balance
+67ee06b9163c23e2,rok_tw,2020-12-16,1,1.0.41.12,41,pay_balance stability
+bdcb20ea8b8a854a,rok_tw,2020-12-16,1,1.0.41.12,21,pay_balance onboarding_ui
+10c25668cd1dc1d8,rok_tw,2020-12-17,1,1.0.41.12,40,content
+14fca8fe10f53078,rok_tw,2020-12-17,1,1.0.41.12,11,content
+24a162aca9a6d908,rok_tw,2020-12-17,1,1.0.41.12,18,pay_balance
+26f90e986b522493,rok_tw,2020-12-17,1,1.0.41.12,47,pay_balance
+2f2e942ed8945202,rok_tw,2020-12-17,1,1.0.41.12,112,pay_balance content
+3a046166fc5ea920,rok_tw,2020-12-17,1,1.0.41.12,78,pay_balance
+3a1f437f3fd211cd,rok_tw,2020-12-17,1,1.0.41.12,18,
+3ee5b4780760c3ce,rok_tw,2020-12-17,1,1.0.41.12,21,
+484e5c068df7357e,rok_tw,2020-12-17,1,1.0.41.12,25,matchmaking
+53f441b3d46c0ae4,rok_tw,2020-12-17,1,1.0.41.12,52,pay_balance
+578134699e798da3,rok_tw,2020-12-17,1,1.0.41.12,5,
+65bced51022700a7,rok_tw,2020-12-17,1,1.0.41.12,128,pay_balance stability account cheating_env
+7b3ce3f08a2ae4a1,rok_tw,2020-12-17,1,1.0.41.12,57,
+836309c7c0fe2aab,rok_tw,2020-12-17,1,1.0.41.12,7,content
+a8e76c39c95cf185,rok_tw,2020-12-17,1,1.0.41.12,29,pay_balance
+bd86675702daa258,rok_tw,2020-12-17,1,1.0.41.12,15,
+c6659416717160e4,rok_tw,2020-12-17,1,1.0.41.12,11,
+cccd1ccfc65f183d,rok_tw,2020-12-17,5,1.0.41.12,7,
+ccd8bf5214110734,rok_tw,2020-12-17,1,1.0.41.12,151,pay_balance matchmaking content
+d9357969c09fa704,rok_tw,2020-12-17,1,1.0.41.12,13,
+dbd2acffa8fbf020,rok_tw,2020-12-17,1,1.0.41.12,123,pay_balance
+f644d42de2835320,rok_tw,2020-12-17,1,1.0.41.12,20,pay_balance
+ff54635585b1a240,rok_tw,2020-12-17,1,1.0.41.12,8,pay_balance
+2f7078fe3173625f,rok_tw,2020-12-18,1,1.0.41.12,20,
+351429dc93c32474,rok_tw,2020-12-18,1,1.0.41.12,8,matchmaking
+61cf188235c7c714,rok_tw,2020-12-18,1,1.0.41.12,8,pay_balance
+6454cda1b1c543f9,rok_tw,2020-12-18,1,1.0.41.12,50,pay_balance
+65fb965cd9022ca1,rok_tw,2020-12-18,1,1.0.41.12,108,pay_balance matchmaking
+73e9a04fccfcd327,rok_tw,2020-12-18,1,1.0.41.12,203,pay_balance
+8c3a9b96e6c58974,rok_tw,2020-12-18,1,1.0.41.12,2,
+a3b613284be09be4,rok_tw,2020-12-18,1,1.0.41.12,43,pay_balance matchmaking
+ca60dbf5c6e61dc8,rok_tw,2020-12-18,1,1.0.41.12,29,pay_balance content cheating_env
+f994ab672318b146,rok_tw,2020-12-18,1,1.0.41.12,15,pay_balance
+11403fe9de64dd4c,rok_tw,2020-12-19,1,1.0.41.12,39,pay_balance
+1415b292f6ed70f7,rok_tw,2020-12-19,1,1.0.41.12,36,pay_balance
+40f25f2499864ca1,rok_tw,2020-12-19,1,1.0.41.12,28,content
+c1037aa45b837b23,rok_tw,2020-12-19,1,1.0.41.12,38,pay_balance
+907a8a49081c7fda,rok_tw,2020-12-20,1,1.0.41.12,11,
+0686121b84c80723,rok_tw,2020-12-21,1,1.0.41.12,40,matchmaking
+0809294585458d44,rok_tw,2020-12-21,1,1.0.41.12,69,pay_balance matchmaking
+198dce205d77e6a9,rok_tw,2020-12-21,1,1.0.41.12,82,pay_balance content
+5c342637d2a20259,rok_tw,2020-12-21,1,1.0.41.12,13,pay_balance
+d57526b134da1a96,rok_tw,2020-12-21,1,1.0.41.12,28,pay_balance cheating_env
+b9832f29f1f7f251,rok_tw,2020-12-22,5,1.0.41.12,25,
+658c03ee7953ce0a,rok_tw,2020-12-24,5,1.0.41.12,59,
+c518089d5c284e5c,rok_tw,2020-12-26,1,1.0.41.12,18,pay_balance cheating_env
+8eaf6965982cfa62,rok_tw,2020-12-27,1,1.0.41.12,95,pay_balance cheating_env
+b6443830a34b1744,rok_tw,2020-12-28,5,1.0.41.12,4,
+e6e1c4ff0f02951f,rok_tw,2020-12-28,1,1.0.41.12,68,support content cheating_env
+80dde96af2fafac2,rok_tw,2020-12-30,1,1.0.41.12,32,stability support cheating_env
+953e89b580f304d6,rok_tw,2020-12-31,1,1.0.41.12,32,pay_balance support cheating_env
+9bb2af95e25357f4,rok_tw,2020-12-31,1,1.0.41.12,140,pay_balance support cheating_env
+d74dff0ad7ee86fc,rok_tw,2021-01-01,1,1.0.41.12,20,cheating_env
+e46b24bc0ba9ef76,rok_tw,2021-01-01,1,1.0.41.12,71,pay_balance cheating_env
+42f0969b9a76305b,rok_tw,2021-01-02,1,1.0.41.12,40,support cheating_env
+49fbbf6d9b3aa35a,rok_tw,2021-01-02,1,1.0.41.12,89,support cheating_env
+77dbbe741c01185c,rok_tw,2021-01-02,5,1.0.41.12,33,
+baffff4805d49921,rok_tw,2021-01-02,1,1.0.41.12,24,cheating_env
+cb7076fbec90a652,rok_tw,2021-01-02,1,1.0.41.12,39,pay_balance support cheating_env
+d580967872b355b1,rok_tw,2021-01-02,1,1.0.41.12,35,pay_balance support cheating_env
+eae5deb83d91f7cb,rok_tw,2021-01-02,1,1.0.41.12,22,support cheating_env
+0759cfbc4758bd05,rok_tw,2021-01-03,1,1.0.41.12,36,pay_balance support cheating_env
+0f5e54cd2f351bcb,rok_tw,2021-01-03,1,1.0.41.12,31,purchase cheating_env
+1079391a1fb04349,rok_tw,2021-01-03,1,1.0.41.12,6,cheating_env
+1d306954a60987d3,rok_tw,2021-01-03,1,1.0.41.12,11,cheating_env
+6cf3517571b58563,rok_tw,2021-01-03,1,1.0.41.12,7,support cheating_env
+81fdf25a5cdf0bbc,rok_tw,2021-01-03,1,1.0.41.12,75,pay_balance support matchmaking cheating_env
+85ece29c9c7ddd59,rok_tw,2021-01-03,1,1.0.41.12,23,account cheating_env
+2fee297c0631c00e,rok_tw,2021-01-04,1,1.0.41.12,18,support cheating_env
+48e62f0eb9000d72,rok_tw,2021-01-04,1,1.0.41.12,106,pay_balance support cheating_env
+55367e3d058860d9,rok_tw,2021-01-04,1,1.0.41.12,35,cheating_env
+8c44f0ce28c52333,rok_tw,2021-01-04,1,1.0.41.12,36,pay_balance cheating_env
+b6fc47a0da3e3923,rok_tw,2021-01-04,1,1.0.41.12,35,pay_balance stability cheating_env
+180c2fe60d6968be,rok_tw,2021-01-05,1,1.0.41.12,80,support cheating_env
+cab772bc99be3033,rok_tw,2021-01-05,1,1.0.41.12,57,pay_balance
+ad23afd2f89a2aa7,rok_tw,2021-01-06,1,1.0.41.12,61,pay_balance cheating_env
+4e5bf830a65cb2be,rok_tw,2021-01-07,3,1.0.41.12,29,
+2d834e4caaa3a6b3,rok_tw,2021-01-09,1,1.0.41.12,766,pay_balance stability support content cheating_env
+2f04fa9b6a7aab7d,rok_tw,2021-01-09,1,1.0.41.12,84,pay_balance account cheating_env
+9051f262261b9e2b,rok_tw,2021-01-11,1,1.0.41.12,23,support
+bd57b1faace12e61,rok_tw,2021-01-11,1,1.0.41.12,31,stability support
+f7e906a2e2a719fe,rok_tw,2021-01-11,4,1.0.41.12,189,content
+e9faa53c1d17b124,rok_tw,2021-01-14,1,1.0.41.12,46,pay_balance support matchmaking cheating_env
+4ef814733784341c,rok_tw,2021-01-15,1,1.0.41.12,207,account support cheating_env
+f30fadc4abcc4909,rok_tw,2021-01-16,1,1.0.41.12,31,cheating_env
+5204a00defd47b42,rok_tw,2021-01-18,1,1.0.41.12,78,account support
+94b9b7a8944eefc8,rok_tw,2021-01-19,3,1.0.41.12,30,
+e2e8ca69be31c56c,rok_tw,2021-01-20,5,1.0.41.12,69,account
+4bc13a13af8b5b43,rok_tw,2021-01-23,3,1.0.41.12,17,
+e0fe7813b1e737ee,rok_tw,2021-01-24,5,1.0.41.12,13,
+21026b1284666156,rok_tw,2021-01-26,1,1.0.42.28,29,cheating_env
+aab91af0dc73b8b5,rok_tw,2021-01-26,5,1.0.42.28,31,
+9b378f709c58bfca,rok_tw,2021-01-29,1,1.0.42.28,17,
+20c9301b1caf6274,rok_tw,2021-01-30,3,1.0.42.28,32,purchase
+3d999f504bc56c19,rok_tw,2021-01-30,1,1.0.42.28,112,account
+a8f3ba4d7e193299,rok_tw,2021-02-02,1,1.0.42.28,21,
+eff49e0506a0455a,rok_tw,2021-02-04,1,1.0.42.28,33,
+0c6b4e4b92de14c8,rok_tw,2021-02-05,5,1.0.42.28,18,
+62f817b0327d7e26,rok_tw,2021-02-05,1,1.0.42.28,19,pay_balance cheating_env
+4f51c4c51061061b,rok_tw,2021-02-06,1,1.0.42.28,49,support
+87a7db739ff4492a,rok_tw,2021-02-06,1,1.0.42.28,26,stability
+f740a1029879f582,rok_tw,2021-02-08,1,1.0.42.32,28,stability
+7ab8d2336c11bbc1,rok_tw,2021-02-09,5,1.0.42.32,5,
+904d9ae2eafae442,rok_tw,2021-02-12,1,1.0.42.32,21,
+ac8dd5d8e5009544,rok_tw,2021-02-13,1,1.0.42.32,133,pay_balance support matchmaking
+58228fe7f400ba45,rok_tw,2021-02-17,1,1.0.42.32,21,
+104061f8be159602,rok_tw,2021-02-18,3,1.0.42.32,21,
+7f98e531b3e8bb77,rok_tw,2021-02-20,3,1.0.42.32,31,
+03673d7775772985,rok_tw,2021-02-24,1,1.0.43.10,61,pay_balance
+7f9bc6b8948462a8,rok_tw,2021-02-26,5,1.0.43.10,44,
+9b71037493c02400,rok_tw,2021-02-26,4,1.0.43.10,10,
+8e9540e0ba2c41d0,rok_tw,2021-02-27,3,1.0.43.10,28,
+a3ffbf63749ff579,rok_tw,2021-02-27,1,1.0.43.10,79,account
+e5c576d63105109c,rok_tw,2021-02-28,1,1.0.43.10,99,stability
+e446bdc177bb5f88,rok_tw,2021-03-01,4,1.0.43.10,59,stability
+ac9edbea7ae5461e,rok_tw,2021-03-13,4,1.0.43.10,86,
+f119c7c3bb915fe0,rok_tw,2021-03-13,3,1.0.43.10,14,stability
+2a793a7f1d323fe1,rok_tw,2021-03-16,2,1.0.44.18,21,stability
+3412017d580c2c7f,rok_tw,2021-03-16,1,1.0.44.18,17,stability
+3a30f959d4bf05f8,rok_tw,2021-03-16,1,1.0.44.18,56,stability support
+8d82f6b4503e27e0,rok_tw,2021-03-16,1,1.0.44.18,20,stability
+e5b13101c573a965,rok_tw,2021-03-16,2,1.0.44.18,31,
+e7ff65d40ae044e9,rok_tw,2021-03-16,1,1.0.44.18,38,stability
+a7e5c37d6ad4a471,rok_tw,2021-03-20,5,1.0.44.18,69,stability purchase
+a6ad52ec36cf5179,rok_tw,2021-03-30,2,1.0.44.21,17,account
+4599d24cd6c3dc8c,rok_tw,2021-03-31,4,1.0.44.21,48,
+78231b2e4867951a,rok_tw,2021-04-01,1,1.0.44.21,26,
+d2010066b7dda9ae,rok_tw,2021-04-04,3,1.0.44.21,33,stability
+9b270fcccb3f5e64,rok_tw,2021-04-12,5,1.0.45.16,118,
+a8c5b6b2203268c3,rok_tw,2021-04-13,2,1.0.45.16,39,
+f88eca4a3caac8f5,rok_tw,2021-04-17,5,1.0.45.16,5,
+2d7c8faa15dabf7e,rok_tw,2021-04-19,1,1.0.45.16,43,account
+017c1a6a066d7eae,rok_tw,2021-04-21,1,1.0.45.16,67,pay_balance stability support
+ede965fb010092a2,rok_tw,2021-04-22,5,1.0.45.16,2,
+41c9eb315f6bf93b,rok_tw,2021-04-27,1,1.0.45.16,182,purchase
+bfb21bf32f130dda,rok_tw,2021-05-06,1,1.0.46.15,12,
+903b1c315f34d4f3,rok_tw,2021-05-07,5,1.0.46.15,21,
+3253659004e364b0,rok_tw,2021-05-12,5,1.0.46.15,101,
+bee96844458f31f5,rok_tw,2021-05-27,1,1.0.47.16,14,stability
+8f69d9189247aff7,rok_tw,2021-05-29,5,1.0.47.20,16,
+f7fb79d1d890a20d,rok_tw,2021-05-31,2,1.0.47.20,202,
+bc7d2152dbccb41f,rok_tw,2021-06-02,5,1.0.47.20,11,
+ae28e5cbc2c20f97,rok_tw,2021-06-03,1,1.0.47.20,19,
+bfb045f2e6a352c3,rok_tw,2021-06-07,1,1.0.47.20,104,account support matchmaking
+78d01be012c0fbab,rok_tw,2021-06-11,1,1.0.47.20,81,
+f363a291bab006ee,rok_tw,2021-06-12,4,1.0.47.20,32,pay_balance content
+c396ac0f3ae68d02,rok_tw,2021-06-18,1,1.0.47.20,24,matchmaking
+e59bf7b7ac90b235,rok_tw,2021-06-19,5,1.0.47.20,6,
+fc43b82e5ea93ff4,rok_tw,2021-06-21,1,1.0.47.20,44,pay_balance
+8c962082c3a279eb,rok_tw,2021-06-29,1,1.0.47.20,27,
+b28a529dec065682,rok_tw,2021-07-03,1,1.0.47.20,74,pay_balance
+4780ab6afe954974,rok_tw,2021-07-04,4,1.0.47.20,6,
+02ed3cfd6c163442,rok_tw,2021-07-09,3,1.0.48.30,25,stability
+d53e152d62f9bc1b,rok_tw,2021-07-09,1,1.0.48.30,18,stability
+83b21200302a0a73,rok_tw,2021-07-11,5,1.0.48.30,38,
+3d846e9ba5d64798,rok_tw,2021-07-28,5,1.0.48.30,16,
+5695b6013c0eacba,rok_tw,2021-07-28,1,1.0.48.30,163,pay_balance purchase matchmaking
+8e59c8e92ed9e22a,rok_tw,2021-08-09,1,1.0.48.30,9,
+29022defa6af5fd8,rok_tw,2021-08-10,1,1.0.48.30,32,purchase
+f1ec88677a2990d9,rok_tw,2021-08-14,1,1.0.49.25,153,pay_balance
+da246a46ea1fe9b7,rok_tw,2021-08-17,1,1.0.49.25,8,
+b7336179127e27d0,rok_tw,2021-08-20,5,1.0.49.25,38,
+bd609b9d72447ba3,rok_tw,2021-08-20,1,1.0.49.25,229,pay_balance content
+49d21abb607fa4ae,rok_tw,2021-08-23,1,1.0.49.25,43,support
+e99d7ba970a33561,rok_tw,2021-09-10,1,1.0.49.25,21,
+4b7879d15223d637,rok_tw,2021-09-13,1,1.0.50.17,16,stability
+82a5236d5b00278f,rok_tw,2021-09-13,3,1.0.50.17,49,stability
+ba25f74ee6029fed,rok_tw,2021-09-13,1,1.0.50.17,18,stability
+3b62cba77c6962e3,rok_tw,2021-09-15,1,1.0.50.17,13,stability
+da46cea0dbd2ca03,rok_tw,2021-09-22,1,1.0.50.19,10,account
+fb31efbc2230652f,rok_tw,2021-09-24,3,1.0.50.19,25,
+b8bb6901facf149f,rok_tw,2021-10-01,1,1.0.50.19,23,pay_balance account
+e6f73b59f8da5e36,rok_tw,2021-10-22,1,1.0.51.19,36,pay_balance
+ae667658915661bd,rok_tw,2021-10-23,1,1.0.51.19,41,
+1c4e76d8ac69cbff,rok_tw,2021-10-26,1,1.0.51.19,11,
+56a6d515ff882130,rok_tw,2021-10-26,4,1.0.51.19,19,support
+76e35d3732f6f4d7,rok_tw,2021-10-27,5,1.0.51.19,18,
+88a4df1b1dabbff2,rok_tw,2021-11-06,5,1.0.51.19,4,
+8dd998b8259107c2,rok_tw,2021-11-18,5,1.0.52.17,35,stability
+8196f06c8e227b8d,rok_tw,2021-11-22,1,1.0.52.17,21,pay_balance cheating_env
+939c4952843db84c,rok_tw,2021-12-06,5,1.0.52.17,31,
+049412f84f3852f4,rok_tw,2021-12-12,5,1.0.52.17,86,
+7f596f6406df79d7,rok_tw,2021-12-15,4,1.0.53.17,10,
+fb86ee26eb208040,rok_tw,2022-08-18,1,1.0.60.17,159,stability matchmaking cheating_env
+f38d5b9a034a6fbb,rok_tw,2022-08-19,1,1.0.60.17,13,
+b6a9e3634913af32,rok_tw,2022-08-20,5,1.0.60.17,74,
+1e4d07638f0a012a,rok_tw,2022-09-20,1,1.0.61.14,10,
+8854045cef60a469,rok_tw,2022-09-21,1,1.0.61.14,16,stability
+e72a7114d5c5364b,rok_tw,2022-09-30,2,1.0.61.14,34,cheating_env
+2f4fa73270551bbf,rok_tw,2022-10-21,4,1.0.61.14,7,
+924eb3b84116a672,rok_tw,2022-11-06,2,1.0.62.29,123,translation
+f7e2cf7d6bf84b79,rok_tw,2022-11-16,5,1.0.62.29,17,
+dcba94a29d4dbfce,rok_tw,2022-12-01,1,1.0.62.35,51,pay_balance account support
+09476a2dc062a5e5,rok_tw,2022-12-05,1,1.0.63.18,45,stability
+07f101413c1070b9,rok_tw,2022-12-20,5,1.0.63.18,9,
+3b1c814fb2fc4550,rok_tw,2022-12-27,1,1.0.64.16,28,
+d3df868e1d7daa23,rok_tw,2023-01-03,4,1.0.64.16,8,support
+2cef57d26c1e668d,rok_tw,2023-01-08,5,1.0.64.16,6,
+afbb613551a1e4db,rok_tw,2023-01-13,5,1.0.65.08,5,
+4fbceb9305809dfa,rok_tw,2023-01-14,1,1.0.65.08,26,stability support
+63ddc99fcb579778,rok_tw,2023-01-16,5,1.0.65.08,71,
+e5b9e6583813c720,rok_tw,2023-01-19,3,1.0.65.08,20,stability
+8ca3d66fab0712c7,rok_tw,2023-01-29,1,1.0.65.08,12,pay_balance
+320ecfd79da6369e,rok_tw,2023-02-06,2,1.0.65.08,31,pay_balance stability
+bbea71e897687543,rok_tw,2023-02-18,4,1.0.66.13,15,
+cf6b06fe33d01e3f,rok_tw,2023-02-28,4,1.0.66.13,26,
+e94bec0eee2cbc40,rok_tw,2023-03-01,4,1.0.66.13,5,
+6655f17847af3bbe,rok_tw,2023-03-08,1,1.0.66.13,49,stability account support content
+5ce30a9f1e874474,rok_tw,2023-03-12,1,1.0.66.13,189,stability account support matchmaking content
+e240f865b6da8dd6,rok_tw,2023-04-01,1,1.0.67.16,7,pay_balance
+23d04b262f4c3d05,rok_tw,2023-04-02,1,1.0.67.16,31,account
+4188daaf218b7b8a,rok_tw,2023-04-07,5,1.0.67.16,184,
+bb83b50896e5a58d,rok_tw,2023-04-13,1,1.0.67.16,15,purchase
+8acffb7d659fa899,rok_tw,2023-04-24,5,1.0.69.05,40,
+ad38d13a0055f705,rok_tw,2023-04-30,1,1.0.69.05,20,
+f1d4b06f26e22648,rok_tw,2023-07-02,5,1.0.70.18,8,
+49710c9635e3c6f2,rok_tw,2023-07-06,1,1.0.70.18,50,
+e42a436d842b8c60,rok_tw,2023-07-31,1,1.0.71.23,38,
+d1bddbf8918ac373,rok_tw,2023-08-01,5,1.0.71.23,26,
+ba86e50cb157e878,rok_tw,2023-08-23,4,1.0.73.02,34,translation
+af793501d2f35a6e,rok_tw,2023-08-29,3,1.0.73.02,33,pay_balance content
+4eb0d9aac3623565,rok_tw,2023-09-01,1,1.0.73.02,22,pay_balance
+363344cf12d07eb6,rok_tw,2023-09-19,5,1.0.74.19,32,
+1a3f1c4c6a885400,rok_tw,2023-10-23,4,1.0.75.21,55,account
+3d94d3624f10a917,rok_tw,2023-11-11,1,1.0.75.21,8,
+282f73c3f133d506,rok_tw,2023-12-06,1,1.0.76.18,5,account
+07aa20fcb25ec182,rok_tw,2023-12-30,5,1.0.77.21,31,
+d0b96c7adc51eb18,rok_tw,2024-02-04,1,1.0.78.18,86,support
+051e2522de181577,rok_tw,2024-02-13,1,1.0.78.18,40,pay_balance purchase
+3067f1e1f689a6ce,rok_tw,2024-02-17,1,1.0.78.18,75,
+e494b57fb4000830,rok_tw,2024-03-29,1,1.0.80.19,41,pay_balance support
+eb2be543bd7ec19b,rok_tw,2024-05-28,1,1.0.82.21,55,matchmaking
+38a58ef06561c945,rok_tw,2024-06-09,1,1.0.82.21,41,account
+ae5ba56c0febd99e,rok_tw,2024-06-22,1,1.0.82.21,53,translation
+d69a00b6cd644e33,rok_tw,2024-08-06,1,1.0.84.16,259,pay_balance support content cheating_env
+184b31019f18919e,rok_tw,2024-09-02,5,1.0.85.20,32,
+72d81e3cf3179600,rok_tw,2024-09-20,5,1.0.86.19,8,
+ec54509e601eb381,rok_tw,2024-10-11,1,1.0.86.19,76,account cheating_env
+195a033b7a0880d8,rok_tw,2024-10-16,5,1.0.86.19,8,
+2ac37c104f68a76c,rok_tw,2024-10-31,1,1.0.8724,88,
+a9db2dd1284d7f29,rok_tw,2024-11-02,1,1.0.8724,5,
+b74ac5adb0ce377f,rok_tw,2024-11-10,4,1.0.8724,27,
+c68c9e335e34b2b6,rok_tw,2024-11-14,1,1.0.8816,63,pay_balance
+1746da7d758f8fac,rok_tw,2024-12-11,5,1.0.8920,41,
+70cf29607a952118,rok_tw,2024-12-18,1,1.0.8920,36,pay_balance
+958b47fd32da2181,rok_tw,2024-12-27,4,1.0.8920,11,
+96815e827989bc1d,rok_tw,2025-01-08,1,1.0.9020,463,pay_balance
+da3710538c80919d,rok_tw,2025-01-09,5,1.0.9020,11,
+2434327ec6c862e4,rok_tw,2025-02-18,1,1.0.9121,55,stability
+e7e4a7777da395f5,rok_tw,2025-02-22,1,1.0.9121,8,
+9912fe2516b92e21,rok_tw,2025-02-27,1,1.0.9121,189,
+f19141e47fc0523f,rok_tw,2025-03-07,3,1.0.9121,38,cheating_env
+a5a95d28a0550dec,rok_tw,2025-03-12,1,1.0.9121,85,cheating_env
+b24615621a2cb17b,rok_tw,2025-03-24,1,1.0.9218,88,pay_balance
+9aa511ce472697ad,rok_tw,2025-04-07,4,1.0.9218,115,content
+eb27eeacddb759b9,rok_tw,2025-04-16,1,1.0.9317,9,
+d2d1dff85fb51538,rok_tw,2025-06-16,1,1.0.9518,5,
+506978ba127a3cd3,rok_tw,2025-06-24,1,1.0.9518,6,
+96000d6e5908324e,rok_tw,2025-06-26,1,1.0.9518,109,support cheating_env
+d8370c4bee93180b,rok_tw,2025-07-21,1,1.0.9618,33,pay_balance
+7cc97670ff3ef715,rok_tw,2025-08-28,5,1.0.9819,14,
+52e57002e97308fa,rok_tw,2025-11-29,1,1.1.1.25,35,matchmaking
+79d38691b3d7c95b,rok_tw,2026-01-22,1,1.1.3.18,23,
+9c5a8552e8114fa8,rok_tw,2026-02-11,5,1.1.3.18,4,
+55ad889f49196e28,rok_tw,2026-02-12,1,1.1.3.18,49,support
+4e22f6fbb4654715,rok_tw,2026-02-14,5,1.1.3.18,7,
+426a5fbeab175cf0,rok_tw,2026-02-21,5,1.1.3.18,28,
+6b2bb81a6519116f,rok_tw,2026-03-08,1,1.1.5.22,26,account
+3c076f4dc66a55f7,rok_tw,2026-03-21,1,1.1.5.22,16,
+ce35da212ead4db4,rok_tw,2026-03-30,1,1.1.6.18,24,pay_balance
+9f25d604dc2d1556,rok_tw,2026-04-22,1,1.1.6.33,19,
+8bf3618c74801e6c,rok_tw,2026-04-25,4,1.1.6.33,38,
+a7a98cd980a70dd8,rok_tw,2026-05-06,1,1.1.6.33,36,
+099b391209c7a85b,rok_tw,2026-05-23,4,1.1.7.26,24,content
+782d54f2f21854a2,rok_tw,2026-05-26,1,1.1.7.26,66,
+69840747eb6a06a3,rok_tw,2026-06-19,5,1.1.8.22,14,
+6bc3f5e3d9708d11,rok_tw,2026-07-13,2,1.1.9.19,20,pay_balance support
+7fa801435fbdc950,rok_tw,2026-08-08,1,1.1.10.21,52,account support
+f0a6f2e205f31406,rok_tw,2026-09-16,1,1.1.11.25,21,account
+2468132ddd2648dd,rok_tw,2026-10-04,5,1.1.12.20,164,
+ce8aef2a52fa18bf,rok_tw,2026-10-04,4,1.1.12.20,5,content
+3acc0bc4bf21e8b3,rok_tw,2026-11-18,1,1.1.13.72,128,pay_balance support cheating_env
+a8ec9c63d47c4435,rok_tw,2026-12-01,5,1.1.14.22,55,
+c2772f0a65664a02,rok_us,2026-07-29,3,1.1.9.19,114,account
+4b749eb59654059e,rok_us,2026-07-30,5,1.1.10.21,63,
+d6260d4489a0fd6f,rok_us,2026-07-30,5,1.1.10.21,34,
+e1838295060bfb35,rok_us,2026-07-30,1,1.1.10.21,147,pay_balance content
+70db9c4eb105cbfd,rok_us,2026-07-31,5,1.1.10.21,159,
+e87358753906ac9c,rok_us,2026-07-31,5,1.1.10.21,13,
+1bf650212daacfb8,rok_us,2026-08-01,5,1.1.10.21,44,
+2c0ff81dbe40ece5,rok_us,2026-08-01,5,1.1.10.21,82,
+9006abe7748e6dae,rok_us,2026-08-01,5,1.1.10.21,265,
+a5556692a2daf781,rok_us,2026-08-01,1,1.1.10.21,252,content
+bb508afeadc34185,rok_us,2026-08-01,4,1.1.10.21,142,
+eb6173240a966a01,rok_us,2026-08-01,5,1.1.10.21,41,
+31c7d3aee76ee6d7,rok_us,2026-08-02,5,1.1.10.21,59,
+3280ef4047c75fce,rok_us,2026-08-02,5,1.1.10.21,6,
+3ab9ee0b73e105cb,rok_us,2026-08-02,5,1.1.10.21,47,
+7347f1838d83d254,rok_us,2026-08-03,2,1.1.10.21,134,pay_balance
+7ec1682a7f902d7b,rok_us,2026-08-03,5,1.1.10.21,16,
+aabafa5b81701704,rok_us,2026-08-03,3,1.1.10.21,88,cheating_env
+9f0a1a2a738f66b8,rok_us,2026-08-04,5,1.1.10.21,25,
+a41c7a0c0af4c4f9,rok_us,2026-08-04,5,1.1.10.21,58,
+dcb2620bce45e30d,rok_us,2026-08-04,5,1.1.10.21,140,
+fee9a58d4fba4aae,rok_us,2026-08-04,5,1.1.10.21,79,
+39d19a162673bc37,rok_us,2026-08-05,5,1.1.10.21,22,
+d0b30cc0e56c76b9,rok_us,2026-08-05,5,1.1.10.21,57,
+f6d4b43a1cd7eea2,rok_us,2026-08-05,1,1.1.10.21,320,account
+56d8cbbfdddee095,rok_us,2026-08-06,1,1.1.10.21,201,content
+cd9950a06eb8643a,rok_us,2026-08-06,5,1.1.10.21,58,
+ceb0301cc68941b3,rok_us,2026-08-06,1,1.1.10.21,217,pay_balance
+e22a0312069da668,rok_us,2026-08-06,5,1.1.10.21,82,
+f0a686a2774aa254,rok_us,2026-08-06,5,1.1.10.21,42,
+a7794b46f1c6aab9,rok_us,2026-08-07,1,1.1.10.21,30,cheating_env
+d6710356c961ca82,rok_us,2026-08-07,5,1.1.10.21,29,
+2a5a6573f5251892,rok_us,2026-08-08,5,1.1.10.21,69,
+3882a0530a6f9bbe,rok_us,2026-08-08,5,1.1.10.21,58,
+b6017161a769188a,rok_us,2026-08-08,5,1.1.10.21,30,
+bd69a9eb96c57c87,rok_us,2026-08-08,4,1.1.10.21,37,
+3fc9e62f6b49f381,rok_us,2026-08-09,5,1.1.10.21,19,
+5f34322bebaf579c,rok_us,2026-08-09,5,1.1.10.21,12,
+8169de3a56d5386a,rok_us,2026-08-09,5,1.1.10.21,17,
+ac79ec29f7065ef6,rok_us,2026-08-09,5,1.1.10.21,64,
+ce80f670a1ad99f1,rok_us,2026-08-09,5,1.1.10.21,281,content
+227c7ea8d42edc30,rok_us,2026-08-10,5,1.1.10.21,12,
+4db17cc5eba21041,rok_us,2026-08-10,5,1.1.10.21,22,
+eaf9b24171fde069,rok_us,2026-08-10,5,1.1.10.21,28,
+6d1e9c37b7b8c1f2,rok_us,2026-08-11,5,1.1.10.21,66,
+d62aaf657a8bc7b8,rok_us,2026-08-11,4,1.1.10.21,413,
+76e592de3f7d900c,rok_us,2026-08-12,5,1.1.10.21,12,
+aaa226834b438e44,rok_us,2026-08-12,5,1.1.10.21,34,
+3717d1bbec833fe1,rok_us,2026-08-13,1,1.1.10.21,1879,pay_balance stability content onboarding_ui cheating_env
+4f6c6a3e79b35191,rok_us,2026-08-13,5,1.1.10.21,53,
+c8295233b8cac364,rok_us,2026-08-13,5,1.1.10.21,85,
+ce39f1db8792fc52,rok_us,2026-08-13,5,1.1.10.21,48,
+ac5ba04222c21ffe,rok_us,2026-08-14,4,1.1.10.21,199,
+16cee3547bdd5eca,rok_us,2026-08-15,5,1.1.10.21,197,
+8bddf646284c77ed,rok_us,2026-08-15,5,1.1.10.21,53,
+92d4b160e9391dd0,rok_us,2026-08-15,5,1.1.10.21,103,
+e7cf6abde3792747,rok_us,2026-08-15,5,1.1.10.21,248,
+40d609e7c347fbf3,rok_us,2026-08-16,5,1.1.10.21,116,
+62945cd0344296ff,rok_us,2026-08-16,5,1.1.10.21,197,pay_balance
+7dc265b0103e5127,rok_us,2026-08-17,5,1.1.10.21,121,
+eeb97dd6e6e5d343,rok_us,2026-08-17,5,1.1.10.21,88,
+2148c8c7c36012a2,rok_us,2026-08-18,3,1.1.10.21,137,
+2157bdee80445158,rok_us,2026-08-18,5,1.1.10.21,43,
+565343e603a8043a,rok_us,2026-08-18,2,1.1.10.21,544,account support
+1925d5af302a5dfc,rok_us,2026-08-19,4,1.1.10.21,110,
+7f68b748d21e5261,rok_us,2026-08-19,5,1.1.10.21,517,
+5205d2a287317935,rok_us,2026-08-21,4,1.1.10.21,187,
+5beb29278b967ccf,rok_us,2026-08-21,5,1.1.10.21,12,
+b8100d7faf29d3ea,rok_us,2026-08-21,5,1.1.10.21,190,
+124064713d3731b8,rok_us,2026-08-22,1,1.1.10.21,158,account
+611be90d86c44673,rok_us,2026-08-22,5,1.1.10.21,141,
+725bca7a686b4504,rok_us,2026-08-22,1,1.1.10.21,261,pay_balance content cheating_env
+7db8deb8d209d9ae,rok_us,2026-08-22,5,1.1.10.21,150,
+ba90661913fe301a,rok_us,2026-08-22,5,1.1.10.21,15,
+eb82a3e5f6d00001,rok_us,2026-08-22,5,1.1.10.21,35,
+20d9e79e7e5b1a56,rok_us,2026-08-23,1,1.1.10.21,381,pay_balance account
+56fdcc4f031c4428,rok_us,2026-08-23,1,1.1.10.21,688,
+841ac4620ba7e109,rok_us,2026-08-23,5,1.1.10.21,118,
+9ab876ea1decab2a,rok_us,2026-08-23,2,1.1.10.21,18,pay_balance
+ca6771f6db3dc18e,rok_us,2026-08-23,1,1.1.10.21,819,pay_balance matchmaking
+d762f68a8eedf482,rok_us,2026-08-23,5,1.1.10.21,82,
+0a09463507d2c5ad,rok_us,2026-08-24,1,1.1.10.21,148,stability account matchmaking
+6d320a3f09277c78,rok_us,2026-08-24,1,1.1.10.21,1036,
+9fd5c5ff311ce527,rok_us,2026-08-24,5,1.1.10.21,633,
+a9330c8d25efe6ed,rok_us,2026-08-24,5,1.1.10.21,49,
+0fcbfb340e9ff1e3,rok_us,2026-08-25,5,1.1.10.21,9,
+016a077ab4c6ee60,rok_us,2026-08-26,1,1.1.10.21,715,pay_balance stability purchase cheating_env
+3f5d8e27bcb3f8dd,rok_us,2026-08-26,1,1.1.10.21,34,content
+5ac033abfbb230e8,rok_us,2026-08-26,5,1.1.10.21,26,
+cc6be80304f3cbd9,rok_us,2026-08-26,3,1.1.10.21,44,pay_balance
+dc27c622208712e5,rok_us,2026-08-26,3,1.1.10.21,602,account
+2fd94791fd85d544,rok_us,2026-08-27,5,1.1.11.25,75,
+93c63372ebfd735d,rok_us,2026-08-27,5,1.1.11.25,87,
+61113ff7d6241448,rok_us,2026-08-28,5,1.1.11.25,53,
+a685c1f9f5ee1d87,rok_us,2026-08-28,1,1.1.11.25,56,
+f4afcc8a495217ce,rok_us,2026-08-28,2,1.1.11.25,557,pay_balance stability
+1116d969c98bda74,rok_us,2026-08-29,5,1.1.11.25,34,
+205e978e62d34868,rok_us,2026-08-29,5,1.1.11.25,30,
+639a98db6d93ed80,rok_us,2026-08-29,5,1.1.11.25,175,
+8cdcdf30ebdc5630,rok_us,2026-08-29,5,1.1.11.25,8,
+f8e58420bbc53420,rok_us,2026-08-29,5,1.1.11.25,136,
+15d11e28e1854010,rok_us,2026-08-30,5,1.1.11.25,104,
+1a467aef8b25c068,rok_us,2026-08-30,4,1.1.11.25,37,pay_balance content
+65b6bd9643f763c1,rok_us,2026-08-30,5,1.1.11.25,512,
+2d34e4a6b4d90ca3,rok_us,2026-08-31,5,1.1.11.25,10,
+62a65e04fbf18d6e,rok_us,2026-08-31,5,1.1.11.25,20,
+9afecc07a7acb0dc,rok_us,2026-08-31,1,1.1.11.25,340,account
+d04c49f99fa28d2b,rok_us,2026-08-31,5,1.1.11.25,126,
+3b0bd2f6f5eb78c4,rok_us,2026-09-01,1,1.1.11.25,30,
+f27c8311fc1d26c8,rok_us,2026-09-01,5,1.1.11.25,16,
+05090bfbdc81c41c,rok_us,2026-09-02,1,1.1.11.28,63,
+0ea158a56cdcba83,rok_us,2026-09-02,5,1.1.11.28,42,
+4a6a680b019b20bb,rok_us,2026-09-02,5,1.1.11.28,26,
+2885f7b2e7ee5933,rok_us,2026-09-03,5,1.1.11.28,13,
+127b0a95aaea0d06,rok_us,2026-09-04,5,1.1.11.28,93,
+2e990e1a111d8ba8,rok_us,2026-09-04,5,1.1.11.28,234,
+039c065839a1e4cb,rok_us,2026-09-06,5,1.1.11.28,87,
+5f3a843bca7faf4c,rok_us,2026-09-06,5,1.1.11.28,30,
+6e958dbfce1735bf,rok_us,2026-09-06,1,1.1.11.28,733,account translation cheating_env
+7dc225eab789a04f,rok_us,2026-09-06,5,1.1.11.28,2,
+f77a0149a0a6cbd0,rok_us,2026-09-06,5,1.1.11.28,62,
+fe0ff981abf6d894,rok_us,2026-09-06,5,1.1.11.28,25,
+00b3522cdcabd600,rok_us,2026-09-07,5,1.1.11.28,33,
+2af2e9bd68e60de6,rok_us,2026-09-07,1,1.1.11.28,621,pay_balance cheating_env
+b50ff572831fb6c5,rok_us,2026-09-09,4,1.1.11.28,55,
+8ce649c60a27bc1d,rok_us,2026-09-10,4,1.1.11.28,194,pay_balance
+e1fc1db8abfa6b38,rok_us,2026-09-11,5,1.1.11.28,50,
+f8886ced789979cc,rok_us,2026-09-11,1,1.1.11.28,258,pay_balance stability
+391bc9d1c72759c2,rok_us,2026-09-12,5,1.1.11.28,99,
+48ede698edc2998c,rok_us,2026-09-12,2,1.1.11.28,151,account
+745eae9fa4f2e21f,rok_us,2026-09-12,5,1.1.11.28,89,
+b62bf443423895ff,rok_us,2026-09-12,5,1.1.11.28,51,
+dc8375c69776a387,rok_us,2026-09-12,2,1.1.11.28,61,stability
+ddfc5ad5e3831b27,rok_us,2026-09-12,5,1.1.11.28,99,
+3cfaa045ade7b864,rok_us,2026-09-13,1,1.1.11.28,178,onboarding_ui
+56277fda59353c2c,rok_us,2026-09-13,1,1.1.11.28,283,pay_balance cheating_env
+8805a45aef985cf3,rok_us,2026-09-13,5,1.1.11.28,90,
+a6af255788e28ea7,rok_us,2026-09-13,1,1.1.11.28,142,account
+efff24033c0382fa,rok_us,2026-09-13,5,1.1.11.28,89,pay_balance
+204922bfe2505aa9,rok_us,2026-09-14,5,1.1.11.28,18,
+b170affbcfd0827e,rok_us,2026-09-14,5,1.1.11.28,18,
+57516931a2891ca2,rok_us,2026-09-15,4,1.1.11.28,20,
+9dc024be819e4389,rok_us,2026-09-15,5,1.1.11.28,87,
+f92ce6ba662be3ce,rok_us,2026-09-15,5,1.1.11.28,158,
+edf862e5b982ed29,rok_us,2026-09-16,1,1.1.11.28,415,content
+5c6797a478e62c1e,rok_us,2026-09-17,2,1.1.11.28,453,pay_balance cheating_env
+a98aed549a94ecd1,rok_us,2026-09-17,5,1.1.11.28,225,
+acec4868904f4ee9,rok_us,2026-09-17,5,1.1.11.28,379,
+b725bf0c2db7d687,rok_us,2026-09-17,5,1.1.11.28,43,
+2eecf255e2c1645b,rok_us,2026-09-18,4,1.1.11.28,1411,pay_balance matchmaking cheating_env
+3a81728dacf756a6,rok_us,2026-09-18,5,1.1.11.28,37,
+a808d859e1f0d15f,rok_us,2026-09-19,1,1.1.11.28,126,
+83949c5b988e5f1b,rok_us,2026-09-20,5,1.1.11.28,76,
+3332fc98c79eefe0,rok_us,2026-09-21,5,1.1.11.28,145,
+9c22ae4d25939ede,rok_us,2026-09-21,4,1.1.11.28,260,
+245dade1ddfec426,rok_us,2026-09-22,5,1.1.12.20,119,
+53a5d3c20cf50059,rok_us,2026-09-22,1,1.1.12.20,138,
+6afe5fd901228ca9,rok_us,2026-09-22,5,1.1.12.20,21,
+e0150bb4689443ea,rok_us,2026-09-22,5,1.1.12.20,29,
+600a536babf16729,rok_us,2026-09-23,5,1.1.12.20,198,
+d736383a87d6c112,rok_us,2026-09-23,5,1.1.12.20,17,
+65e7f6e8890804c2,rok_us,2026-09-24,5,1.1.12.20,29,
+bbcbe6ab5e980298,rok_us,2026-09-24,1,1.1.12.20,117,account
+bc573da607575732,rok_us,2026-09-24,5,1.1.12.20,451,
+21c27b1fb987dfb5,rok_us,2026-09-25,5,1.1.12.20,19,
+7ec8ea50d70504c4,rok_us,2026-09-26,5,1.1.12.20,286,
+99dc0e46db8e42a6,rok_us,2026-09-26,5,1.1.12.20,196,
+c888360fb297b860,rok_us,2026-09-26,5,1.1.12.20,21,
+7cff586d390939dc,rok_us,2026-09-27,4,1.1.12.20,296,pay_balance onboarding_ui
+9c96ff40961a878c,rok_us,2026-09-27,5,1.1.12.20,42,
+4f67aabe61ea1a00,rok_us,2026-09-28,5,1.1.12.20,61,
+08a66440d00ebb8c,rok_us,2026-09-29,5,1.1.12.20,39,
+d00b0e58407267eb,rok_us,2026-09-29,1,1.1.12.20,46,
+d50ef613e43d2217,rok_us,2026-09-29,5,1.1.12.20,38,
+0cdc23801cfe38e3,rok_us,2026-09-30,5,1.1.12.20,41,
+14b8abc0e1fbd957,rok_us,2026-10-01,5,1.1.12.20,26,
+5220bcf71101524d,rok_us,2026-10-01,4,1.1.12.20,77,
+8993d28498f10bc6,rok_us,2026-10-01,5,1.1.12.20,24,
+9338f1b9f0afad0f,rok_us,2026-10-01,4,1.1.12.20,217,stability support
+e9ce1d3800227dee,rok_us,2026-10-01,2,1.1.12.20,51,stability
+3fd6ec6ec5ce6660,rok_us,2026-10-02,5,1.1.12.20,10,
+de8895d17b247fb7,rok_us,2026-10-02,5,1.1.12.20,59,
+509bed19b57b7957,rok_us,2026-10-03,5,1.1.12.20,483,pay_balance
+5590fc6f7a2aec96,rok_us,2026-10-03,4,1.1.12.20,5,
+6f82a55da829973e,rok_us,2026-10-03,4,1.1.12.20,197,
+ae797b425cd04807,rok_us,2026-10-03,5,1.1.12.20,149,
+d4cef888bf7825b1,rok_us,2026-10-03,2,1.1.12.20,327,pay_balance
+a9ae9028e2b01bec,rok_us,2026-10-04,5,1.1.12.20,11,
+cdb18b46d8ce73f6,rok_us,2026-10-04,5,1.1.12.20,447,pay_balance
+4e40843cadec03dc,rok_us,2026-10-05,5,1.1.12.20,35,
+6ee33c9d63113e87,rok_us,2026-10-05,3,1.1.12.20,156,stability content
+bd6068eb1582c9f5,rok_us,2026-10-05,1,1.1.12.20,1964,pay_balance stability matchmaking cheating_env
+d896f6c6344a690f,rok_us,2026-10-06,5,1.1.12.20,121,
+1a98d861fc064cf8,rok_us,2026-10-07,5,1.1.12.20,17,
+87b1aa843cad90da,rok_us,2026-10-07,1,1.1.12.20,464,content
+10aa3946d905130b,rok_us,2026-10-08,5,1.1.12.20,35,
+b5efa531ad1565c7,rok_us,2026-10-08,5,1.1.12.20,10,
+d90c3bbd5e1121c7,rok_us,2026-10-08,5,1.1.12.20,19,
+f8d2cfd50770a8a4,rok_us,2026-10-08,4,1.1.12.20,508,account
+0a807fe6750e7e22,rok_us,2026-10-09,5,1.1.12.20,63,
+c4872f5f1d6bc40f,rok_us,2026-10-09,5,1.1.12.20,32,
+ccfc2c461626b855,rok_us,2026-10-09,5,1.1.12.20,21,
+0bf47ebac1b373a9,rok_us,2026-10-11,4,1.1.12.20,151,
+7d75102976a921f2,rok_us,2026-10-11,1,1.1.12.20,453,pay_balance cheating_env
+2cc6c7f1fd573051,rok_us,2026-10-12,5,1.1.12.20,135,
+610b77c84e25ec50,rok_us,2026-10-12,5,1.1.12.20,168,
+b15cda24d060b2a3,rok_us,2026-10-12,5,1.1.12.20,10,
+b76e4a7a5850bdbc,rok_us,2026-10-12,4,1.1.12.20,283,
+a737c30d51f30706,rok_us,2026-10-13,3,1.1.12.20,206,stability
+b2bd3037368c3541,rok_us,2026-10-13,4,1.1.12.20,37,
+e90b4ec53fbd3b5c,rok_us,2026-10-13,5,1.1.12.20,29,
+522fcfd628cccc60,rok_us,2026-10-14,5,1.1.12.20,64,
+848bb3a325ffb618,rok_us,2026-10-14,4,1.1.12.20,90,
+a7ff58ae5e1d416d,rok_us,2026-10-14,5,1.1.12.20,99,
+c5454c286469caf8,rok_us,2026-10-14,5,1.1.12.20,157,pay_balance
+0be020666ee399ce,rok_us,2026-10-15,4,1.1.12.20,108,
+240ed6662a48560a,rok_us,2026-10-15,1,1.1.12.20,723,support content
+281fba3f5228bc2a,rok_us,2026-10-16,2,1.1.12.20,953,pay_balance content onboarding_ui
+74a60f3ce4d7b4e6,rok_us,2026-10-16,5,1.1.12.20,16,
+b81076f854ad5df7,rok_us,2026-10-16,2,1.1.12.20,1592,pay_balance matchmaking content
+de6448ba8690a4d7,rok_us,2026-10-16,1,1.1.12.20,423,pay_balance purchase
+7d7799b960d541f8,rok_us,2026-10-17,5,1.1.12.20,214,
+4cc1ef516282cf65,rok_us,2026-10-18,5,1.1.12.20,232,
+4dc7480dab95e58e,rok_us,2026-10-18,4,1.1.12.20,151,pay_balance
+6fcb2a58e1e7a7cd,rok_us,2026-10-18,4,1.1.12.20,87,pay_balance
+96e580fe166bc3ab,rok_us,2026-10-18,5,1.1.12.20,51,
+e3abf7923e873bd0,rok_us,2026-10-18,1,1.1.12.20,78,pay_balance
+14bfa88cf3a0c8a9,rok_us,2026-10-19,1,1.1.12.20,56,support
+6777a80478b8362e,rok_us,2026-10-19,5,1.1.12.20,167,
+cf71476cd5ba335d,rok_us,2026-10-19,5,1.1.12.20,19,
+0acb5ff74165e126,rok_us,2026-10-22,5,1.1.12.20,8,
+3fc46655f47c63b1,rok_us,2026-10-23,5,1.1.12.20,11,
+a4fa5766fdb35242,rok_us,2026-10-23,2,1.1.12.20,208,pay_balance purchase
+a62a7a518e296d0e,rok_us,2026-10-23,1,1.1.12.20,101,cheating_env
+cfb8240a73f88271,rok_us,2026-10-23,5,1.1.12.20,37,
+6cf98a0a6acdcbd0,rok_us,2026-10-24,1,1.1.12.20,1334,content cheating_env
+bd0a06da886da1d3,rok_us,2026-10-24,5,1.1.12.20,47,
+1849343e654b1f4d,rok_us,2026-10-25,5,1.1.12.20,53,
+2cb49eb698954089,rok_us,2026-10-25,5,1.1.12.20,58,
+42ef56aa921bfcbe,rok_us,2026-10-25,5,1.1.12.20,28,
+44055585990396a9,rok_us,2026-10-25,4,1.1.12.20,28,
+63839f308b84a181,rok_us,2026-10-25,4,1.1.12.20,100,
+7a59d1ed57d97603,rok_us,2026-10-25,5,1.1.12.20,62,
+88644236ca231b53,rok_us,2026-10-25,2,1.1.12.20,76,content
+df3d7abd72345555,rok_us,2026-10-25,1,1.1.12.20,356,pay_balance
+b6ff9420a84a60d2,rok_us,2026-10-26,5,1.1.12.20,18,
+f80e0106768296d9,rok_us,2026-10-26,1,1.1.12.20,727,account support matchmaking
+9d2bbfd0bc9b7f02,rok_us,2026-10-27,1,1.1.12.20,189,content
+a3be82ab037f4d4c,rok_us,2026-10-27,5,1.1.12.20,314,
+a4f9f45f6c64dac1,rok_us,2026-10-27,5,1.1.12.20,305,
+347da06fe61e9715,rok_us,2026-11-14,5,1.1.13.79,15,
+00727d3875787ac7,rok_us,2026-11-15,1,1.1.13.79,105,pay_balance
+2c4395844778d3b7,rok_us,2026-11-15,1,1.1.13.79,98,account
+2d8d8e47abc3a507,rok_us,2026-11-15,5,1.1.13.79,18,
+2f2542a5803d2bfe,rok_us,2026-11-15,5,1.1.13.79,6,
+4337a7b564a3958e,rok_us,2026-11-15,5,1.1.13.79,374,
+521850de61bfb4fa,rok_us,2026-11-15,5,1.1.13.79,1041,
+7fb9d48d5677f89a,rok_us,2026-11-15,5,1.1.13.79,30,
+9917cdede796064b,rok_us,2026-11-15,4,1.1.13.79,152,
+eecd7154a9e653eb,rok_us,2026-11-17,5,1.1.13.79,26,
+8f7e05124480b49f,rok_us,2026-11-19,1,1.1.13.79,175,cheating_env
+ead24a8b5764fe19,rok_us,2026-11-19,5,1.1.13.79,29,
+a45ee9397b03c5f2,rok_us,2026-11-21,5,1.1.13.80,34,
+af068e43a001f422,rok_us,2026-11-21,5,1.1.13.80,98,
+c3fb22a99d082872,rok_us,2026-11-21,5,1.1.13.80,25,
+7c4ddeac1fc1f0d7,rok_us,2026-11-22,4,1.1.13.80,269,content
+dbb8a9bb24a89bc4,rok_us,2026-11-22,4,1.1.13.80,127,
+ef979af81a47e978,rok_us,2026-11-22,4,1.1.13.80,28,
+76c5faf03609ca04,rok_us,2026-11-23,5,1.1.13.80,57,
+ae0d264f882f1a2e,rok_us,2026-11-23,1,1.1.13.80,270,pay_balance
+21f557bd9ae3fc8c,rok_us,2026-11-25,3,1.1.13.80,697,pay_balance stability matchmaking
+2d3ce759715ef3ed,rok_us,2026-11-25,2,1.1.13.80,506,pay_balance matchmaking
+4c7d3f1c70cc967a,rok_us,2026-11-25,5,1.1.13.80,11,
+b94f2150944842a8,rok_us,2026-11-25,1,1.1.13.80,220,pay_balance stability content
+e825ba9688d77d69,rok_us,2026-11-25,4,1.1.13.80,375,pay_balance
+e94f357e2bc09859,rok_us,2026-11-25,5,1.1.13.80,84,
+1090cdfdc5d1b7d6,rok_us,2026-11-26,5,1.1.13.80,96,
+2f58fae0bcded215,rok_us,2026-11-26,5,1.1.13.80,128,
+0154167d49368dda,rok_us,2026-11-28,5,1.1.13.80,5,
+5bc7e1c1418568eb,rok_us,2026-11-28,5,1.1.13.80,12,
+89c5daa1b9f88d47,rok_us,2026-11-28,1,1.1.13.80,91,pay_balance content
+4b75809e9f2df7cf,rok_us,2026-11-29,5,1.1.13.80,15,
+afa0efb356788695,rok_us,2026-11-29,5,1.1.13.80,33,
+c2aaf34995f01ef5,rok_us,2026-11-29,5,1.1.13.80,75,
+297479983fd43869,rok_us,2026-11-30,5,1.1.13.80,11,
+99a81cb22783ba6f,rok_us,2026-11-30,5,1.1.13.80,33,
+7c3ebfcf1c7d3cac,rok_us,2026-12-01,5,1.1.14.22,135,
+2d7ddb189cc0b2a1,rok_us,2026-12-03,5,1.1.14.23,123,
+81e2751be52592e4,rok_us,2026-12-03,5,1.1.14.23,137,
+c88953131ca0e3b8,rok_us,2026-12-03,5,1.1.14.23,8,
+7cca036884aec39e,rok_us,2026-12-04,5,1.1.14.23,22,
+7eb896341970286c,rok_us,2026-12-04,5,1.1.14.23,26,
+85029f1207ff783b,rok_us,2026-12-04,5,1.1.14.23,40,
+8e63466d0c7520c5,rok_us,2026-12-04,5,1.1.14.23,123,
+8ec6cdaea7e36189,rok_us,2026-12-04,4,1.1.14.23,370,pay_balance content
+81eb78f323a5837b,rok_us,2026-12-05,5,1.1.14.23,6,
+82ddfaec4d0cfbae,rok_us,2026-12-05,5,1.1.14.23,88,
+c56b75958fd0cda1,rok_us,2026-12-05,5,1.1.14.23,287,
+d420eecba5f76599,rok_us,2026-12-05,4,1.1.14.23,61,
+2a926db5af68ce6d,rok_us,2026-12-06,5,1.1.14.23,67,
+3f25b7e83bb77461,sgz_hk,2021-02-25,1,1.1.4,23,pay_balance
+e13073a16d5dc7b1,sgz_hk,2021-02-25,1,1.1.4,70,pay_balance
+7be90eba62a33113,sgz_hk,2021-02-26,1,1.1.4,51,pay_balance
+a2c811d062799a4a,sgz_hk,2021-02-26,4,1.1.4,29,
+b74134e660d9d65c,sgz_hk,2021-02-26,1,1.1.4,12,pay_balance
+3bcb8df951be929c,sgz_hk,2021-02-27,1,1.1.4,53,
+414545c20f6d0d91,sgz_hk,2021-03-01,1,1.1.4,37,pay_balance
+6755fdca79a4beb5,sgz_hk,2021-03-02,2,1.1.4,26,stability
+bb3d52f7fd5e1bc2,sgz_hk,2021-03-02,1,1.1.4,8,
+60f2ad7eb37b5ad5,sgz_hk,2021-03-03,1,1.1.4,30,pay_balance
+4bb6309f0e10e518,sgz_hk,2021-03-04,1,1.1.4,54,pay_balance
+9a3b3be8a9a36d6b,sgz_hk,2021-03-04,1,1.1.4,31,stability
+27b94fa481d62ecb,sgz_hk,2021-03-05,5,1.1.4,51,
+cd929f809d6c86e5,sgz_hk,2021-03-07,1,1.1.4,38,
+3fb6a120f951b47e,sgz_hk,2021-03-08,1,1.1.4,22,
+763d00f89acf0aba,sgz_hk,2021-03-11,1,1.1.4,115,pay_balance content cheating_env
+4c819cb948f4574d,sgz_hk,2021-03-14,1,1.1.6,16,
+761a7aa6b7818438,sgz_hk,2021-03-14,1,1.1.6,46,pay_balance
+81bbc9e4cfab02c8,sgz_hk,2021-03-14,1,1.1.6,120,pay_balance
+14904d5b40be4f34,sgz_hk,2021-03-15,5,1.1.6,10,
+38d660c008174a21,sgz_hk,2021-03-15,3,1.1.6,31,pay_balance cheating_env
+607f6febcde1d3dc,sgz_hk,2021-03-16,1,1.1.6,46,stability
+71e3bc478192d12b,sgz_hk,2021-03-16,1,1.1.6,87,
+f64260e90e2d8553,sgz_hk,2021-03-16,1,1.1.6,170,pay_balance support content cheating_env
+141c42d511155b21,sgz_hk,2021-03-19,1,1.1.6,46,support cheating_env
+1fb8e472be76cab8,sgz_hk,2021-03-19,1,1.1.6,40,stability
+dd26e7203d8c444e,sgz_hk,2021-03-19,1,1.1.6,56,pay_balance
+5884836745d98ab4,sgz_hk,2021-03-23,1,1.1.6,31,pay_balance
+bac4470fae662860,sgz_hk,2021-03-24,1,1.1.6,21,stability support
+6f1f433f1581db55,sgz_hk,2021-03-29,4,1.1.6,27,account matchmaking content
+86678a85d0fd5da9,sgz_hk,2021-03-31,1,1.1.6,10,
+8c68a1e58c9ac249,sgz_hk,2021-03-31,1,1.1.6,29,stability support
+e2e3527ddbfdd133,sgz_hk,2021-03-31,1,1.1.6,18,stability
+12456a80c0e4d875,sgz_hk,2021-04-01,1,1.1.6,21,
+800534999adb455d,sgz_hk,2021-04-01,5,1.1.6,8,
+9fe8fc97da1316da,sgz_hk,2021-04-01,1,1.1.6,60,pay_balance support
+df8bc35b90b9a503,sgz_hk,2021-04-01,1,1.1.6,64,pay_balance
+21e3f75da6d92d88,sgz_hk,2021-04-06,1,1.1.6,14,
+d39540102839245d,sgz_hk,2021-04-07,1,1.1.7,37,content
+efbb52d8a05f2933,sgz_hk,2021-04-07,1,1.1.7,46,pay_balance
+ba80839685f66636,sgz_hk,2021-04-08,1,1.1.7,29,matchmaking
+02c14fa4299884c6,sgz_hk,2021-04-09,2,1.1.7,85,pay_balance
+112594054f7e80ff,sgz_hk,2021-04-09,1,1.1.7,47,stability
+290f0e242c65e25c,sgz_hk,2021-04-09,1,1.1.7,57,pay_balance
+75c80099cc910945,sgz_hk,2021-04-13,2,1.1.7,30,pay_balance content
+dde66fa4106b4daf,sgz_hk,2021-04-13,1,1.1.7,18,
+86aa7e96f7eaea4f,sgz_hk,2021-04-14,1,1.1.7,69,
+ba1d2dbac8f33039,sgz_hk,2021-04-14,1,1.1.7,14,
+a00fbbf15f89e925,sgz_hk,2021-04-16,2,1.1.7,136,pay_balance content
+6cc6c6fdc27f70f2,sgz_hk,2021-04-17,1,1.1.7,45,stability
+018fd8db3244a5cb,sgz_hk,2022-12-18,1,2.0.10021,39,stability support
+0273a13f930a5763,sgz_hk,2022-12-18,1,2.0.10021,36,stability
+062cb3d773857a7f,sgz_hk,2022-12-18,1,2.0.10021,10,
+06db3236543600e5,sgz_hk,2022-12-18,1,2.0.10021,21,account
+093dfe222cfcfbe3,sgz_hk,2022-12-18,1,2.0.10021,73,support
+09e0521f093742a6,sgz_hk,2022-12-18,1,2.0.10021,8,
+0c7a250e4d0d2b3f,sgz_hk,2022-12-18,1,2.0.10021,282,pay_balance stability account content
+13545b9f5070a2bb,sgz_hk,2022-12-18,1,2.0.10021,133,stability account support
+1678c26dc1b8ef98,sgz_hk,2022-12-18,1,2.0.10021,56,pay_balance support
+1c55b423f7640957,sgz_hk,2022-12-18,1,2.0.10021,141,stability support
+2362242a71b0fbf3,sgz_hk,2022-12-18,1,2.0.10021,15,
+24b03670b8788aaa,sgz_hk,2022-12-18,1,2.0.10021,9,stability
+335fbc2db0f15ea1,sgz_hk,2022-12-18,5,2.0.10021,12,
+33b1e166f91ff6fc,sgz_hk,2022-12-18,1,2.0.10021,29,support
+33fb06283f60e483,sgz_hk,2022-12-18,1,2.0.10021,6,support
+34f95daac1fdc495,sgz_hk,2022-12-18,1,2.0.10021,34,support matchmaking
+3dd850076ed258c5,sgz_hk,2022-12-18,1,2.0.10021,9,
+45daf5a73746ccac,sgz_hk,2022-12-18,1,2.0.10021,8,
+4e488e0d82f59376,sgz_hk,2022-12-18,1,2.0.10021,14,
+53ed099cbf0201d8,sgz_hk,2022-12-18,1,2.0.10021,17,support
+55c9a3b423f85f7c,sgz_hk,2022-12-18,1,2.0.10021,12,
+645cc2731e950d71,sgz_hk,2022-12-18,2,2.0.10021,54,support
+65a09b785913ce54,sgz_hk,2022-12-18,1,2.0.10021,32,stability support
+6622f76272514478,sgz_hk,2022-12-18,1,2.0.10021,43,stability content
+6697b5cf01655e83,sgz_hk,2022-12-18,1,2.0.10021,6,
+688f9acb44d67482,sgz_hk,2022-12-18,1,2.0.10021,156,stability support
+68fb10d6645be1a1,sgz_hk,2022-12-18,1,2.0.10021,62,stability support matchmaking
+6b0d3ca6e8fd42cb,sgz_hk,2022-12-18,1,2.0.10021,41,support
+6b169e4407635289,sgz_hk,2022-12-18,1,2.0.10021,33,pay_balance support
+6b5944d7588d0288,sgz_hk,2022-12-18,1,2.0.10021,19,account support
+73317fe8376cb00d,sgz_hk,2022-12-18,1,2.0.10021,91,support
+7345de190ae34685,sgz_hk,2022-12-18,1,2.0.10021,18,support
+73efe9e1a6831867,sgz_hk,2022-12-18,1,2.0.10021,21,stability support
+77ed23f08cc59799,sgz_hk,2022-12-18,1,2.0.10021,64,pay_balance stability support
+805f1a3e3567c46b,sgz_hk,2022-12-18,1,2.0.10021,9,support
+81962cce63ab512f,sgz_hk,2022-12-18,1,2.0.10021,35,pay_balance account
+829eb1459b428f03,sgz_hk,2022-12-18,1,2.0.10021,11,support
+8431bac313ea92ee,sgz_hk,2022-12-18,1,2.0.10021,6,
+848f967452a928e2,sgz_hk,2022-12-18,1,2.0.10021,72,pay_balance stability support
+88850e4ce3ea0a78,sgz_hk,2022-12-18,1,2.0.10021,19,stability
+95cc909f4c3db529,sgz_hk,2022-12-18,1,2.0.10021,45,stability support
+9a0151e207c438dd,sgz_hk,2022-12-18,1,2.0.10021,41,stability support
+9dad37789d78dff0,sgz_hk,2022-12-18,1,2.0.10021,113,support
+9f491d4115e32b3a,sgz_hk,2022-12-18,1,2.0.10021,134,stability account
+a55b6143f08e47f7,sgz_hk,2022-12-18,1,2.0.10021,7,
+adbf20e94149b4c9,sgz_hk,2022-12-18,1,2.0.10021,10,stability
+ae0d75a349e4cac7,sgz_hk,2022-12-18,1,2.0.10021,9,support
+b2e50a37cd08983c,sgz_hk,2022-12-18,1,2.0.10021,50,stability support
+b679b3d140c922cc,sgz_hk,2022-12-18,1,2.0.10021,28,stability support
+b7b5bcc68b33d7cc,sgz_hk,2022-12-18,1,2.0.10021,72,stability support
+b8ccc085a060c57c,sgz_hk,2022-12-18,1,2.0.10021,6,
+b93e7f6c793fc4ad,sgz_hk,2022-12-18,1,2.0.10021,34,stability support
+b9fb9d49def832fd,sgz_hk,2022-12-18,1,2.0.10021,44,stability support
+bc8e8c4435a4de83,sgz_hk,2022-12-18,1,2.0.10021,21,stability support
+bf984533da46aa42,sgz_hk,2022-12-18,1,2.0.10021,65,pay_balance account support
+c0c10984dac30faa,sgz_hk,2022-12-18,1,2.0.10021,9,stability
+c2fcdfd3b8c4bf33,sgz_hk,2022-12-18,1,2.0.10021,27,stability
+c3e3077ac6a582e3,sgz_hk,2022-12-18,1,2.0.10021,131,support
+cdec2d018179350e,sgz_hk,2022-12-18,1,2.0.10021,14,stability support
+d397c2a39f09858b,sgz_hk,2022-12-18,1,2.0.10021,33,account
+d608e22aff08d57f,sgz_hk,2022-12-18,1,2.0.10021,25,stability support
+da68cb177bce4c61,sgz_hk,2022-12-18,1,2.0.10021,52,stability support
+dabdd50e6f4fc74a,sgz_hk,2022-12-18,1,2.0.10021,91,stability support
+de3841d4aa22e3c8,sgz_hk,2022-12-18,1,2.0.10021,80,support
+de8dd0ec0da4836a,sgz_hk,2022-12-18,1,2.0.10021,31,support
+eb373e7165733841,sgz_hk,2022-12-18,1,2.0.10021,44,pay_balance stability support
+f07ffaa62507bf11,sgz_hk,2022-12-18,1,2.0.10021,55,account support
+f933d7dbdf4331e2,sgz_hk,2022-12-18,1,2.0.10021,17,
+fa20b45924ed26de,sgz_hk,2022-12-18,1,2.0.10021,10,support
+08a95ce575701035,sgz_hk,2022-12-19,1,2.0.10021,14,
+1750c7961aa829c4,sgz_hk,2022-12-19,1,2.0.10021,30,support
+813bbd8e8f37fd46,sgz_hk,2022-12-19,1,2.0.10021,32,stability support
+8a8005c14455e62a,sgz_hk,2022-12-19,1,2.0.10021,127,stability account support
+c0866b96c665d7de,sgz_hk,2022-12-19,1,2.0.10021,10,
+c2a44c6bb8000b18,sgz_hk,2022-12-19,1,2.0.10021,38,support
+c91dfae8fc878beb,sgz_hk,2022-12-19,2,2.0.10021,28,
+293e7718791e2cbc,sgz_hk,2022-12-20,1,2.0.10021,10,
+b1ea1352e2eb5dd5,sgz_hk,2022-12-20,1,2.0.10021,104,pay_balance stability support
+b6c7a6fd39322fe4,sgz_hk,2022-12-20,1,2.0.10021,78,pay_balance stability support
+b98c3922ff1a149d,sgz_hk,2022-12-20,1,2.0.10021,142,stability support matchmaking onboarding_ui
+eb78b5bce5562049,sgz_hk,2022-12-20,1,2.0.10021,12,
+77c84bc82f61719b,sgz_hk,2022-12-21,1,2.0.10021,14,support
+821cb48d4501cbe6,sgz_hk,2022-12-21,1,2.0.10021,19,support
+a340cda92877c43c,sgz_hk,2022-12-21,5,2.0.10021,19,
+a5b37e32da69a2cd,sgz_hk,2022-12-21,1,2.0.10021,31,stability
+b0b4763f93bd0cce,sgz_hk,2022-12-21,1,2.0.10021,21,pay_balance support
+c6e7bb85c81cbd59,sgz_hk,2022-12-21,1,2.0.10021,11,
+c75318f819a72a57,sgz_hk,2022-12-21,1,2.0.10021,10,
+f014d4edd7a8adf9,sgz_hk,2022-12-21,1,2.0.10021,70,pay_balance
+55eb76f493389cf1,sgz_hk,2022-12-22,1,2.0.10021,8,support
+841480c2cb6d18b6,sgz_hk,2022-12-23,1,2.0.10021,13,support
+fdfa9efd6a758c4d,sgz_hk,2022-12-29,1,2.0.10021,76,stability support
+7a0fe21ba702b98b,sgz_hk,2023-01-02,5,2.0.10021,12,
+e6af3d77392fcb53,sgz_hk,2023-01-03,1,2.0.10021,7,content
+065cad2ed9502a92,sgz_hk,2023-01-09,1,2.0.10021,62,pay_balance
+4122290ea9bbb194,sgz_hk,2023-02-09,1,2.0.10021,6,
+394210cd27999eab,sgz_hk,2023-02-18,5,2.0.10021,22,
+66dfac554ec28da0,sgz_hk,2023-02-27,5,2.0.10021,17,
+717c9d9da3111d00,sgz_hk,2023-03-22,1,2.0.10021,129,content
+83cba0a8cd18fb5f,sgz_hk,2023-04-04,5,2.0.10023,4,
+0940ddb1924c59a6,sgz_hk,2023-04-08,1,2.0.10023,47,stability account support
+2167c394d59a3dcd,sgz_hk,2023-04-08,1,2.0.10023,29,stability
+aa85dbb821124889,sgz_hk,2023-04-08,1,2.0.10023,160,pay_balance stability
+f2716992117fc647,sgz_hk,2023-04-08,1,2.0.10023,99,stability account support
+5f5e7ef69b78c3b9,sgz_hk,2023-04-09,1,2.0.10023,63,stability account
+53f811c07ecee9d5,sgz_hk,2023-04-16,5,2.0.10023,28,
+e3879994cde7995e,sgz_hk,2023-04-20,5,2.0.10023,32,
+b4b30f64d7eb6e71,sgz_hk,2023-04-25,5,2.0.10023,30,
+931f0717146c4088,sgz_hk,2023-05-19,1,2.0.10023,35,
+d1feb8d0e26808fa,sgz_hk,2023-05-22,1,2.0.10023,16,stability
+dd857e581d9cb4a0,sgz_hk,2023-05-31,3,2.0.10023,38,
+ba2f6827afeb25c2,sgz_hk,2023-06-15,3,2.0.10023,31,
+5a76989e122424c2,sgz_hk,2023-07-01,1,2.0.10024,46,
+29d6f1712e43df32,sgz_hk,2023-07-12,1,2.0.10024,65,pay_balance
+5511c1adb6743a6a,sgz_hk,2023-08-14,1,2.0.10026,72,pay_balance support
+7c72d8ba60da8a84,sgz_hk,2023-08-24,4,2.0.10026,4,
+400ceb4faa357506,sgz_hk,2023-08-31,1,2.0.10026,129,
+640895ff2815fcc0,sgz_hk,2023-09-28,5,2.0.10026,13,
+c634c2424efc0c60,sgz_hk,2023-10-19,5,2.0.10026,12,
+be302fd67eb86570,sgz_hk,2023-10-23,1,2.0.10026,21,
+d712845093df4446,sgz_hk,2023-11-09,5,2.0.10026,60,
+d98f7e746d94b12f,sgz_hk,2023-11-25,1,2.0.10027,8,account
+65a6b54a486f1a5b,sgz_hk,2023-11-28,1,2.0.10027,16,pay_balance
+f636cb5b32f2b691,sgz_hk,2023-12-06,2,2.0.10027,27,
+315bbc956ca858da,sgz_hk,2024-01-02,5,2.0.10028,4,
+b50c6bf63b1c0f30,sgz_hk,2024-01-12,1,2.0.10029,25,pay_balance
+1d0b2e134b4d0d0c,sgz_hk,2024-01-22,1,2.0.10029,39,
+bd1605146d659d05,sgz_hk,2024-02-24,1,2.0.10030,38,
+9495cd21963f935a,sgz_hk,2024-03-09,5,2.0.10030,2,
+2b6c95ec53b12533,sgz_hk,2024-03-12,1,2.0.10030,28,pay_balance
+795c65051db33a16,sgz_hk,2024-03-19,1,2.0.10030,57,
+33998702648538b8,sgz_hk,2024-03-22,1,2.0.10030,3,
+1ff2327c86f2141f,sgz_hk,2024-04-03,1,2.0.10031,17,
+9aa86e4d4e4f9eb2,sgz_hk,2024-04-06,1,2.0.10031,7,pay_balance
+8ee24fd35debad77,sgz_hk,2024-04-14,1,2.0.10032,26,support
+e7a4a1225ffd4dfb,sgz_hk,2024-05-03,5,2.0.10032,9,
+b87a069d8b150e41,sgz_hk,2024-06-05,2,2.0.10032,20,stability
+1ac8c6a22d946e1f,sgz_hk,2024-06-08,1,2.0.10032,37,pay_balance
+1abe250709e53a3f,sgz_hk,2024-07-02,4,2.0.10034,8,
+06203aaa3827ec90,sgz_hk,2024-07-09,1,2.0.10034,23,pay_balance
+67ddc6ba174d5874,sgz_hk,2024-08-13,1,2.0.10034,35,
+d1b086a6b768d6ad,sgz_hk,2024-08-26,4,2.0.10036,98,support
+cd7f4309242b97df,sgz_hk,2024-08-28,5,2.0.10036,84,
+9e6b29f6c3f42b3d,sgz_hk,2024-09-23,3,2.0.10037,87,translation
+f22a7c97719e20dc,sgz_hk,2024-09-26,1,2.0.10038,45,pay_balance
+83c84d12191ebcc2,sgz_hk,2024-09-28,1,2.0.10038,17,account
+5d540b5a9c62f491,sgz_hk,2024-11-16,5,2.0.10039,33,
+6dcb22ae3a8e39e2,sgz_hk,2024-12-10,1,2.0.10040,70,
+84c72a2cb2c98226,sgz_hk,2024-12-11,1,2.0.10040,9,
+e9222959fa6836a1,sgz_hk,2025-01-12,1,2.0.10041,33,pay_balance
+7127712966f0959a,sgz_tw,2022-12-20,1,2.0.10021,17,stability support
+9e7fb3c815cf1d96,sgz_tw,2022-12-20,2,2.0.10021,9,
+be608a58eff2a88f,sgz_tw,2022-12-20,1,2.0.10021,7,support
+ca36dbc145064c51,sgz_tw,2022-12-20,1,2.0.10021,12,support
+ded07f288130ea3e,sgz_tw,2022-12-20,1,2.0.10021,20,stability support
+e2f179ea75252aa2,sgz_tw,2022-12-20,1,2.0.10021,32,support
+00351e3953e93d3b,sgz_tw,2022-12-21,1,2.0.10021,96,stability account support
+2a781d3371ba93f1,sgz_tw,2022-12-21,1,2.0.10021,29,
+38a027406eb127a7,sgz_tw,2022-12-21,1,2.0.10021,551,pay_balance stability purchase support content
+393a673a489cf1a4,sgz_tw,2022-12-21,5,2.0.10021,56,support
+4432dfa7e00d56e9,sgz_tw,2022-12-21,1,2.0.10021,6,
+4eb1e607962fb48e,sgz_tw,2022-12-21,1,2.0.10021,86,pay_balance support
+66cb8ff3b987711f,sgz_tw,2022-12-21,1,2.0.10021,36,support
+782c3aa12c02dd0d,sgz_tw,2022-12-21,1,2.0.10021,55,support
+addffb6b6d462ebd,sgz_tw,2022-12-21,1,2.0.10021,7,support
+bdfe1551ad848d50,sgz_tw,2022-12-21,1,2.0.10021,140,pay_balance stability support
+e6b68b200244d45e,sgz_tw,2022-12-21,1,2.0.10021,36,support
+ed20030f17ec9407,sgz_tw,2022-12-21,1,2.0.10021,37,pay_balance
+f143b56ff16dea2f,sgz_tw,2022-12-21,1,2.0.10021,30,pay_balance
+f42f5338c941397e,sgz_tw,2022-12-21,1,2.0.10021,24,pay_balance support
+f816a999e79af856,sgz_tw,2022-12-21,1,2.0.10021,15,pay_balance
+82ba2a7053dfd44f,sgz_tw,2022-12-22,1,2.0.10021,42,support
+ebc2b614dfe8a3cc,sgz_tw,2022-12-22,1,2.0.10021,33,support
+4b1b4cbf5cb430f7,sgz_tw,2022-12-23,1,2.0.10021,103,support
+c7283b30ec5e6339,sgz_tw,2022-12-23,1,2.0.10021,29,content
+32692858f7175f2d,sgz_tw,2022-12-29,1,2.0.10021,12,
+66e11a906b0cbcb6,sgz_tw,2022-12-31,1,2.0.10021,44,stability support
+a5718b5bb3a28f9e,sgz_tw,2023-01-04,5,2.0.10021,20,
+ef1c326997839239,sgz_tw,2023-01-04,5,2.0.10021,16,
+a92b5d389ce7110c,sgz_tw,2023-01-05,5,2.0.10021,4,
+d556a3f416e03740,sgz_tw,2023-01-07,1,2.0.10021,31,content
+70f49bc5b8096dfe,sgz_tw,2023-01-12,1,2.0.10021,25,content
+34cf0a48888d3b39,sgz_tw,2023-01-13,4,2.0.10021,11,content
+ab1f6e92a82fccab,sgz_tw,2023-01-15,3,2.0.10021,11,content
+7b6a7fce25abd6ee,sgz_tw,2023-01-17,5,2.0.10021,14,
+52b25e9064502c81,sgz_tw,2023-01-18,1,2.0.10021,108,pay_balance
+ecb6db7796bbed24,sgz_tw,2023-01-23,3,2.0.10021,37,stability
+b5997eca3d595052,sgz_tw,2023-01-25,5,2.0.10021,15,
+2e857494c2f742f3,sgz_tw,2023-01-26,5,2.0.10021,16,
+3da59fe33ff60f33,sgz_tw,2023-01-28,1,2.0.10021,79,pay_balance cheating_env
+d14449df51751aca,sgz_tw,2023-01-28,4,2.0.10021,112,pay_balance content
+286e1232ae9ed02e,sgz_tw,2023-01-29,5,2.0.10021,33,
+3f140e1b83473b7e,sgz_tw,2023-02-02,1,2.0.10021,7,pay_balance
+43e7f571fac3cdef,sgz_tw,2023-02-03,5,2.0.10021,10,account
+8877dbb765a6e379,sgz_tw,2023-02-17,1,2.0.10021,10,pay_balance
+eb8eba49df27d3a1,sgz_tw,2023-02-28,1,2.0.10021,43,support matchmaking
+8f4560a988d64ab1,sgz_tw,2023-03-01,1,2.0.10021,36,pay_balance
+d7735fa178463cba,sgz_tw,2023-03-01,1,2.0.10021,7,matchmaking
+50e61d9b3fdd64d0,sgz_tw,2023-03-05,1,2.0.10021,15,content
+5a8e2aeb9c1a0a8b,sgz_tw,2023-03-07,1,2.0.10021,54,pay_balance matchmaking
+98863b7e16c5ddb9,sgz_tw,2024-01-04,5,2.0.10030,4,
+e92fe5786903d243,sgz_tw,2024-01-04,1,2.0.10030,65,pay_balance
+8737fa78d9a17837,sgz_tw,2024-02-07,1,2.0.10032,39,pay_balance
+2bdc198d0eb5a908,sgz_tw,2024-02-10,1,2.0.10032,6,pay_balance
+9e79e520dc4e12df,sgz_tw,2024-02-15,5,2.0.10032,2,
+a3d2c9a992b31aa0,sgz_tw,2024-02-23,1,2.0.10032,41,pay_balance stability
+e6b86f5b95497cb3,sgz_tw,2024-02-24,5,2.0.10032,30,
+02dd3ae257be9e54,sgz_tw,2024-02-27,5,2.0.10032,72,
+479120c6ceabeaa6,sgz_tw,2024-03-05,1,2.0.10032,63,content
+dd65035087742885,sgz_tw,2024-03-08,1,2.0.10032,52,pay_balance
+9f0543e582f1a912,sgz_tw,2024-03-20,1,2.0.10032,22,support
+f6f28c67f81c4d2c,sgz_tw,2024-03-26,5,2.0.10033,12,
+cc11ec841cee7bfb,sgz_tw,2024-03-31,1,2.0.10033,106,pay_balance content
+453d35b9237d1c06,sgz_tw,2024-04-07,1,2.0.10033,3,
+d45b5d4b28857e33,sgz_tw,2024-04-07,1,2.0.10034,83,pay_balance
+8ce5e263cb969218,sgz_tw,2024-04-11,5,2.0.10034,9,
+bc2f84374ec8d2ac,sgz_tw,2024-04-11,1,2.0.10034,4,
+782905cd38510b86,sgz_tw,2024-05-02,5,2.0.10034,10,
+16c4df7f4f4aab8b,sgz_tw,2024-05-10,5,2.0.10034,10,
+5d74b701e1e21196,sgz_tw,2024-05-17,5,2.0.10034,9,
+b29f6752da3d39fe,sgz_tw,2024-05-24,5,2.0.10034,84,
+a0ac952ceb8c7b06,sgz_tw,2024-05-28,5,2.0.10034,18,
+582cb3e7b9aa1525,sgz_tw,2024-06-02,1,2.0.10034,132,stability account support cheating_env
+8815c7785207918e,sgz_tw,2024-06-05,5,2.0.10034,11,
+44e4283f8479170a,sgz_tw,2024-06-07,5,2.0.10034,17,
+7f5e0adcb98ed4ef,sgz_tw,2024-06-15,4,2.0.10035,24,
+3b97f2ed1898f97b,sgz_tw,2024-06-21,1,2.0.10036,46,pay_balance cheating_env
+407c4a9217e48fcd,sgz_tw,2024-06-29,5,2.0.10036,5,
+314f6580c66796ce,sgz_tw,2024-06-30,5,2.0.10036,74,
+b413309cb6574b58,sgz_tw,2024-07-07,1,2.0.10036,43,
+153a41e146d33624,sgz_tw,2024-07-08,5,2.0.10036,12,
+876963a103dccd63,sgz_tw,2024-07-10,1,2.0.10036,95,pay_balance
+ce5fe342b333e565,sgz_tw,2024-07-11,1,2.0.10036,23,stability
+a1253294f1bbf339,sgz_tw,2024-07-19,5,2.0.10036,4,
+211569ca820cc3cc,sgz_tw,2024-07-20,1,2.0.10036,36,
+dbd337d990d99785,sgz_tw,2024-07-26,5,2.0.10036,82,
+c9455badefb9103c,sgz_tw,2024-08-01,2,2.0.10036,33,pay_balance support
+e9ed825dcd76c202,sgz_tw,2024-08-04,1,2.0.10036,24,account
+379f26c924f65efd,sgz_tw,2024-08-07,5,2.0.10036,11,
+6f034ee2565ea62f,sgz_tw,2024-08-07,2,2.0.10036,136,
+c4a95835bdde13f8,sgz_tw,2024-08-07,3,2.0.10036,22,
+802b95ede3d9014c,sgz_tw,2024-08-09,5,2.0.10036,29,
+da0680bf83984bb3,sgz_tw,2024-08-09,5,2.0.10036,6,
+0e8446ba0ff6c6f7,sgz_tw,2024-08-10,1,2.0.10036,48,stability account
+40a179a569206256,sgz_tw,2024-08-10,1,2.0.10036,19,pay_balance
+35a706f44a99c0aa,sgz_tw,2024-08-11,1,2.0.10036,102,pay_balance
+8e62c6dd90789f6c,sgz_tw,2024-08-18,1,2.0.10038,22,stability
+7de7f75563b75204,sgz_tw,2024-08-20,5,2.0.10038,150,
+4727121cb5aa2660,sgz_tw,2024-08-24,5,2.0.10038,24,
+d500ac96489168b1,sgz_tw,2024-08-24,5,2.0.10038,185,
+69bd52a49a12e033,sgz_tw,2024-08-29,1,2.0.10039,57,content
+c987a6bea82c3cbb,sgz_tw,2024-09-01,1,2.0.10039,16,cheating_env
+30d3ee5af372b949,sgz_tw,2024-09-02,2,2.0.10039,154,pay_balance content
+2c1f0d31ec9d12cf,sgz_tw,2024-09-04,4,2.0.10039,24,stability
+55c7feffd6d81549,sgz_tw,2024-09-08,5,2.0.10039,28,
+7e26b1a4b2a19237,sgz_tw,2024-09-27,5,2.0.10040,25,
+608ec9ef13d5bca1,sgz_tw,2024-10-09,1,2.0.10040,335,pay_balance matchmaking
+0d28eae87adf113e,sgz_tw,2024-10-12,1,2.0.10040,13,
+4fc1e09a2ae92114,sgz_tw,2024-11-19,1,2.0.10041,25,stability
+965abfe229db82d8,sgz_tw,2024-12-27,5,2.0.10042,11,
+f368b09d2e9b3f1a,sgz_tw,2025-01-03,1,2.0.10043,80,support
+34a950655cab2021,sgz_tw,2025-01-12,1,2.0.10043,26,pay_balance
+c607740b955aa691,sgz_tw,2025-01-12,1,2.0.10043,64,pay_balance account support
+8c5d5a92079de24e,sgz_tw,2025-01-13,1,2.0.10043,51,
+4d34e58aedbe36d6,sgz_tw,2025-01-17,5,2.0.10043,37,
+751a34a1a2d3e5f8,sgz_tw,2025-01-20,1,2.0.10043,47,pay_balance
+f1954778c257ae79,sgz_tw,2025-01-22,5,2.0.10043,55,
+f28b1c116ae3ba2e,sgz_tw,2025-02-04,5,2.0.10043,11,
+21362e45d4d3d9e3,sgz_tw,2025-02-20,5,2.0.10043,78,
+d500cad54c4b46d3,sgz_tw,2025-03-01,1,2.0.10044,23,pay_balance
+9bca0c136809fbf1,sgz_tw,2025-03-04,1,2.0.10044,43,purchase
+e8a7aa309b69e250,sgz_tw,2025-04-02,5,2.0.10044,16,
+3db98568b27d433d,sgz_tw,2025-04-03,1,2.0.10044,116,
+6688e8220ac95f40,sgz_tw,2025-04-09,1,2.0.10044,43,support
+3a752a5c253a1d23,sgz_tw,2025-04-15,1,2.0.10044,35,pay_balance
+00c8c660939dfc5b,sgz_tw,2025-04-20,5,2.0.10044,19,
+7e375bdb369d08d3,sgz_tw,2025-04-20,5,2.0.10044,128,
+68c4b1f1202e5802,sgz_tw,2025-05-03,1,2.0.10045,56,cheating_env
+c288ecaeecce1e28,sgz_tw,2025-05-07,1,2.0.10045,96,pay_balance account content
+1abe89f6d97a3711,sgz_tw,2025-05-15,1,2.0.10045,12,support
+0eff78b9f2f6238d,sgz_tw,2025-05-17,1,2.0.10045,35,
+9a94feaf3ab1c9b3,sgz_tw,2025-05-23,1,2.0.10045,147,pay_balance
+682608435cf67998,sgz_tw,2025-05-28,1,2.0.10046,28,pay_balance
+be7dd9340a4b2c57,sgz_tw,2025-05-28,1,2.0.10046,107,support
+c7b72ea36bd1ceeb,sgz_tw,2025-05-28,3,2.0.10046,21,pay_balance content
+d637497f3016242a,sgz_tw,2025-05-28,1,2.0.10046,48,content
+2189c3edcc811d70,sgz_tw,2025-05-29,1,2.0.10046,72,
+bb418f5680ba8f98,sgz_tw,2025-05-29,1,2.0.10046,8,
+c651b344bc476c41,sgz_tw,2025-05-29,1,2.0.10046,92,pay_balance
+06ab357d24966c39,sgz_tw,2025-05-30,1,2.0.10046,20,
+17c241cc4fde8dd8,sgz_tw,2025-05-30,1,2.0.10046,17,pay_balance
+2c82ea8dec20279b,sgz_tw,2025-05-30,1,2.0.10046,220,stability
+608351a40f4a82df,sgz_tw,2025-05-30,1,2.0.10046,36,
+960c7caa3876f729,sgz_tw,2025-05-30,1,2.0.10046,67,pay_balance
+a98686add241becd,sgz_tw,2025-05-30,1,2.0.10046,54,pay_balance
+ca4ecb5c61c5cbb5,sgz_tw,2025-05-30,1,2.0.10046,18,support
+e5de97f0f8651a25,sgz_tw,2025-05-30,1,2.0.10046,34,pay_balance
+574155fd8cc3267b,sgz_tw,2025-05-31,1,2.0.10046,24,pay_balance
+8f9b1e9ab0d03b48,sgz_tw,2025-05-31,1,2.0.10046,114,pay_balance stability
+6f0413260abaa7d9,sgz_tw,2025-06-01,1,2.0.10046,34,pay_balance
+f18badd3d0d2d832,sgz_tw,2025-06-01,1,2.0.10046,45,
+5304f05d33ca08a1,sgz_tw,2025-06-05,1,2.0.10046,36,account
+6d3b05550be08e43,sgz_tw,2025-06-05,1,2.0.10046,12,
+9374bcf07b29fbc6,sgz_tw,2025-06-08,1,2.0.10046,74,
+e847e951c0772d83,sgz_tw,2025-06-22,1,2.0.10046,26,
+176217cafb1aa584,sgz_tw,2025-06-23,1,2.0.10046,33,pay_balance
+dfbfe3ac733c4d7d,sgz_tw,2025-06-24,1,2.0.10046,18,
+a2dce691c5729b4b,sgz_tw,2025-06-25,1,2.0.10046,148,pay_balance
+4ca81b693b603e69,sgz_tw,2025-06-27,5,2.0.10046,14,
+2928291b2df0054f,sgz_tw,2025-07-08,1,2.0.10047,39,pay_balance
+25731a61612b0d7d,sgz_tw,2025-07-17,1,2.0.10047,45,
+e9f35d9f99a261c0,sgz_tw,2025-07-18,5,2.0.10047,4,
+196983bc6f6de7a6,sgz_tw,2025-08-02,4,2.0.10048,176,pay_balance stability
+08d5bf27772fb824,sgz_tw,2025-08-23,1,2.0.10048,92,pay_balance
+86588e081e70ae0a,sgz_tw,2025-08-26,2,2.0.10048,36,
+390ebe7939117746,sgz_tw,2025-08-30,1,2.0.10048,89,pay_balance
+ddc9b3a49c9a488a,sgz_tw,2025-09-03,3,2.0.10048,36,
+2d918ec0a0fbdfa8,sgz_tw,2025-09-04,1,2.0.10048,22,
+6f7ee7ddd6151c25,sgz_tw,2025-09-05,1,2.0.10048,93,pay_balance support
+c0ea361ed2cc1170,sgz_tw,2025-09-24,4,2.0.10049,36,
+bb1c6bd66ad14e2c,sgz_tw,2025-09-26,1,2.0.10049,28,stability account support
+c79d4c5895e97abb,sgz_tw,2025-09-27,4,2.0.10049,36,stability
+a71ab256c9b91f92,sgz_tw,2025-09-29,1,2.0.10049,54,pay_balance
+63fb1b9648739d6d,sgz_tw,2025-10-05,5,2.0.10050,73,
+c969e17328de3dd9,sgz_tw,2025-10-14,1,2.0.10050,66,stability support content
+c45047cbe6a9cdaa,sgz_tw,2025-10-18,1,2.0.10050,30,pay_balance
+f04d789a2848f422,sgz_tw,2025-10-19,1,2.0.10050,93,purchase
+5c0a67be5c8099c4,sgz_tw,2025-10-20,1,2.0.10050,318,pay_balance content
+8c8785c7f8e6917e,sgz_tw,2025-10-23,1,2.0.10050,22,pay_balance
+15aba9b4c186a675,sgz_tw,2025-10-29,1,2.0.10050,40,
+095e93fc2b3b18dd,sgz_tw,2025-11-27,1,2.0.10051,23,pay_balance
+f124ef45b200973b,sgz_tw,2025-11-27,1,2.0.10051,11,
+e02b931d2d0be466,sgz_tw,2025-11-30,5,2.0.10051,13,
+2c130e126f52c4a8,sgz_tw,2025-12-01,3,2.0.10051,14,stability
+55b45177067fb6ab,sgz_tw,2025-12-02,1,2.0.10051,18,account
+e85907d9ed2e7970,sgz_tw,2025-12-03,2,2.0.10051,75,pay_balance
+4fb821acc2372e24,sgz_tw,2025-12-07,5,2.0.10051,14,
+36b4b0dfc4699340,sgz_tw,2025-12-08,1,2.0.10051,7,
+d3b25279a90f6144,sgz_tw,2025-12-31,5,2.0.10051,10,
+0a6412357df8c0e2,sgz_tw,2026-01-02,1,2.0.10051,32,
+49dc020f13f44b01,sgz_tw,2026-01-07,1,2.0.10052,5,
+806d92d77398cdeb,sgz_tw,2026-01-09,1,2.0.10052,13,
+0e28618496577b72,sgz_tw,2026-01-11,5,2.0.10052,22,
+8eed9431002e61d7,sgz_tw,2026-01-29,1,2.0.10052,29,pay_balance
+01af90ea9d64fd31,sgz_tw,2026-02-08,3,2.0.10052,86,
+136a1bf321b50968,sgz_tw,2026-02-09,1,2.0.10052,29,pay_balance
+718ccde0ccb4af8d,sgz_tw,2026-02-09,5,2.0.10053,60,
+2f26bd8735c84616,sgz_tw,2026-03-05,1,2.0.10053,133,pay_balance
+0d1113356523a8c4,sgz_tw,2026-03-11,5,2.0.10053,8,
+e881069fb4a0c0e6,sgz_tw,2026-03-24,5,2.0.10053,8,
+f04a237299ecbdba,sgz_tw,2026-03-27,1,2.0.10053,26,
+146c1cf3902f1ab2,sgz_tw,2026-03-30,5,2.0.10053,10,
+3ef9d48f5d4d7bee,sgz_tw,2026-03-31,5,2.0.10053,17,stability
+bf51b45d12707d19,sgz_tw,2026-04-15,5,2.0.10053,25,
+9284340d9f6890eb,sgz_tw,2026-04-22,1,2.0.10053,32,onboarding_ui
+57416242899ab6b4,sgz_tw,2026-04-23,1,2.0.10053,8,
+175148b9dc233107,sgz_tw,2026-05-12,1,2.0.10053,75,pay_balance
+28a86e4dc614eaf7,sgz_tw,2026-05-28,2,2.0.10053,49,stability
+4f6c7031c275e949,sgz_tw,2026-05-31,1,2.0.10053,63,stability support
+a71f63c872362db8,sgz_tw,2026-06-01,5,2.0.10053,26,
+ae0e505a72af1d73,sgz_tw,2026-06-03,5,2.0.10053,29,
+19855a6529d1cb25,sgz_tw,2026-06-04,2,2.0.10053,66,pay_balance content
+81b4db4f39e9fd32,sgz_tw,2026-06-13,1,2.0.10053,64,account support content
+a15c46c277a8eeab,sgz_tw,2026-06-17,1,2.0.10053,7,pay_balance
+b0758c422f576b78,sgz_tw,2026-06-21,5,2.0.10053,13,
+8549ca5e7b528e61,sgz_tw,2026-06-25,1,2.0.10054,29,
+f4f27f1a3272048e,sgz_tw,2026-06-27,1,2.0.10054,44,
+7b634c8650420c8a,sgz_tw,2026-07-04,1,2.0.10054,171,pay_balance support
+97b5d805a3dfe39c,sgz_tw,2026-07-08,1,2.0.10054,71,pay_balance
+a0fbf6fcc68e33d4,sgz_tw,2026-07-10,2,2.0.10054,7,
+b50dbda51ac10792,sgz_tw,2026-07-11,5,2.0.10054,4,
+0b608ad3a1ae148a,sgz_tw,2026-07-13,1,2.0.10054,53,stability
+18472eaca5fe3f77,sgz_tw,2026-07-15,1,2.0.10054,227,pay_balance
+85b9b7360250ec29,sgz_tw,2026-07-18,1,2.0.10054,12,
+a0278c3d33777cee,sgz_tw,2026-07-25,1,2.0.10054,27,
+7aa12d1d82d640d2,sgz_tw,2026-07-26,1,2.0.10054,205,pay_balance content
+cf52919039fc0d88,sgz_tw,2026-08-13,4,2.0.10054,15,pay_balance
+df07e7a6785aaf83,sgz_tw,2026-08-14,1,2.0.10054,16,
+9bd5c326fa5b71fe,sgz_tw,2026-08-22,5,2.0.10054,40,
+78db8dd88a1aba8c,sgz_tw,2026-09-06,1,2.0.10055,40,pay_balance
+d29587179f9dfc5b,sgz_tw,2026-09-10,5,2.0.10055,15,
+7265d3de88bd329b,sgz_tw,2026-09-17,1,2.0.10055,83,pay_balance
+851f69e9dbeb6280,sgz_tw,2026-09-20,1,2.0.10055,24,pay_balance
+c51a63319b8c56d6,sgz_tw,2026-09-26,1,2.0.10055,4,
+b3e7fa9cb69a2e8b,sgz_tw,2026-10-01,5,2.0.10055,10,
+ba176895deb24070,sgz_tw,2026-10-02,1,2.0.10055,125,pay_balance
+ecbb25bf74e606d1,sgz_tw,2026-10-08,1,2.0.10055,10,
+92efd6c211e4928a,sgz_tw,2026-10-12,1,2.0.10055,32,pay_balance support
+d94e44c04916b6fe,sgz_tw,2026-10-20,5,2.0.10056,4,
+5f64bd8320226f81,sgz_tw,2026-11-02,5,2.0.10057,20,
+cd2632bbc13e74a4,sgz_tw,2026-11-07,4,2.0.10057,14,
+5d7be6bd021374f7,sgz_tw,2026-11-15,5,2.0.10057,74,
+d3340662db50b460,sgz_tw,2026-11-25,3,2.0.10057,28,
+fb63e8f60c693ec3,sgz_tw,2026-11-30,1,2.0.10058,52,
+d82e78051969286e,sgz_tw,2026-12-05,1,2.0.10058,52,pay_balance
+8c5a662569b4b85e,sgz_tw,2026-12-12,2,2.0.10058,25,pay_balance
+e52f0bb009a65a2b,sgz_tw,2026-12-15,5,2.0.10058,103,
+05cf570c4bb3b41a,sgz_tw,2026-12-17,1,2.0.10058,25,
+6bd61f425e070508,sgz_tw,2026-12-18,1,2.0.10058,61,pay_balance
+ad37a13c9aadb21a,sgz_tw,2026-12-18,1,2.0.10058,17,pay_balance
+8efe0dd0ec2345e2,szzb_tw,2017-06-30,5,1.1.730,27,
+261f87b505b2c173,szzb_tw,2017-07-04,5,1.1.730,11,
+e5040a297bfd107f,szzb_tw,2017-07-04,3,1.1.730,16,content onboarding_ui
+39e0603aa644d03b,szzb_tw,2017-07-06,5,1.1.730,25,
+80a0eb46a05d714a,szzb_tw,2017-07-06,5,1.1.730,17,
+eb7213cc8033fa05,szzb_tw,2017-07-06,5,1.1.730,20,
+00267f0283063d3a,szzb_tw,2017-07-07,5,1.1.730,24,
+16953a528c5168ab,szzb_tw,2017-07-07,5,1.1.730,26,
+1af67d338da0d2f5,szzb_tw,2017-07-07,5,1.1.730,7,
+220f9dfe92748288,szzb_tw,2017-07-07,5,1.1.730,4,
+2471ac60309449a6,szzb_tw,2017-07-07,5,1.1.730,19,
+359c60165e9ec3ae,szzb_tw,2017-07-07,5,1.1.730,10,
+3792f7b914201e15,szzb_tw,2017-07-07,5,1.1.730,25,
+4ae9015c6f4fb2a4,szzb_tw,2017-07-07,5,1.1.730,36,
+5217a592212f28f8,szzb_tw,2017-07-07,5,1.1.730,6,
+5cd521775b182b08,szzb_tw,2017-07-07,5,1.1.730,22,
+659336f7ee0ee961,szzb_tw,2017-07-07,5,1.1.730,24,
+893b61f1196a8b88,szzb_tw,2017-07-07,5,1.1.730,15,
+8a4063793ccf3c71,szzb_tw,2017-07-07,5,1.1.730,24,
+8ed678dd7f0072e1,szzb_tw,2017-07-07,5,1.1.730,18,
+94359c911be32ade,szzb_tw,2017-07-07,5,1.1.730,29,
+ac67842d6594d971,szzb_tw,2017-07-07,5,1.1.730,22,
+acf1c16a864ef04c,szzb_tw,2017-07-07,5,1.1.730,22,
+b20577c65e545f64,szzb_tw,2017-07-07,5,1.1.730,14,
+be6a00926d2ab2b6,szzb_tw,2017-07-07,5,1.1.730,17,
+c68fa78fcae066d0,szzb_tw,2017-07-07,5,1.1.730,28,
+d27491d784b706b2,szzb_tw,2017-07-07,5,1.1.730,26,
+0f14eb635370ce29,szzb_tw,2017-07-08,5,1.1.730,34,
+1a5cbcc1d9cf61fb,szzb_tw,2017-07-08,5,1.1.730,32,
+1cebbf27d86620e4,szzb_tw,2017-07-08,5,1.1.730,32,
+3261cce03bd50063,szzb_tw,2017-07-08,5,1.1.730,36,
+d359483548038b4d,szzb_tw,2017-07-08,5,1.1.730,28,
+17c7b98b0c46f550,szzb_tw,2017-07-09,5,1.1.730,18,
+29150e90fecede3c,szzb_tw,2017-07-09,5,1.1.730,3,
+689088cbd0f6dfb2,szzb_tw,2017-07-09,5,1.1.730,13,
+a0a94303fd8b4eed,szzb_tw,2017-07-09,5,1.1.730,2,
+a32c37677e0f168b,szzb_tw,2017-07-09,5,1.1.730,40,
+a421292b420fb902,szzb_tw,2017-07-09,5,1.1.730,54,
+bb940187a4902644,szzb_tw,2017-07-09,5,1.1.730,52,
+d01afddd9559943e,szzb_tw,2017-07-09,5,1.1.730,30,
+ed8090e70df210df,szzb_tw,2017-07-09,4,1.1.730,36,
+15ab4f3077f7081c,szzb_tw,2017-07-14,5,1.1.730,51,
+a610b668aa8bc502,szzb_tw,2017-07-14,5,1.1.730,19,
+4137f3ee1f6e82dd,szzb_tw,2017-07-16,5,1.1.730,8,
+9114695c67c7eb48,szzb_tw,2017-07-18,1,1.1.730,149,account purchase
+1d2ec181a0f66a35,szzb_tw,2017-07-20,5,1.1.730,48,
+2ab3eb51809e6f75,szzb_tw,2017-07-20,5,1.1.730,9,
+6e954ea682836ac1,szzb_tw,2017-07-20,5,1.1.730,11,
+e4c279198ddc1fb8,szzb_tw,2017-07-21,5,1.1.730,7,
+f6a20b785845f750,szzb_tw,2017-07-21,5,1.1.730,7,
+77bf2e94903f78ce,szzb_tw,2017-09-10,4,1.1.730,4,
+dcc3e5468bc72cd3,szzb_tw,2017-09-10,5,1.1.730,6,
+3ab7a3eab9411cbf,szzb_tw,2017-09-11,5,1.1.730,7,
+b114ff620c9a440f,szzb_tw,2017-09-12,5,1.1.730,4,
+27f280ef0334a648,szzb_tw,2017-09-14,4,1.1.730,29,
+f93cc7ac5ff35fce,szzb_tw,2017-09-15,4,1.1.730,5,
+01b0be58ecddb60a,szzb_tw,2017-09-21,5,1.1.730,15,
+37f4f37118361ebb,szzb_tw,2017-09-21,5,1.1.730,6,
+5ec96b962acf155c,szzb_tw,2017-09-21,5,1.1.730,5,
+689ebf4766ad02d3,szzb_tw,2017-09-21,5,1.1.730,10,
+776b7d6b42e7497a,szzb_tw,2017-09-22,5,1.1.730,24,
+741483195194561b,szzb_tw,2017-09-23,5,1.1.730,4,
+ae81b8fca2518b20,szzb_tw,2017-09-25,5,1.1.730,4,
+82d3dc013a397483,szzb_tw,2017-09-29,5,1.1.730,6,
+5ad9dc0230df80e1,szzb_tw,2017-10-06,5,1.1.730,9,
+b5934f31dad9509b,szzb_tw,2017-10-10,5,1.1.730,4,
+98662bf7b65681fd,szzb_tw,2017-10-19,5,1.1.730,6,
+8d5e242ec398212f,szzb_tw,2017-11-03,4,1.1.730,19,account
+f1a5bfda85e9c463,szzb_tw,2017-12-03,1,1.1.730,36,
+84418379c18559c2,szzb_tw,2017-12-08,5,1.1.730,30,
+4cee40fec9c45af2,szzb_tw,2017-12-14,5,1.1.730,3,
+9fd73c125dabb170,szzb_tw,2017-12-27,5,1.1.730,70,
+e928f705502e3102,szzb_tw,2017-12-30,5,1.1.730,12,
+4018b12aec83091f,szzb_tw,2018-01-18,5,1.1.730,20,
+5e98f745f0045a8f,szzb_tw,2018-01-19,4,1.1.730,13,
+793b7574aea401a4,szzb_tw,2018-01-20,5,1.1.730,9,
+b9765d9b277e0fa7,szzb_tw,2018-01-24,1,1.1.730,32,purchase
+cb9d5b111b60403b,szzb_tw,2018-02-01,5,1.1.760,11,
+030c552a03700e6e,szzb_tw,2018-02-02,4,1.1.760,4,
+131952cf3fa20e07,szzb_tw,2018-02-02,5,1.1.760,26,
+3db7fc1513dbb746,szzb_tw,2018-02-03,4,1.1.760,27,
+a45624ff7177e94a,szzb_tw,2018-02-03,5,1.1.760,4,
+e05bda6796e5a0e5,szzb_tw,2018-02-03,5,1.1.760,2,
+50622ca545782178,szzb_tw,2018-02-05,5,1.1.760,35,
+5c54cfdedbebcf5c,szzb_tw,2018-02-06,5,1.1.760,65,
+d0f9922143aa6c9b,szzb_tw,2018-02-06,5,1.1.760,2,
+05e65fa3bf46c434,szzb_tw,2018-02-10,5,1.1.760,7,
+73e4c55fb37f4dee,szzb_tw,2018-02-10,5,1.1.760,3,
+b9e57f77cbf59e47,szzb_tw,2018-02-10,4,1.1.760,18,pay_balance
+435285f1f026f77b,szzb_tw,2018-02-15,5,1.1.760,26,
+e36fe47242f63bd7,szzb_tw,2018-02-18,5,1.1.760,4,
+6f3beb148f131fb1,szzb_tw,2018-02-21,5,1.1.760,44,
+19b03c31085eb2ae,szzb_tw,2018-02-22,3,1.1.760,39,stability
+53fa7cefa80b03df,szzb_tw,2018-02-22,5,1.1.760,5,
+53e2b734623e69c7,szzb_tw,2018-02-24,5,1.1.760,8,
+bee7931c6a70d4e4,szzb_tw,2018-02-24,5,1.1.760,6,
+81afa8685ccb7c08,szzb_tw,2018-02-27,5,1.1.760,26,
+8f3c6fe1886a866b,szzb_tw,2018-02-28,5,1.1.760,6,
+0870999dd1366124,szzb_tw,2018-04-19,5,1.1.770,2,
+86e2cda0f1d9a568,szzb_tw,2018-04-19,5,1.1.770,2,
+ce04d6e2ace4307e,szzb_tw,2018-04-19,5,1.1.770,5,
+157ca7563fd1b0e7,szzb_tw,2018-04-28,1,1.1.770,43,stability
+99fa499b3505919f,szzb_tw,2018-05-02,5,1.1.770,4,
+481a2f9164816ad8,szzb_tw,2018-05-24,1,1.1.770,12,stability
+26895d8b89ac1acb,szzb_tw,2018-05-28,5,1.1.770,13,
+2c686c1b7fa1f5d7,szzb_tw,2018-06-22,5,1.1.770,17,
+6aa7a78ddb11ca6e,szzb_tw,2018-06-22,1,1.1.770,42,content
+7ac84cb147085830,szzb_tw,2018-07-13,2,1.1.770,27,pay_balance
+ea023b1b42a1d9dc,szzb_tw,2018-07-13,4,1.1.770,15,
+a363d8a38f52d694,szzb_tw,2018-07-14,5,1.1.770,13,
+8723bd987a61198b,szzb_tw,2018-07-18,5,1.1.770,10,
+be9af0d8f6a676cb,szzb_tw,2018-07-21,5,1.1.770,4,
+d2b3deda581c4d78,szzb_tw,2018-08-10,5,1.1.770,6,
+8861c3c8d680da59,szzb_tw,2018-08-11,1,1.1.770,108,account support
+f1949138f4443acc,szzb_tw,2018-08-11,1,1.1.770,27,account
+a54da66c823b55f1,szzb_tw,2018-08-12,1,1.1.770,50,account
+a2851ff8c131e132,szzb_tw,2018-08-13,1,1.1.770,9,
+384d18a49340a02a,szzb_tw,2018-08-31,5,1.1.770,8,
+0907f69dea001d20,szzb_tw,2018-09-19,5,1.1.770,45,
+b390d82f746dbc55,szzb_tw,2018-10-11,1,1.1.770,43,pay_balance
+f520d27531b7ca99,szzb_tw,2018-10-15,5,1.1.770,12,
+d6d14e0fc31d0758,szzb_tw,2018-10-16,1,1.1.770,26,purchase
+3939fbe83713055e,szzb_tw,2018-10-17,2,1.1.770,28,pay_balance
+c61d15ebb9019a51,szzb_tw,2018-11-05,1,1.1.810,125,pay_balance stability support
+d76fee0d84a2bafa,szzb_tw,2018-11-11,1,1.1.810,33,stability
+26b72386998d4f32,szzb_tw,2018-11-14,3,1.1.810,42,pay_balance
+492c629d82b8fe78,szzb_tw,2018-11-30,5,1.1.810,43,
+2af3c4c522b6ea0d,szzb_tw,2018-12-17,1,1.1.810,34,
+6a247e862a29d0e3,szzb_tw,2018-12-17,5,1.1.810,45,
+bf0d2c4406d50c3f,szzb_tw,2018-12-17,1,1.1.810,16,stability
+e3b3cdf22f8ab6ce,szzb_tw,2018-12-29,1,1.1.810,18,pay_balance
+db52ff5fbc273ef5,szzb_tw,2019-01-28,5,1.1.810,41,
+db093f4f88a2cb3b,szzb_tw,2019-03-09,2,1.1.810,20,
+836b749dd8572271,szzb_tw,2019-03-19,1,1.1.810,22,support
+1e56889b05600dfd,szzb_tw,2019-05-13,5,1.1.810,10,
+9d608361dcd86152,szzb_tw,2019-05-20,5,1.1.810,29,
+ac95ccb6727a6d5f,szzb_tw,2019-05-21,1,1.1.810,14,
+ebc7692a7cbba558,szzb_tw,2019-06-17,4,1.1.810,44,
+01b4595ae5c14a82,szzb_tw,2019-07-17,1,1.1.810,24,
+46b0d82329552fba,szzb_tw,2019-09-03,1,1.1.810,10,stability
+a2eca34e7408893f,szzb_tw,2019-09-03,3,1.1.810,81,pay_balance
+d74d422f8ca4fdfd,szzb_tw,2019-09-04,5,2.1.2,68,
+c655b0525ae86694,szzb_tw,2019-09-06,1,2.1.2,44,stability
+e00c6b95a687e809,szzb_tw,2019-10-17,5,2.1.2,67,
+316b6e205f05c8d3,szzb_tw,2019-10-29,5,2.1.2,41,
+2c7223cf77331991,szzb_tw,2019-11-09,1,2.1.2,32,stability
+bbde85e3cce85ba7,szzb_tw,2019-12-05,1,2.1.2,15,
+a4b4338acf70ba57,szzb_tw,2019-12-12,1,2.1.2,64,content
+07fa21ff002218e3,szzb_tw,2019-12-13,1,2.1.2,25,stability purchase
+0c9118c4abce2897,szzb_tw,2019-12-13,4,2.1.2,30,account
+0ab525aa479355a5,szzb_tw,2021-09-18,1,2.1.14,14,
+167f0c8f260d2bd3,szzb_tw,2021-09-26,4,2.1.14,10,pay_balance
+12e04a58ce3697fa,szzb_tw,2021-11-28,1,2.1.14,20,
+ad20d61aa5791de5,szzb_tw,2021-12-25,4,2.1.14,16,
+9987ab36af9b1a4c,szzb_tw,2022-03-29,4,2.1.14,10,
+ffd80fe1333d83a4,szzb_tw,2022-05-07,5,2.1.14,14,pay_balance
+9b85de456f7d2477,szzb_tw,2022-05-13,3,2.1.14,19,
+c77387d9bf8382b3,szzb_tw,2022-05-19,1,2.1.14,58,stability account
+52750ab2a27938f6,szzb_tw,2022-05-24,4,2.1.14,35,account
+a28ecc2e1a87e2c0,szzb_tw,2022-07-01,5,3.1.2,2,
+e39dfec54f95b0d6,szzb_tw,2022-07-22,5,3.1.2,33,
+5fc9da7b9f0ba39b,szzb_tw,2022-07-26,5,3.1.2,7,
+fd6ec899d48769e8,szzb_tw,2022-07-26,5,3.1.2,9,
+9583d440c3f38321,szzb_tw,2022-08-17,1,3.1.9,14,account
+423ea6d702146698,szzb_tw,2022-10-03,1,3.1.9,7,pay_balance
+c967c7c08281d647,szzb_tw,2022-11-02,5,5.1.3,9,
+06108bdc9ce2c2f6,szzb_tw,2022-12-13,1,5.1.5,23,
+beb5b5d8346a346d,szzb_tw,2023-02-03,5,5.1.6,29,
+105ea15e7ff516a6,szzb_tw,2023-04-04,1,5.1.7,17,account
+42ecab914d743965,szzb_tw,2023-05-17,3,5.1.8,36,
+056043a81eab6b92,szzb_tw,2023-05-24,2,5.1.8,14,
+e34c2b5aeb9dbf11,szzb_tw,2023-06-03,5,5.1.8,7,
+5b8eff7d721a3538,szzb_tw,2023-06-14,1,5.1.8,17,content
+c7df63e4868ef915,szzb_tw,2023-07-26,5,5.1.9,16,
+c2015fe28946e784,szzb_tw,2023-08-06,5,5.1.9,3,
+f656ffb74db1ab8d,szzb_tw,2023-08-18,5,5.1.9,9,
+9c35f009ebe9f593,szzb_tw,2023-10-08,1,6.1.1,29,onboarding_ui
+8b91a0a9907ea4b6,szzb_tw,2023-10-21,5,6.1.1,6,
+75860b319983ea44,szzb_tw,2023-12-06,5,6.1.5,12,
+355093b439e7376a,szzb_tw,2023-12-23,4,6.1.5,11,
+423c847008c793e1,szzb_tw,2024-02-01,5,6.1.9,7,
+620d10041b2f7ba8,szzb_tw,2024-06-16,1,6.2.6,15,
+a0a1ef0c1f09ad07,szzb_tw,2024-12-11,5,6.3.3,21,
+3f53a6dee329932a,szzb_tw,2024-12-22,4,6.3.3,12,pay_balance stability
+9577a6aad51393e4,szzb_tw,2025-01-30,1,6.3.5,206,pay_balance
+afd9a381d4731a6d,szzb_tw,2025-03-22,1,6.3.5,7,pay_balance
+f866b0e5ce6b06fd,szzb_tw,2025-04-08,1,6.3.5,69,pay_balance stability support
+668514c23d753148,szzb_tw,2025-05-01,3,6.3.5,20,onboarding_ui
+7f8c8a2013c28eac,szzb_tw,2025-06-20,2,8.0.1,69,pay_balance
+b8be9a7b3c8915df,szzb_tw,2025-08-30,5,8.0.3,36,
+0c054d47a370f732,szzb_tw,2025-08-31,1,8.0.3,39,
+1ff5d28e165fa705,szzb_tw,2025-09-30,1,8.0.3,16,pay_balance
+17bf2d904f7cca9b,szzb_tw,2025-10-19,5,8.0.3,5,
+2ff1ce1dab97466a,szzb_tw,2025-12-07,4,8.1.5,90,stability
+82af0cda2105f008,szzb_tw,2026-01-16,1,8.1.8,44,pay_balance
+989622e1cb282294,szzb_tw,2026-03-14,5,8.1.8,42,
+72bdd7fdaedfb448,szzb_tw,2026-04-15,1,8.2.1,19,stability
+a78991d3c21d016b,szzb_tw,2026-08-04,1,9.1.2,22,
+c46ad51f5e5a4ef1,szzb_tw,2026-08-09,3,9.1.2,22,
+11574822bd0527ed,szzb_tw,2026-08-20,1,9.1.3,194,pay_balance
+1510d713a864c529,wos_tw,2026-01-18,5,1.29.20,3,
+c308695a272f96b0,wos_tw,2026-01-19,5,1.29.20,17,
+f933cfff9ed35a2e,wos_tw,2026-01-20,1,1.29.20,12,content
+e81c6630f543990c,wos_tw,2026-01-21,1,1.29.20,27,content
+3925e83a3d0d8541,wos_tw,2026-01-22,1,1.29.20,70,onboarding_ui
+670b726b7c676dc6,wos_tw,2026-01-22,1,1.29.20,14,content
+b1a4be43b68de54d,wos_tw,2026-01-22,1,1.29.20,40,content
+fd5857ee1e518b09,wos_tw,2026-01-23,1,1.29.20,65,account support
+18739443e1238660,wos_tw,2026-01-24,5,1.29.20,96,
+46be16319a8eb3de,wos_tw,2026-01-24,5,1.29.20,45,
+f1ad719d09a8bcf4,wos_tw,2026-01-26,5,1.29.20,23,
+fb40e26ef5311fa6,wos_tw,2026-01-26,3,1.29.20,47,
+38ca7bab077b6d78,wos_tw,2026-01-27,1,1.29.20,34,content
+b101e86ad519e63c,wos_tw,2026-01-27,5,1.29.20,22,
+cf53bd33da4da194,wos_tw,2026-01-27,1,1.29.20,35,
+7aca740181dcb108,wos_tw,2026-01-30,5,1.29.20,14,
+1ba2e96e5a10046b,wos_tw,2026-01-31,1,1.29.20,12,
+7aa7764cda36a300,wos_tw,2026-02-01,1,1.29.20,14,
+9516c22bf34715fc,wos_tw,2026-02-02,1,1.29.20,40,content
+23c50118a825b22b,wos_tw,2026-02-04,5,1.29.20,9,
+0f0eb5b4d5a81afc,wos_tw,2026-02-05,2,1.29.20,8,
+0f2a945397c77913,wos_tw,2026-02-05,5,1.29.20,3,
+93d61f753a8e52be,wos_tw,2026-02-06,1,1.29.20,28,purchase
+ef0c70d93e5a678b,wos_tw,2026-02-08,1,1.29.20,5,content
+f938793992cba6db,wos_tw,2026-02-10,5,1.29.20,26,
+92d275f053e0ab5e,wos_tw,2026-02-11,1,1.29.20,42,content
+f12fc926ec52fb96,wos_tw,2026-02-12,1,1.29.20,49,content
+fad660479ea5f5b2,wos_tw,2026-02-15,1,1.29.20,20,content
+855121f56fe7eee8,wos_tw,2026-02-17,1,1.29.20,36,content
+8300511af8f5ab6a,wos_tw,2026-02-19,1,1.29.20,20,
+d983fed206c34b88,wos_tw,2026-02-19,1,1.29.20,35,content
+68a9abec17c8f5ad,wos_tw,2026-02-20,5,1.29.20,8,
+c6a73eddfe432999,wos_tw,2026-02-20,3,1.29.20,54,
+c2d815bfc74c81e3,wos_tw,2026-02-21,2,1.29.20,16,
+f812076d5086e174,wos_tw,2026-02-21,1,1.29.20,18,
+8ad6f7e8d845342a,wos_tw,2026-02-22,1,1.29.20,37,
+1f43f0c49ea1f0f9,wos_tw,2026-02-23,1,1.29.20,40,
+2d3bb935bf321e71,wos_tw,2026-02-23,1,1.29.20,17,content
+bfc54682e11d32f1,wos_tw,2026-02-23,3,1.29.20,7,
+923f9c3180f795e9,wos_tw,2026-02-24,5,1.29.20,87,
+0ed86c27a98f22d8,wos_tw,2026-02-25,1,1.29.20,50,content
+685fd99ea5367806,wos_tw,2026-02-25,5,1.29.20,6,
+c0f0f91ad2f9dbec,wos_tw,2026-02-25,1,1.29.20,19,
+0c8b4f9da0ee37f2,wos_tw,2026-02-26,5,1.29.20,4,
+ba67251b7b612b27,wos_tw,2026-02-26,1,1.29.20,14,content
+f22b073759cf8960,wos_tw,2026-02-27,1,1.29.20,113,content
+bba065d51536eafd,wos_tw,2026-02-28,2,1.29.20,30,stability
+f5f82cc1f36e8f24,wos_tw,2026-02-28,2,1.29.20,107,content
+166bcab77326a691,wos_tw,2026-03-01,1,1.30.14,145,content
+25e28c9601c70be1,wos_tw,2026-03-01,3,1.29.20,32,
+2b064bcb4b326ce5,wos_tw,2026-03-01,5,1.29.20,5,
+5111693973bfccae,wos_tw,2026-03-01,5,1.30.14,48,
+97c516b580169898,wos_tw,2026-03-01,1,1.29.20,106,stability translation
+5cf045a7981f473f,wos_tw,2026-03-02,1,1.30.14,13,content
+ae4c6ba4460b7be8,wos_tw,2026-03-02,1,1.30.14,68,stability matchmaking
+bff9e6c5b9f52dfc,wos_tw,2026-03-02,5,1.30.14,39,
+165a39e92913f6c5,wos_tw,2026-03-03,1,1.30.14,26,content
+adba999bdd7031ed,wos_tw,2026-03-03,1,1.30.14,24,
+61dcbb13e21d56cc,wos_tw,2026-03-04,3,1.30.14,73,pay_balance stability
+82031c4390878092,wos_tw,2026-03-04,1,1.30.14,14,
+981b97ffda6b40a4,wos_tw,2026-03-04,1,1.30.14,83,
+bd55b5c26d464b44,wos_tw,2026-03-05,1,1.30.14,16,
+ce4bebe151696965,wos_tw,2026-03-05,4,1.30.14,78,support content
+eb949f8620187598,wos_tw,2026-03-05,1,1.30.14,9,content
+35c8bb906d118835,wos_tw,2026-03-06,1,1.30.14,70,stability support
+e87f32a22f505c00,wos_tw,2026-03-06,5,1.30.14,2,
+3fe1dd04c8576245,wos_tw,2026-03-07,1,1.30.14,11,content
+d853559e01352a3a,wos_tw,2026-03-08,4,1.30.14,186,pay_balance translation
+521d7a29f7185368,wos_tw,2026-03-09,1,1.30.14,21,pay_balance
+0deb3b80ebf24b70,wos_tw,2026-03-10,5,1.30.14,8,
+8a97e55e65d1b1a5,wos_tw,2026-03-10,1,1.30.14,35,pay_balance account cheating_env
+56bb10273aec0fdc,wos_tw,2026-03-11,3,1.30.14,61,stability account
+812385f3b3b123bb,wos_tw,2026-03-11,1,1.30.14,39,content
+3de770598f8b7bf3,wos_tw,2026-03-12,1,1.30.14,19,content
+9555dd7d88879806,wos_tw,2026-03-12,4,1.30.14,71,support content
+e972e3ecae75811e,wos_tw,2026-03-12,1,1.30.14,38,cheating_env
+80c13351f892a426,wos_tw,2026-03-13,5,1.30.14,8,
+2c22be21006a08c1,wos_tw,2026-03-14,5,1.30.14,9,
+2fae1ac03681b4b8,wos_tw,2026-03-15,1,1.30.14,52,pay_balance account support
+4a256f7fa14a3d59,wos_tw,2026-03-15,1,1.30.14,27,onboarding_ui
+60e56fae8076c144,wos_tw,2026-03-16,1,1.30.14,14,content
+59e02a5b5430fd7d,wos_tw,2026-03-17,1,1.30.14,17,
+9f5c41fae6e95f45,wos_tw,2026-03-18,1,1.30.14,17,
+db10b2609c44feb8,wos_tw,2026-03-18,5,1.30.14,2,
+09729ace936439cb,wos_tw,2026-03-20,5,1.30.14,2,
+0d47ca8511baae8c,wos_tw,2026-03-20,1,1.30.14,19,
+4379637c2639655e,wos_tw,2026-03-20,1,1.30.14,67,content
+5d7cfda407d22eae,wos_tw,2026-03-20,1,1.30.14,20,
+79384ed2770f1843,wos_tw,2026-03-20,1,1.30.14,9,content
+a5d7428155e5ad17,wos_tw,2026-03-20,5,1.30.14,19,
+d5e5bdec2e41ede7,wos_tw,2026-03-20,1,1.30.14,29,content
+0fe037539ac5dac1,wos_tw,2026-03-21,1,1.30.14,16,content
+bbd1149225802827,wos_tw,2026-03-22,1,1.30.14,31,content
+e274d73f171a4284,wos_tw,2026-03-22,1,1.30.14,35,content
+ccfa8f9b14ce0f8c,wos_tw,2026-03-23,1,1.30.14,129,content cheating_env
+18ff8828e93ce9c7,wos_tw,2026-03-24,1,1.30.14,21,content
+7c12e916828bf519,wos_tw,2026-03-24,1,1.30.14,12,
+5c12a2194e4b7981,wos_tw,2026-03-27,1,1.30.14,149,support
+58f6c47e71e9dac0,wos_tw,2026-03-28,5,1.30.14,87,
+c0bd702b72285e7d,wos_tw,2026-03-28,1,1.30.14,26,content
+26cbe839c73bf131,wos_tw,2026-03-29,5,1.30.14,9,
+9c5e8cedf851536b,wos_tw,2026-03-29,2,1.30.14,10,content
+fd565466ae11aa7b,wos_tw,2026-03-30,1,1.30.14,29,content
+23c2f38870e3ffcf,wos_tw,2026-03-31,1,1.30.14,22,support onboarding_ui
+2a7e5812266392a2,wos_tw,2026-04-02,2,1.30.14,47,content
+5b7b39bf80bbb737,wos_tw,2026-04-02,5,1.30.14,7,
+b62ef9e903388ea0,wos_tw,2026-04-02,5,1.30.14,43,
+1d6ad8980e1dd159,wos_tw,2026-04-04,5,1.30.14,2,
+74b70499c66ef361,wos_tw,2026-04-04,1,1.30.14,12,
+61cd7ad1075ce6f7,wos_tw,2026-04-05,1,1.30.14,19,content
+6fe189723392a88a,wos_tw,2026-04-05,5,1.30.14,4,
+a7eeb4f14676c570,wos_tw,2026-04-05,1,1.30.14,26,
+a642c2a23ef30495,wos_tw,2026-04-08,5,1.30.14,4,
+d35bc700dec27f19,wos_tw,2026-04-08,4,1.30.14,8,
+542fcffae68c7c0d,wos_tw,2026-04-11,5,1.30.14,13,
+ccc3dc4e80d0aad4,wos_tw,2026-04-11,1,1.30.14,43,
+3498add6419a7ec0,wos_tw,2026-04-14,1,1.30.14,23,content
+472be19ef90c69b9,wos_tw,2026-04-14,3,1.30.14,14,
+afad4471e401dd76,wos_tw,2026-04-14,1,1.30.14,71,content
+6cc889c0b5c568aa,wos_tw,2026-04-15,4,1.31.20,235,pay_balance
+7c6235cd48c5673d,wos_tw,2026-04-15,3,1.31.20,49,
+7d4cc5de156b212d,wos_tw,2026-04-15,5,1.31.20,13,
+c8a524c2a7402c5c,wos_tw,2026-04-15,1,1.31.20,47,
+d86e4e53e393068c,wos_tw,2026-04-17,3,1.31.20,15,
+5c3293c6c1164188,wos_tw,2026-04-18,3,1.31.20,11,content
+c618b7b9c98d057b,wos_tw,2026-04-18,1,1.31.20,67,pay_balance content
+e633d51cc532d915,wos_tw,2026-04-18,2,1.31.20,62,content
+40fa144af1369a0f,wos_tw,2026-04-19,5,1.31.20,4,
+10e866b7ef434dfd,wos_tw,2026-04-22,4,1.31.20,38,stability
+dd1711dc0b6ddac2,wos_tw,2026-04-22,1,1.31.20,33,
+b32ce7805b0273cd,wos_tw,2026-04-23,2,1.31.20,29,
+c9687e78b2d4e5fb,wos_tw,2026-04-23,5,1.31.20,20,
+ddd2052286ba53a4,wos_tw,2026-04-24,1,1.31.20,19,content
+9033859b99d5ff91,wos_tw,2026-04-25,1,1.31.20,7,
+bbb501c59c44a0b7,wos_tw,2026-04-25,5,1.31.20,14,
+d2e334bc0cfa1e57,wos_tw,2026-04-25,1,1.31.20,13,content
+65fa14bbc75b0f90,wos_tw,2026-04-26,1,1.31.20,29,
+d1c7294fa35e67d1,wos_tw,2026-04-28,1,1.31.20,19,
+0df78884472f2f7d,wos_tw,2026-04-29,1,1.31.20,29,content
+85a0c20ed14afd17,wos_tw,2026-04-29,3,1.31.20,6,
+1df1e9919eb2d562,wos_tw,2026-04-30,2,1.31.20,13,content
+4115d3f67e4ece49,wos_tw,2026-04-30,5,1.31.20,6,
+d794c26a2f6fff29,wos_tw,2026-04-30,1,1.31.20,5,
+6abf2605b1e292d2,wos_tw,2026-05-01,1,1.31.20,28,content
+851c6fbe3fcfa594,wos_tw,2026-05-05,1,1.31.20,38,
+52d68f39b80d4b8e,wos_tw,2026-05-06,5,1.31.20,21,
+9ced9248c5ae26f6,wos_tw,2026-05-06,1,1.31.20,66,
+1c2d65dfe5a1629c,wos_tw,2026-05-07,1,1.31.20,27,
+b6317d059ce6befb,wos_tw,2026-05-07,3,1.31.20,42,content
+9421dcd5b0756a2d,wos_tw,2026-05-09,1,1.31.20,8,
+996937a1cef45136,wos_tw,2026-05-09,5,1.31.20,115,
+34a13fe0df078c41,wos_tw,2026-05-10,1,1.31.20,16,
+3e5da3b0266b90d6,wos_tw,2026-05-10,1,1.31.20,39,content
+37a7ee32fff0a7b0,wos_tw,2026-05-11,1,1.31.20,12,content
+390cb90b608606aa,wos_tw,2026-05-11,1,1.31.20,28,content
+f3f12e4e0fb80425,wos_tw,2026-05-11,1,1.31.20,27,
+0bd81cc20dab827d,wos_tw,2026-05-13,1,1.31.20,14,content
+fac9794147b13c02,wos_tw,2026-05-13,1,1.31.20,105,pay_balance content
+d7e0a3a1b2faa910,wos_tw,2026-05-15,5,1.31.20,5,
+60df68aa96f8093f,wos_tw,2026-05-16,1,1.31.20,16,
+1bf471e9030b2d00,wos_tw,2026-05-17,1,1.31.20,38,
+7194e85d89d4bfc6,wos_tw,2026-05-18,1,1.31.20,52,support
+d4b757e6589d92e9,wos_tw,2026-05-20,4,1.31.20,10,
+d797de78aab15fa2,wos_tw,2026-05-20,1,1.31.20,25,
+029c1f8a642fc653,wos_tw,2026-05-22,2,1.31.20,34,content
+a125972876af67d3,wos_tw,2026-05-22,2,1.31.20,14,pay_balance
+b7373d5d7c274d5e,wos_tw,2026-05-22,5,1.31.20,10,
+80bff7af8064bc6d,wos_tw,2026-05-23,1,1.31.20,10,content
+e531e046b1b1e36b,wos_tw,2026-05-25,1,1.31.20,23,
+d4093ef43ead4671,wos_tw,2026-05-26,1,1.31.20,113,content
+fc281393878da36c,wos_tw,2026-05-26,5,1.31.20,4,
+1f0874051a20d5b8,wos_tw,2026-05-28,2,1.31.20,19,
+32173c8946a2f410,wos_tw,2026-05-28,1,1.31.20,60,
+7a9bc63fcfa32ac1,wos_tw,2026-05-28,5,1.31.20,2,
+2e6a6185ca6d088f,wos_tw,2026-05-30,1,1.31.20,29,content
+8d25c27f63911374,wos_tw,2026-05-30,4,1.31.20,30,
+55a6f87b66f5fa21,wos_tw,2026-05-31,1,1.31.20,39,
+547e417ff6ba12b6,wos_tw,2026-06-02,2,1.31.20,12,content
+cc196373352519c0,wos_tw,2026-06-05,1,1.31.20,16,content
+330fe48badd42fd2,wos_tw,2026-06-07,3,1.31.20,8,
+4962ab0a2ac53e13,wos_tw,2026-06-07,1,1.31.20,29,content
+fcfd81fd445eb41b,wos_tw,2026-06-07,1,1.31.20,11,content
+4fe0cbe94a02269e,wos_tw,2026-06-08,1,1.31.20,26,
+1e9f417ea582a8c5,wos_tw,2026-06-11,4,1.31.20,62,pay_balance support matchmaking
+21998579438c51ce,wos_tw,2026-06-11,5,1.31.20,4,
+a400f195b462d8d6,wos_tw,2026-06-11,5,1.31.20,8,
+fce9a1af87f52ab0,wos_tw,2026-06-12,1,1.31.20,17,stability
+077cbabdd7421c77,wos_tw,2026-06-13,1,1.31.20,8,content
+29fa323b8c53f961,wos_tw,2026-06-15,1,1.31.20,481,pay_balance stability cheating_env
+3d615260c992d7f7,wos_tw,2026-06-15,1,1.31.20,7,content
+43fb3a8973610491,wos_tw,2026-06-18,1,1.31.20,74,content
+a99186f49dbb8aca,wos_tw,2026-06-18,1,1.31.20,38,content
+26605f1d30320030,wos_tw,2026-06-21,1,1.31.20,34,
+63ad500ba69733fd,wos_tw,2026-06-21,1,1.31.20,36,content
+b9f730352881221e,wos_tw,2026-06-22,1,1.31.20,16,
+275e55f8e650af17,wos_tw,2026-06-23,1,1.31.20,90,
+0ab9845e6be111d8,wos_tw,2026-06-24,1,1.31.20,56,content
+40684f0039da1f0a,wos_tw,2026-06-26,5,1.31.20,3,
+4ea88a20e2bf3b47,wos_tw,2026-06-26,5,1.31.20,7,
+4b6582c9b7c7e776,wos_tw,2026-07-03,5,1.31.20,22,
+589d5db3228e94c9,wos_tw,2026-07-03,1,1.31.20,112,stability support
+694e1ab483e890dc,wos_tw,2026-07-03,1,1.31.20,13,
+94f5896cb192460e,wos_tw,2026-07-04,1,1.31.20,30,content
+9ca6b773753db45d,wos_tw,2026-07-04,5,1.31.20,22,
+2addc577af8c5935,wos_tw,2026-07-05,1,1.31.20,15,content
+68a0c3f776264eeb,wos_tw,2026-07-05,1,1.31.20,168,pay_balance
+36123c7685fb4db7,wos_tw,2026-07-06,5,1.32.8,17,
+626f453903ec87e6,wos_tw,2026-07-06,1,1.32.8,24,content onboarding_ui
+ea8dfa25311955d6,wos_tw,2026-07-07,5,1.32.8,45,
+0a01b7912fd54b86,wos_tw,2026-07-08,1,1.32.8,38,content
+0f2f28ea6265ffaa,wos_tw,2026-07-08,5,1.32.8,4,
+712fedcefaf69ed2,wos_tw,2026-07-08,1,1.32.8,65,pay_balance onboarding_ui
+8cdd50436c6728aa,wos_tw,2026-07-09,1,1.32.8,109,pay_balance support content
+916132f460f3ba6e,wos_tw,2026-07-09,2,1.32.8,22,content
+5012716f28953247,wos_tw,2026-07-10,1,1.32.8,185,purchase
+6bca7a19a5294a09,wos_tw,2026-07-11,1,1.32.8,43,
+ab5b8605b9177702,wos_tw,2026-07-12,1,1.32.8,13,content
+063f972b3cca07b9,wos_tw,2026-07-13,1,1.32.8,74,account support
+3fdbd8a754852a52,wos_tw,2026-07-13,2,1.32.8,9,
+0bfd2d295748236f,wos_tw,2026-07-14,1,1.32.8,12,
+1ecfc559f346a4e9,wos_tw,2026-07-14,1,1.32.8,17,content
+93a44e2b3bcfbda4,wos_tw,2026-07-15,1,1.32.8,30,content onboarding_ui
+459d7727e3f4d5dd,wos_tw,2026-07-16,1,1.32.8,15,
+315ac1151237eea5,wos_tw,2026-07-17,1,1.32.8,54,
+5b6b2168aa81345a,wos_tw,2026-07-17,1,1.32.8,14,
+d0db3d44de1e4874,wos_tw,2026-07-19,5,1.32.8,12,
+dc3379dc6eec9d50,wos_tw,2026-07-19,2,1.32.8,46,content
+9f1729476a807580,wos_tw,2026-07-21,1,1.32.8,25,content
+b21b5bc57f2c7372,wos_tw,2026-07-21,1,1.32.8,50,support
+493279309a92a7dc,wos_tw,2026-07-23,1,1.32.8,47,
+615b8eb1b309d330,wos_tw,2026-07-23,5,1.32.8,8,
+a3e0bcede3f8b0d5,wos_tw,2026-07-24,1,1.32.8,45,
+ae160479420e1a21,wos_tw,2026-07-24,5,1.32.8,21,
+bf66f7cdfaadcb50,wos_tw,2026-07-24,4,1.32.8,110,content
+72375fb80c09e064,wos_tw,2026-07-26,1,1.32.8,39,cheating_env
+b60cd3fbc462061d,wos_tw,2026-07-26,1,1.32.8,16,content
+c8aa36a27b443a06,wos_tw,2026-07-27,1,1.32.8,27,content
+cc3100174941be6e,wos_tw,2026-07-27,1,1.32.8,29,
+df10681cdf232bc7,wos_tw,2026-07-27,3,1.32.8,27,stability
+12d71502d76f73dd,wos_tw,2026-07-28,1,1.32.8,25,content
+b5652242e956369e,wos_tw,2026-07-28,5,1.32.8,56,
+7df7931859a7cc46,wos_tw,2026-07-31,1,1.32.8,17,content
+e7814b77daa7e616,wos_tw,2026-07-31,1,1.32.8,42,account support
+81b5da619b6892fe,wos_tw,2026-08-01,2,1.32.8,66,purchase support
+b8d8b6c25ede54e9,wos_tw,2026-08-01,3,1.32.8,79,
+33cbb2f0ee646966,wos_tw,2026-08-02,1,1.32.8,12,content
+a7d033dcccdcd0e9,wos_tw,2026-08-02,1,1.32.8,18,
+a0c02f32965b8bba,wos_tw,2026-08-03,1,1.32.8,9,
+f0e73fc3a0f78bc5,wos_tw,2026-08-04,1,1.32.8,16,content
+73b79e56065edb66,wos_tw,2026-08-06,1,1.32.8,26,pay_balance
+aaa323b71d436771,wos_tw,2026-08-06,1,1.32.8,27,pay_balance
+000fa28f36ab8a6d,wos_tw,2026-08-07,1,1.32.8,15,content
+a6a1fd0729d13ef5,wos_tw,2026-08-07,1,1.32.8,48,content
+788c4de03ed9b275,wos_tw,2026-08-08,1,1.32.8,20,pay_balance
+e122787e021bf8d7,wos_tw,2026-08-08,3,1.32.8,27,content
+3576439e7cd40f15,wos_tw,2026-08-11,1,1.32.8,27,
+e576aac7192ba579,wos_tw,2026-08-11,1,1.32.8,58,onboarding_ui
+715424e53b4a0527,wos_tw,2026-08-12,1,1.32.8,69,
+2880222f9bdfc4ac,wos_tw,2026-08-15,1,1.32.8,44,
+29b079ece9a3e8f4,wos_tw,2026-08-17,1,1.33.9,27,
+dfae16cd9f959d7b,wos_tw,2026-08-17,4,1.33.9,88,pay_balance stability
+03d31c8b36d8d2d6,wos_tw,2026-08-18,1,1.33.9,23,
+bec1636046906034,wos_tw,2026-08-19,1,1.33.9,2,
+6ca2264fa9891c22,wos_tw,2026-08-20,1,1.33.9,40,stability
+7509ff2e37d29721,wos_tw,2026-08-20,1,1.33.9,88,
+f0d06708233bf344,wos_tw,2026-08-20,3,1.33.9,41,content
+81a38b043ec1f3b5,wos_tw,2026-08-21,5,1.33.9,6,
+91b4c34c8f703c25,wos_tw,2026-08-22,1,1.33.9,30,content
+6ff19392f31527b7,wos_tw,2026-08-26,5,1.33.9,98,
+82b9fcded9370d96,wos_tw,2026-08-26,1,1.33.9,78,stability support content
+7b40247eee9c5cf3,wos_tw,2026-08-29,1,1.33.9,19,content
+b02b2c9310bf1349,wos_tw,2026-08-29,1,1.33.9,19,
+d363ad534f6a82a0,wos_tw,2026-08-29,1,1.33.9,47,content
+6f961015a13260bb,wos_tw,2026-08-30,1,1.33.9,15,content
+056004690f976da3,wos_tw,2026-09-02,1,1.33.9,27,content
+dcff907934dd12d8,wos_tw,2026-09-02,1,1.33.9,114,account purchase support
+5223965661a5839e,wos_tw,2026-09-04,1,1.33.9,52,content
+83f5efc79774a495,wos_tw,2026-09-06,1,1.33.9,19,
+11cb7cccf0645ecf,wos_tw,2026-09-08,1,1.33.9,10,
+73a3e96413c75c7e,wos_tw,2026-09-08,1,1.33.9,18,content
+358b260baf3e6c54,wos_tw,2026-09-10,1,1.33.9,22,content
+5b125b883f533eaf,wos_tw,2026-09-12,1,1.33.9,65,
+cffe6ab94340219e,wos_tw,2026-09-12,1,1.33.9,95,
+02431113d875cad6,wos_tw,2026-09-14,5,1.33.9,17,
+7d2c3f9471cfa707,wos_tw,2026-09-14,1,1.33.9,45,pay_balance support content
+bb149d2cf045d019,wos_tw,2026-09-14,5,1.33.9,13,
+e7e1765c9e3ad00d,wos_tw,2026-09-14,5,1.33.9,4,
+1ff8c6c068c8bcc9,wos_tw,2026-09-18,5,1.33.9,27,
+4467bd05d48fb974,wos_tw,2026-09-18,2,1.33.9,129,onboarding_ui
+5d38ae51b06c06d2,wos_tw,2026-09-20,1,1.33.9,24,content
+8a8434e6b9c7bb68,wos_tw,2026-09-20,4,1.33.9,28,
+cf1b0ef7ee8d602a,wos_tw,2026-09-21,1,1.33.9,37,content
+1d39ed0b5f2945ce,wos_tw,2026-09-26,5,1.33.9,3,
+ede3259d168ba912,wos_tw,2026-09-26,1,1.33.9,26,content
+8addb49ecb7a9280,wos_tw,2026-09-27,1,1.33.9,41,
+207f46a85329fc5f,wos_tw,2026-09-30,1,1.33.9,20,onboarding_ui
+14d8322e07cff13b,wos_tw,2026-10-02,1,1.33.9,16,content
+1856b8a7c62bada1,wos_tw,2026-10-03,1,1.33.9,46,
+8fd3c23f4550b52b,wos_tw,2026-10-04,1,1.33.9,9,
+17a5e87b5363cc85,wos_tw,2026-10-05,1,1.33.9,36,
+ac69b3aa2dfb6437,wos_us,2026-11-13,5,1.34.16,107,
+1097d8f490308516,wos_us,2026-11-14,1,1.34.16,99,content
+16003a9c4e597a57,wos_us,2026-11-14,1,1.34.16,277,content
+3a6feabc62fa692e,wos_us,2026-11-14,5,1.34.16,7,
+4a8a90d90a88f1f7,wos_us,2026-11-14,1,1.34.16,522,pay_balance account
+5201b8a33187e202,wos_us,2026-11-14,1,1.34.16,84,stability account
+5b17353dc36ad74e,wos_us,2026-11-14,3,1.34.16,45,content
+613998994f2a0c58,wos_us,2026-11-14,5,1.34.16,119,
+7e7c58515cdcbf04,wos_us,2026-11-14,1,1.34.16,145,support
+9104d0a4e5af190b,wos_us,2026-11-14,5,1.34.16,40,
+be0d35e4264d6768,wos_us,2026-11-14,5,1.34.16,137,
+bf7d02f3c7f86c93,wos_us,2026-11-14,5,1.34.16,94,
+f73104693c19d694,wos_us,2026-11-14,1,1.34.16,71,content
+1d91f1ffd88d631f,wos_us,2026-11-15,1,1.34.16,60,content
+1de72b2ebebaadf2,wos_us,2026-11-15,5,1.34.16,1767,
+31ca5317b1a3dae2,wos_us,2026-11-15,1,1.34.16,53,content
+4c02aefc62488ff0,wos_us,2026-11-15,1,1.34.16,130,content
+5a9164eab80d304f,wos_us,2026-11-15,1,1.34.16,61,content
+615782adc61c4ba6,wos_us,2026-11-15,4,1.34.16,123,content
+6399f35cc4b1be51,wos_us,2026-11-15,1,1.34.16,42,content
+6969f5b849e0d69e,wos_us,2026-11-15,1,1.34.16,122,
+89b1a954901328cc,wos_us,2026-11-15,1,1.34.16,94,content
+92919570fef0adfe,wos_us,2026-11-15,1,1.34.16,102,content
+adac34b15d414fad,wos_us,2026-11-15,1,1.34.16,106,
+c3a47a229088c2d6,wos_us,2026-11-15,5,1.34.16,53,
+cb692602737b4ec0,wos_us,2026-11-15,1,1.34.16,28,content
+e3c5983d1cfbdf83,wos_us,2026-11-15,1,1.34.16,96,
+f0c65f4335146710,wos_us,2026-11-15,1,1.34.16,35,
+f6687b8e08571ede,wos_us,2026-11-15,5,1.34.16,181,
+017d12cd341c22f9,wos_us,2026-11-16,1,1.34.16,100,content
+0d06fb0e2f4ee5f2,wos_us,2026-11-16,1,1.34.16,347,
+1a34818eecbbe364,wos_us,2026-11-16,1,1.34.16,228,content
+1e01e0804799725b,wos_us,2026-11-16,2,1.34.16,99,content
+3227de678070fedb,wos_us,2026-11-16,3,1.34.16,184,content
+32b2c44465926ccc,wos_us,2026-11-16,1,1.34.16,36,content
+52bf7c3246b375e0,wos_us,2026-11-16,1,1.34.16,120,content cheating_env
+717b8e7b1fbe00c7,wos_us,2026-11-16,1,1.34.16,203,cheating_env
+71d354adca48f72d,wos_us,2026-11-16,1,1.34.16,162,content
+8e5f1f7f93f46dec,wos_us,2026-11-16,1,1.34.16,86,content
+a99c6b2f4c6be572,wos_us,2026-11-16,1,1.34.16,61,content
+cc806df7e9932bb3,wos_us,2026-11-16,1,1.34.16,161,
+027c33d35c8f35fc,wos_us,2026-11-17,5,1.34.16,50,
+1dda3362bc090cfb,wos_us,2026-11-17,4,1.34.16,34,
+42118382db81386b,wos_us,2026-11-17,1,1.34.16,151,content
+5fc57d41a6c1e80d,wos_us,2026-11-17,1,1.34.16,77,content
+6ada1098307e66bb,wos_us,2026-11-17,2,1.34.16,214,
+8ccb84b192e50dd2,wos_us,2026-11-17,1,1.34.16,161,
+aae7e6511c2dd760,wos_us,2026-11-17,1,1.34.16,50,content
+f74198b5c6e1c159,wos_us,2026-11-17,1,1.34.16,102,content
+fee1a19ee5bfc119,wos_us,2026-11-17,1,1.34.16,169,content
+7f62fc0da0abd552,wos_us,2026-11-23,1,1.34.16,48,content
+004ee4841046ac48,wos_us,2026-11-24,5,1.34.16,8,
+05fa617858524946,wos_us,2026-11-24,1,1.34.16,57,
+2aa94fb8b1a0defb,wos_us,2026-11-24,2,1.34.16,65,
+304eeeb2c58e532f,wos_us,2026-11-24,1,1.34.16,101,content
+31884df9bf0ac6c8,wos_us,2026-11-24,1,1.34.16,128,content
+634e417da1527703,wos_us,2026-11-24,5,1.34.16,61,
+7489823697ab7745,wos_us,2026-11-24,1,1.34.16,73,
+7b9f8501c32efb6c,wos_us,2026-11-24,1,1.34.16,95,content
+b9ada1f29b5ab5d3,wos_us,2026-11-24,1,1.34.16,30,content
+c68ddf9a40a2e97d,wos_us,2026-11-24,1,1.34.16,32,content
+d41fa8fe3006d855,wos_us,2026-11-24,1,1.34.16,49,content
+dbe6c8874cd957a8,wos_us,2026-11-24,2,1.34.16,1182,pay_balance cheating_env
+ecb76c02adc6bd59,wos_us,2026-11-24,1,1.34.16,126,content
+fc3e46e8fb57ba35,wos_us,2026-11-24,1,1.34.16,61,
+1a0a69e159ac4bc6,wos_us,2026-11-25,1,1.34.16,71,content
+2ba238f40b87c92a,wos_us,2026-11-25,1,1.34.16,338,content
+3c12b1b2f2ade00e,wos_us,2026-11-25,2,1.34.16,72,
+97f0d5b8a9be4e73,wos_us,2026-11-25,1,1.34.16,104,content
+a99647fb67311074,wos_us,2026-11-25,4,1.34.16,430,stability support
+ae2d5687a9fde631,wos_us,2026-11-25,1,1.34.16,295,content
+ba13f1c45dc0e8e2,wos_us,2026-11-25,1,1.34.16,258,content
+d4f3e57bfe8b3748,wos_us,2026-11-25,4,1.34.16,58,
+e724fa10518dabba,wos_us,2026-11-25,1,1.34.16,124,account
+f28520495f4307ee,wos_us,2026-11-25,2,1.34.16,76,
+301a8a7aaab761b0,wos_us,2026-11-26,1,1.34.16,137,
+432d7ceb8422d062,wos_us,2026-11-26,5,1.34.16,141,
+7bd6fff7c655290d,wos_us,2026-11-26,5,1.34.16,16,
+7d9cd4a8a83f8de2,wos_us,2026-11-26,1,1.34.16,70,
+abfad91ba1806393,wos_us,2026-11-26,1,1.34.16,222,content
+afbc1137626ec083,wos_us,2026-11-26,1,1.34.16,90,content
+c7cbb019f95998a9,wos_us,2026-11-26,1,1.34.16,87,content
+da2f060b38627dc9,wos_us,2026-11-26,1,1.34.16,229,
+f4b9e3382cc741d1,wos_us,2026-11-26,1,1.34.16,194,content
+0c0d2e1058b153e7,wos_us,2026-11-27,5,1.34.16,132,
+19e0ebbb4f9a85ea,wos_us,2026-11-27,1,1.34.16,161,
+1c9912e8701e9b0b,wos_us,2026-11-27,1,1.34.16,139,content
+24359fdd830e5730,wos_us,2026-11-27,2,1.34.16,222,pay_balance
+47ef1f0ec1851369,wos_us,2026-11-27,3,1.34.16,42,
+54745f7f71f9fe6d,wos_us,2026-11-27,1,1.34.16,136,content
+58af440a7749259c,wos_us,2026-11-27,1,1.34.16,276,account content
+c6eb290b998f324e,wos_us,2026-11-27,1,1.34.16,35,
+eacb250ff5f26057,wos_us,2026-11-27,4,1.34.16,53,
+f85ca0b67271d3ca,wos_us,2026-11-27,1,1.34.16,287,stability account content onboarding_ui cheating_env
+ffb45ec42fad7d60,wos_us,2026-11-27,5,1.34.16,32,
+33c309ab3e101ca0,wos_us,2026-11-28,4,1.34.16,300,content
+3ad3e19eb0764175,wos_us,2026-11-28,1,1.34.16,194,content
+73a98f3a68885294,wos_us,2026-11-28,1,1.34.16,247,content
+b3cd21f47ad92bfa,wos_us,2026-11-28,5,1.34.16,101,
+b40c51b1fb219e43,wos_us,2026-11-28,1,1.34.16,86,content onboarding_ui
+0f0a9354eabcdf0a,wos_us,2026-12-04,1,1.34.16,251,pay_balance content
+11a9a9fede006281,wos_us,2026-12-04,1,1.34.16,340,pay_balance content
+dab33fb3ffbe9948,wos_us,2026-12-04,1,1.34.16,78,content
+db5c598d73e00c80,wos_us,2026-12-04,5,1.34.16,85,
+e050af1c23c281b3,wos_us,2026-12-04,1,1.34.16,102,content
+e22402d2bf7766fd,wos_us,2026-12-04,1,1.34.16,14,
+f1002fdb687a94fc,wos_us,2026-12-04,1,1.34.16,37,content
+00397c2f8343fe9f,wos_us,2026-12-05,1,1.34.16,154,content
+03356381768c5287,wos_us,2026-12-05,1,1.34.16,245,pay_balance stability support
+08c8b1c02db62bc5,wos_us,2026-12-05,1,1.34.16,68,content
+09a1e994301bd400,wos_us,2026-12-05,4,1.34.16,721,content
+0b0cd143dc009f5c,wos_us,2026-12-05,4,1.34.16,147,content
+161ffa03b26c0eca,wos_us,2026-12-05,1,1.34.16,62,content
+77c5b0bac5c61cb4,wos_us,2026-12-05,1,1.34.16,34,
+77f2230f6254340e,wos_us,2026-12-05,1,1.34.16,39,
+8e78a323163f6614,wos_us,2026-12-05,1,1.34.16,74,
+a0ce94d5faff1d70,wos_us,2026-12-05,5,1.34.16,145,
+d0413b8ca304344a,wos_us,2026-12-05,1,1.34.16,29,
+d7eeb1bfe94f36e4,wos_us,2026-12-05,3,1.34.16,184,content onboarding_ui
+1382c8b218a3850f,wos_us,2026-12-06,1,1.34.16,53,content
+38c7b3dd745447bc,wos_us,2026-12-06,1,1.34.16,64,content
+47ac81e424c8a973,wos_us,2026-12-06,1,1.34.16,97,content
+7ad36abcec3987cc,wos_us,2026-12-06,1,1.34.16,98,
+c284844314d9cee7,wos_us,2026-12-06,1,1.34.16,1113,pay_balance account matchmaking cheating_env
+c987b1f0ab3e6198,wos_us,2026-12-06,5,1.34.16,7,
+205b3895620a00cd,wos_us,2026-12-07,4,1.34.16,142,content
+21d3d44a0f6d8d5e,wos_us,2026-12-07,1,1.34.16,24,
+2897e98399fac081,wos_us,2026-12-07,1,1.34.16,122,content
+3d94e73ebe694efe,wos_us,2026-12-07,1,1.34.16,125,account cheating_env
+484bfd4feb16e6bd,wos_us,2026-12-07,5,1.34.16,244,
+4f5dc743420aa56f,wos_us,2026-12-07,5,1.34.16,30,
+5b52626658b2a42c,wos_us,2026-12-07,1,1.34.16,161,
+6316dedc6606e5d6,wos_us,2026-12-07,1,1.34.16,74,content
+90d4d4a03758dee7,wos_us,2026-12-07,1,1.34.16,92,content
+96a6f9de3210bbeb,wos_us,2026-12-07,1,1.34.16,105,
+bca1b765bc978e0f,wos_us,2026-12-07,5,1.34.16,75,
+bd3c93357c4e0937,wos_us,2026-12-07,1,1.34.16,77,content
+c62087fd56bc9548,wos_us,2026-12-07,1,1.34.16,215,content
+1a73518bdecef963,wos_us,2026-12-08,1,1.34.16,86,content
+8f221a2bff0f1d41,wos_us,2026-12-08,1,1.34.16,277,content
+cd59a6386a6275e6,wos_us,2026-12-08,1,1.34.16,55,
+e1cb6ab377c3fca5,wos_us,2026-12-08,1,1.34.16,47,content
+e8d3c9c6fd83fa6a,wos_us,2026-12-08,1,1.34.16,31,
+e9426ffd4b018641,wos_us,2026-12-08,1,1.34.16,53,pay_balance content
+5940d5ac7ae1b497,wos_us,2026-12-09,5,1.34.16,29,
+6fd577a12c0f931b,wos_us,2026-12-09,1,1.34.16,71,content
+78b8f14c73d84152,wos_us,2026-12-09,1,1.34.16,64,
+a1b3077d922e2371,wos_us,2026-12-09,1,1.34.16,109,content onboarding_ui
+a339febeb7371e47,wos_us,2026-12-09,1,1.34.16,107,pay_balance
+d4270e5fc3f1977d,wos_us,2026-12-09,2,1.34.16,208,content
+126d96716712be0b,zhanqi_hk,2026-12-05,5,1.0.67,14,
+265beef54d1dd2cc,zhanqi_hk,2026-12-05,5,1.0.67,10,
+33721dc1d65a0066,zhanqi_hk,2026-12-05,5,1.0.67,16,
+3773ec613b1a9596,zhanqi_hk,2026-12-05,5,1.0.67,21,
+4b0785b7dd4543a6,zhanqi_hk,2026-12-05,5,1.0.67,13,
+5d3b0579584f4655,zhanqi_hk,2026-12-05,5,1.0.67,247,
+625681aabb261bc7,zhanqi_hk,2026-12-05,5,1.0.67,32,
+99dbf9e462b30382,zhanqi_hk,2026-12-05,5,1.0.67,16,
+c2dfa000d1f61e3f,zhanqi_hk,2026-12-05,5,1.0.67,12,
+c5ce1d6a253cb583,zhanqi_hk,2026-12-05,5,1.0.67,8,
+eac0ca82e9e62a7c,zhanqi_hk,2026-12-05,5,1.0.67,19,
+fe147b7f2f2e706d,zhanqi_hk,2026-12-05,5,1.0.67,16,
+0318b1333ff36a11,zhanqi_hk,2026-12-06,5,1.0.67,13,
+189923a5fc7528e1,zhanqi_hk,2026-12-06,5,1.0.67,12,
+2716fe1addffc911,zhanqi_hk,2026-12-06,1,1.0.67,62,onboarding_ui translation
+27967c54ad66b81e,zhanqi_hk,2026-12-06,5,1.0.67,19,
+2acbf95741b71795,zhanqi_hk,2026-12-06,5,1.0.67,15,
+2bc7ca71de177d8d,zhanqi_hk,2026-12-06,5,1.0.67,22,
+3c0e3c8cddbe65e4,zhanqi_hk,2026-12-06,5,1.0.67,15,
+49fd11bbe9f7e29c,zhanqi_hk,2026-12-06,5,1.0.67,303,
+58e9ddb9764bcc36,zhanqi_hk,2026-12-06,1,1.0.67,17,pay_balance
+872e5d0882662fc7,zhanqi_hk,2026-12-06,5,1.0.67,20,
+87e0a8412c9a6ddc,zhanqi_hk,2026-12-06,5,1.0.67,16,
+93307f9e33d4300f,zhanqi_hk,2026-12-06,5,1.0.67,13,
+9e4fca1396142073,zhanqi_hk,2026-12-06,5,1.0.67,292,
+ad58451df729999c,zhanqi_hk,2026-12-06,5,1.0.67,20,
+b52e055bf3497b80,zhanqi_hk,2026-12-06,5,1.0.67,15,
+bf5b416009eab257,zhanqi_hk,2026-12-06,5,1.0.67,12,
+c35f6e43c860beb3,zhanqi_hk,2026-12-06,5,1.0.67,15,
+da305b7001b75148,zhanqi_hk,2026-12-06,5,1.0.67,13,
+da86126da25f0b36,zhanqi_hk,2026-12-06,5,1.0.67,15,
+e7a10b91cf80676b,zhanqi_hk,2026-12-06,5,1.0.67,294,
+44d5be512d36a096,zhanqi_hk,2026-12-07,5,1.0.67,21,
+713f8238f825bebc,zhanqi_hk,2026-12-07,3,1.0.67,28,
+a49d6cb536a6d5bb,zhanqi_hk,2026-12-07,1,1.0.67,18,pay_balance content
+a653f5e8c502a3d9,zhanqi_hk,2026-12-07,5,1.0.68,171,
+ab912afc7adfbaa9,zhanqi_hk,2026-12-07,1,1.0.67,17,
+0eb89fa39ad396c5,zhanqi_hk,2026-12-08,1,1.0.68,47,stability
+51422b7cb677f860,zhanqi_hk,2026-12-08,3,1.0.68,61,pay_balance
+621c603df5c2d4df,zhanqi_hk,2026-12-09,1,1.0.68,50,onboarding_ui
+80555d6b17cb5625,zhanqi_hk,2026-12-11,5,1.0.68,6,
+af581a1a3d63b970,zhanqi_hk,2026-12-12,5,1.0.68,4,
+00a289e5c9a9d537,zhanqi_hk,2026-12-15,5,1.0.68,8,
+362a5ec4b465f667,zhanqi_hk,2026-12-17,1,1.0.68,17,pay_balance
+69b9b6bfd0929c5a,zhanqi_hk,2026-12-17,1,1.0.68,123,support
+0ff76c39edac8f99,zhanqi_hk,2026-12-20,5,1.0.68,11,
+e7b6a9674f10aa9b,zhanqi_hk,2026-12-23,1,1.0.69,70,pay_balance content
+e144bdcc25b4e9d3,zhanqi_hk,2026-12-24,5,1.0.69,10,
+317f0769288c69e3,zhanqi_hk,2026-12-26,5,1.0.69,15,
+4eca0e54f52c26ad,zhanqi_hk,2026-12-26,5,1.0.69,11,

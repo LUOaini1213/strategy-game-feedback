@@ -1,8 +1,9 @@
 """把各种做法和标准答案比。只用仓库里的文件，不需要评论原文，也不需要模型。
 
-    python experiments/evaluate.py            # 写 results/eval_dev.json、eval_test.json、eval_newgame.json
+    python experiments/evaluate.py [dev] [test] [newgame]      # 不写就三段都算，写 results/eval_*.json
 """
 import csv
+import sys
 
 import numpy as np
 from common import DATA, RESULTS, SKILL, load_json, save_json, store
@@ -95,7 +96,7 @@ def model_health(split: str, name: str) -> dict:
 
 def main():
     choice = load_json(CHOICE) if CHOICE.exists() else {}
-    for split in ("dev", "test", "newgame"):
+    for split in sys.argv[1:] or ("dev", "test", "newgame"):
         g = gold(split)
         if not g:
             continue
@@ -109,6 +110,9 @@ def main():
         for p in sorted((DATA / "llm" / split).glob("*.jsonl")) if (DATA / "llm" / split).exists() else []:
             m = model(split, p.stem)
             ks = [k for k in keys if k in m]
+            if len(ks) < len(keys):         # 只跑了前 80 条的，是初选，单独放在 choice_dev.json
+                out["health"][p.stem] = model_health(split, p.stem)
+                continue
             out["methods"][p.stem] = score(ks, g, m)
             out["methods"][p.stem + "__unchecked"] = score(ks, g, model(split, p.stem, checked=False))
             out["health"][p.stem] = model_health(split, p.stem)
