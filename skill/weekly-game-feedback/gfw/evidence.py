@@ -20,13 +20,14 @@ def check(quote: str, source: str) -> str:
     return "made_up"
 
 
-def why_not(quote: str, source: str) -> str:
+def why_not(quote: str, source: str, prompt: str = "") -> str:
     """没过关的依据，再分清是怎么回事。分类只用来统计，不改变「没过关」的结论。
 
     spliced：用省略号把几段原话拼在一起，每一段都是真的；
     script：只是把繁体写成简体，或者反过来；
+    from_prompt：评论里没有，是从提示词的例子或标签定义里抄来的；
     reworded：大部分字对得上，但改了、漏了或换了次序；
-    absent：原文里没有这个意思的话，是真的编造。
+    absent：原文和提示词里都没有。
     """
     parts = [p for p in re.split(r"\.{2,}|…+", quote or "") if squeeze(p)]
     src = squeeze(source)
@@ -34,8 +35,11 @@ def why_not(quote: str, source: str) -> str:
         return "spliced"
     if squeeze(normalise(quote or "")) and squeeze(normalise(quote)) in squeeze(normalise(source)):
         return "script"
-    q, s = squeeze(normalise(quote or "")), squeeze(normalise(source))
+    q, s, p = (squeeze(normalise(x or "")) for x in (quote, source, prompt))
     pairs = [q[i:i + 2] for i in range(len(q) - 1)]
-    if pairs and sum(p in s for p in pairs) / len(pairs) >= 0.6:
-        return "reworded"
-    return "absent"
+    if not pairs:
+        return "absent"
+    in_source, in_prompt = (sum(x in t for x in pairs) / len(pairs) for t in (s, p))      # 相邻两个字，有多少对得上
+    if len(q) >= 4 and in_prompt >= 0.8 and in_prompt > in_source:
+        return "from_prompt"
+    return "reworded" if in_source >= 0.6 else "absent"

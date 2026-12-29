@@ -31,6 +31,7 @@ BUGS = [
     (G + "llm.py", 'rec["timeouts" if timed_out else "errors"] += 1', 'rec["errors"] += 1', "超时没单独计数"),
     (G + "llm.py", 'if any(x["label"] not in labels or', "if any(", "不在清单里的标签放过了"),
     (G + "llm.py", 'rec["status"] = "no_result"', 'rec["status"] = "ok"', "没有结果却说正常"),
+    (G + "evidence.py", "if len(q) >= 4 and in_prompt >= 0.8 and in_prompt > in_source:", "if False:", "抄提示词的认不出来"),
     # 规则和合并
     (G + "rules.py", 'review.get("stars", 1) <= spec["max_stars"]', 'review.get("stars", 1) < spec["max_stars"]', "星级门槛差一"),
     (G + "rules.py", "(?<![a-z]){x}(?![a-z])", "{x}", "英文不按整词匹配"),

@@ -1385,7 +1385,8 @@
     "spliced": 0,
     "script": 1,
     "reworded": 6,
-    "absent": 1
+    "from_prompt": 1,
+    "absent": 0
    },
    "made_up_rate": 0.0747663551,
    "made_up_ci": [
@@ -1413,6 +1414,7 @@
     "spliced": 0,
     "script": 1,
     "reworded": 2,
+    "from_prompt": 0,
     "absent": 1
    },
    "made_up_rate": 0.0833333333,
@@ -1441,7 +1443,8 @@
     "spliced": 0,
     "script": 0,
     "reworded": 2,
-    "absent": 10
+    "from_prompt": 10,
+    "absent": 0
    },
    "made_up_rate": 0.2608695652,
    "made_up_ci": [
@@ -1469,6 +1472,7 @@
     "spliced": 4,
     "script": 0,
     "reworded": 1,
+    "from_prompt": 0,
     "absent": 0
    },
    "made_up_rate": 0.0276243094,
@@ -1497,6 +1501,7 @@
     "spliced": 5,
     "script": 0,
     "reworded": 0,
+    "from_prompt": 0,
     "absent": 0
    },
    "made_up_rate": 0.0303030303,
@@ -1525,6 +1530,7 @@
     "spliced": 2,
     "script": 0,
     "reworded": 1,
+    "from_prompt": 0,
     "absent": 0
    },
    "made_up_rate": 0.0137614679,
@@ -1552,7 +1558,8 @@
    "why": {
     "spliced": 1,
     "script": 3,
-    "reworded": 1,
+    "reworded": 0,
+    "from_prompt": 1,
     "absent": 0
    },
    "made_up_rate": 0.0165562914,

@@ -90,6 +90,7 @@ def test_quotes_are_stripped_before_going_into_the_repository():
     rec["quotes"][0] |= {"check": "made_up", "quote": "客服打我"}
     out = run_llm.public(rec, "客服不理人")["quotes"][0]
     assert out["why"] == "absent" and "quote" not in out
+    assert run_llm.public(rec, "客服不理人", "例子：客服打我")["quotes"][0]["why"] == "from_prompt"
 
 
 def test_author_agreement():

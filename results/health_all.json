@@ -1,0 +1,29 @@
+{
+ "n": 2700,
+ "quotes": 3619,
+ "exact": 3147,
+ "loose": 424,
+ "made_up": 48,
+ "why": {
+  "spliced": 8,
+  "script": 5,
+  "reworded": 26,
+  "from_prompt": 7,
+  "absent": 2
+ },
+ "made_up_rate": 0.0132633324,
+ "made_up_ci": [
+  0.0100186518,
+  0.0175402298
+ ],
+ "reviews_with_made_up": 46,
+ "asked_again": 46,
+ "labels_lost_after_check": 23,
+ "bad_format": 2,
+ "calls": 2747,
+ "timeouts": 0,
+ "errors": 0,
+ "no_result": 1,
+ "seconds_median": 2.29,
+ "seconds_p95": 8.51
+}

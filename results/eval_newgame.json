@@ -415,6 +415,7 @@
     "spliced": 0,
     "script": 0,
     "reworded": 1,
+    "from_prompt": 0,
     "absent": 0
    },
    "made_up_rate": 0.00625,

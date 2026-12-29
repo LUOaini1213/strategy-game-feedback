@@ -1,6 +1,6 @@
 {
- "planted": 58,
- "caught": 58,
+ "planted": 59,
+ "caught": 59,
  "rows": [
   {
    "file": "fetch.py",
@@ -91,6 +91,12 @@
    "bug": "没有结果却说正常",
    "caught": true,
    "by": "FAILED tests/test_llm.py::test_bad_format_is_counted_and_retried[\\u4e0d\\u662f JSON]"
+  },
+  {
+   "file": "evidence.py",
+   "bug": "抄提示词的认不出来",
+   "caught": true,
+   "by": "FAILED tests/test_experiments.py::test_quotes_are_stripped_before_going_into_the_repository"
   },
   {
    "file": "rules.py",

@@ -51,7 +51,7 @@ def examples(rows: list[dict], para: dict) -> list[dict]:
 
 def load() -> dict:
     names = {"dev": "eval_dev", "test": "eval_test", "new": "eval_newgame", "choice": "choice_dev", "agree": "agreement",
-             "alerts": "alerts", "basics": "llm_basics", "mut": "mutation"}
+             "alerts": "alerts", "basics": "llm_basics", "mut": "mutation", "all": "health_all"}
     out = {k: load_json(RESULTS / f"{v}.json") for k, v in names.items()}
     out["pick"], out["pull"] = load_json(DATA / "choices.json"), load_json(DATA / "pull_summary.json")
     out["real"] = load_json(DATA / "alert_review.json")

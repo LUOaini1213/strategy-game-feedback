@@ -24,6 +24,15 @@ def test_failed_quotes_are_sorted_by_what_went_wrong(quote, why):
     assert evidence.check(quote, SRC) == "made_up" and evidence.why_not(quote, SRC) == why
 
 
+def test_quotes_copied_from_the_prompt_are_recognised():
+    prompt = "例子：吃相越來越難看"
+    assert evidence.why_not("吃相越来越难看", SRC, prompt) == "from_prompt"
+    long = "例子：新玩家一進來就被高等級的盟打爆，根本不該分在同一區"
+    assert evidence.why_not("新玩家一進來就被高等級的盟打爆，根本不應該分在同一區", SRC, long) == "from_prompt"   # 改了一个字也认得
+    assert evidence.why_not("昨天更新完，打開遊戲就閃退", SRC, prompt) == "reworded"
+    assert evidence.why_not("吃相越来越难看", SRC) == "absent" and evidence.why_not("例子", SRC, prompt) == "absent"
+
+
 def test_normalise_makes_traditional_width_and_case_the_same():
     assert text.normalise("閃退  ＡＢＣ") == "闪退 abc"
 

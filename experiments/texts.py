@@ -39,14 +39,15 @@ def health_row(h: dict) -> str:
 
 def health_table(d: dict) -> str:
     rows = []
-    for split, name in (("dev", "调试段"), ("test", "检验段"), ("new", "新游戏")):
-        for key, h in d[split]["health"].items():
+    for name, group in (("调试段", d["dev"]["health"]), ("检验段", d["test"]["health"]), ("新游戏", d["new"]["health"]),
+                        ("全部评论", {d["pick"]["model"]: d["all"]})):
+        for key, h in group.items():
             m, p = key.split("__")
             w = h["why"]
             rows.append([name, F.MODEL_NAME[m], "第 " + p[1] + " 版", h["n"], h["quotes"], f"{h['made_up']}（{pct(h['made_up_rate'], 1)}）",
-                         w["spliced"], w["script"] + w["reworded"], w["absent"], h["bad_format"], h["timeouts"], h["no_result"],
+                         w["spliced"], w["script"] + w["reworded"], w["from_prompt"], w["absent"], h["bad_format"], h["timeouts"], h["no_result"],
                          f"{h['seconds_median']:.1f}"])
-    return md(["在哪一段", "模型", "提示词", "评论", "依据", "找不到原话", "其中：用省略号拼接", "其中：改了字", "其中：原文没有这个意思",
+    return md(["在哪一段", "模型", "提示词", "评论", "依据", "找不到原话", "其中：用省略号拼接", "其中：改了字", "其中：抄了提示词", "其中：别的",
                "格式错误", "超时", "没有结果", "每条用时（秒，中位数）"], rows)
 
 
@@ -141,7 +142,10 @@ def values(d: dict, rows: list[dict]) -> dict:
         **{f"clean_{k}": pct(dev["methods"][f"{base}__{k}"]["false_alarm_on_clean"]) for k in ("v1", "v2", "v3", "v4")},
         "per_label": "；".join(f"{NAMES[k]}听{'关键词' if s == 'rules' else '模型'}的" for k, s in c["per_label"].items()),
         "health": health_row(h), "health_table": health_table(d), "made_up": h["made_up"], "quotes": h["quotes"],
-        "loose": h["loose"], "absent": h["why"]["absent"], "spliced": h["why"]["spliced"], "changed": h["why"]["script"] + h["why"]["reworded"],
+        "loose": h["loose"], "all_n": f"{d['all']['n']:,}", "all_quotes": f"{d['all']['quotes']:,}", "all_made_up": d["all"]["made_up"],
+        "all_rate": pct(d["all"]["made_up_rate"], 1), "all_prompt": d["all"]["why"]["from_prompt"], "all_noresult": d["all"]["no_result"],
+        "all_bad": d["all"]["bad_format"], "all_timeouts": d["all"]["timeouts"],
+        "absent": h["why"]["absent"], "from_prompt": h["why"]["from_prompt"], "spliced": h["why"]["spliced"], "changed": h["why"]["script"] + h["why"]["reworded"],
         "bad_format": h["bad_format"], "timeouts": h["timeouts"], "no_result": h["no_result"], "calls": h["calls"],
         "sec": f"{h['seconds_median']:.1f}", "sec95": f"{h['seconds_p95']:.1f}", "lost": h["labels_lost_after_check"],
         "unchecked_macro": f2(un["macro_f1"]), "asked_again": h["asked_again"],
@@ -179,7 +183,7 @@ def values(d: dict, rows: list[dict]) -> dict:
         v[f"tok_{k}"], v[f"tok_{k}_chars"] = b["tokens"][name]["tokens"], b["tokens"][name]["chars"]
     v["temp0"], v["temp1"] = (b["temperature"][x]["different_answers"] for x in ("0", "1"))
     small = dev["health"]["qwen2.5-3b__v2"]
-    v["q25_quotes"], v["q25_absent"] = small["quotes"], small["why"]["absent"]
+    v["q25_quotes"], v["q25_prompt"] = small["quotes"], small["why"]["from_prompt"]
     v["prompt_story"], v["new_story"] = PROMPT_STORY.format(**v), NEW_STORY.format(**v)
     return v
 
