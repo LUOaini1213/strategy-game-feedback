@@ -1,0 +1,222 @@
+{
+ "planted": 36,
+ "caught": 33,
+ "rows": [
+  {
+   "file": "fetch.py",
+   "bug": "昵称写进了结果",
+   "caught": true,
+   "by": "FAILED tests/test_fetch.py::test_name_link_and_raw_id_are_dropped - Assertion..."
+  },
+  {
+   "file": "fetch.py",
+   "bug": "编号哈希不分游戏和地区",
+   "caught": true,
+   "by": "FAILED tests/test_fetch.py::test_key_depends_on_country_app_and_id - Assertio..."
+  },
+  {
+   "file": "fetch.py",
+   "bug": "不检查星级范围",
+   "caught": false,
+   "by": ""
+  },
+  {
+   "file": "fetch.py",
+   "bug": "XML 里读错正文，会带进昵称",
+   "caught": true,
+   "by": "FAILED tests/test_fetch.py::test_xml_and_json_give_the_same_row - AssertionEr..."
+  },
+  {
+   "file": "fetch.py",
+   "bug": "取到的页还重复取",
+   "caught": true,
+   "by": "FAILED tests/test_fetch.py::test_sweep_retries_empty_pages_with_another_address_and_stops_when_done"
+  },
+  {
+   "file": "fetch.py",
+   "bug": "重复评论没去掉",
+   "caught": true,
+   "by": "FAILED tests/test_fetch.py::test_dedupe_keeps_first - AssertionError: assert ..."
+  },
+  {
+   "file": "evidence.py",
+   "bug": "空依据算通过",
+   "caught": true,
+   "by": "FAILED tests/test_text_evidence_rules.py::test_evidence_must_be_the_reviewers_own_words[-made_up]"
+  },
+  {
+   "file": "evidence.py",
+   "bug": "字都出现过就算原话",
+   "caught": true,
+   "by": "FAILED tests/test_text_evidence_rules.py::test_evidence_must_be_the_reviewers_own_words[\\u4e00\\u6253\\u958b...\\"
+  },
+  {
+   "file": "text.py",
+   "bug": "核对时不去标点",
+   "caught": true,
+   "by": "FAILED tests/test_text_evidence_rules.py::test_evidence_must_be_the_reviewers_own_words[\\u4e00\\u6253\\u958b\\u5c"
+  },
+  {
+   "file": "llm.py",
+   "bug": "编造的依据没被丢掉",
+   "caught": true,
+   "by": "FAILED tests/test_llm.py::test_made_up_quote_is_asked_again_then_dropped - As..."
+  },
+  {
+   "file": "llm.py",
+   "bug": "没给模型看的部分也算依据",
+   "caught": true,
+   "by": "FAILED tests/test_llm.py::test_long_reviews_are_cut_and_quotes_must_be_in_the_part_shown"
+  },
+  {
+   "file": "llm.py",
+   "bug": "格式错误没计数",
+   "caught": true,
+   "by": "FAILED tests/test_llm.py::test_bad_format_is_counted_and_retried[\\u4e0d\\u662f JSON]"
+  },
+  {
+   "file": "llm.py",
+   "bug": "超时没单独计数",
+   "caught": true,
+   "by": "FAILED tests/test_llm.py::test_timeouts_and_errors_are_counted_separately - A..."
+  },
+  {
+   "file": "llm.py",
+   "bug": "不在清单里的标签放过了",
+   "caught": true,
+   "by": "FAILED tests/test_llm.py::test_bad_format_is_counted_and_retried[{\"problems\": [{\"label\": \"\\u4e0d\\u5b58\\u5728\\u"
+  },
+  {
+   "file": "llm.py",
+   "bug": "没有结果却说正常",
+   "caught": true,
+   "by": "FAILED tests/test_llm.py::test_bad_format_is_counted_and_retried[\\u4e0d\\u662f JSON]"
+  },
+  {
+   "file": "rules.py",
+   "bug": "星级门槛差一",
+   "caught": true,
+   "by": "FAILED tests/test_text_evidence_rules.py::test_keyword_rules[\\u9583\\u9000-4-want7]"
+  },
+  {
+   "file": "rules.py",
+   "bug": "英文不按整词匹配",
+   "caught": true,
+   "by": "FAILED tests/test_text_evidence_rules.py::test_keyword_rules[a sad story-1-want6]"
+  },
+  {
+   "file": "rules.py",
+   "bug": "排除的说法没起作用",
+   "caught": true,
+   "by": "FAILED tests/test_text_evidence_rules.py::test_keyword_rules[\\u6c92\\u6709\\u9583\\u9000-1-want10]"
+  },
+  {
+   "file": "classify.py",
+   "bug": "合并时先后反了",
+   "caught": true,
+   "by": "FAILED tests/test_classify_report.py::test_merge_ways - AssertionError: asser..."
+  },
+  {
+   "file": "classify.py",
+   "bug": "两边都有才算，写成了任一边",
+   "caught": true,
+   "by": "FAILED tests/test_classify_report.py::test_merge_ways - AssertionError: asser..."
+  },
+  {
+   "file": "stats.py",
+   "bug": "精确检验少算一项",
+   "caught": true,
+   "by": "FAILED tests/test_stats_alerts_weekly.py::test_fisher_matches_hand_example_and_full_enumeration"
+  },
+  {
+   "file": "stats.py",
+   "bug": "查准率算成查全率",
+   "caught": true,
+   "by": "FAILED tests/test_stats_alerts_weekly.py::test_prf_and_averages_by_hand - ass..."
+  },
+  {
+   "file": "stats.py",
+   "bug": "空的类也参加平均",
+   "caught": true,
+   "by": "FAILED tests/test_stats_alerts_weekly.py::test_prf_and_averages_by_hand - ass..."
+  },
+  {
+   "file": "stats.py",
+   "bug": "kappa 没去掉碰巧一致",
+   "caught": true,
+   "by": "FAILED tests/test_stats_alerts_weekly.py::test_kappa_by_hand - assert 1.0 is ..."
+  },
+  {
+   "file": "stats.py",
+   "bug": "Wilson 区间公式写错",
+   "caught": true,
+   "by": "FAILED tests/test_classify_report.py::test_report_with_alert_says_what_and_how_much"
+  },
+  {
+   "file": "alerts.py",
+   "bug": "两条也报警",
+   "caught": true,
+   "by": "FAILED tests/test_stats_alerts_weekly.py::test_alert_needs_all_three_conditions_and_enough_reviews"
+  },
+  {
+   "file": "alerts.py",
+   "bug": "只多一点也报警",
+   "caught": true,
+   "by": "FAILED tests/test_stats_alerts_weekly.py::test_alert_needs_all_three_conditions_and_enough_reviews"
+  },
+  {
+   "file": "alerts.py",
+   "bug": "评论太少也报警",
+   "caught": true,
+   "by": "FAILED tests/test_classify_report.py::test_report_without_alert_or_without_reviews"
+  },
+  {
+   "file": "alerts.py",
+   "bug": "标准差少除一",
+   "caught": false,
+   "by": ""
+  },
+  {
+   "file": "weekly.py",
+   "bug": "把本周算进了之前",
+   "caught": true,
+   "by": "FAILED tests/test_classify_report.py::test_report_with_alert_says_what_and_how_much"
+  },
+  {
+   "file": "weekly.py",
+   "bug": "多看了一周",
+   "caught": true,
+   "by": "FAILED tests/test_stats_alerts_weekly.py::test_summary_counts_shares_and_baseline"
+  },
+  {
+   "file": "weekly.py",
+   "bug": "一周从周日开始",
+   "caught": true,
+   "by": "FAILED tests/test_classify_report.py::test_report_with_alert_says_what_and_how_much"
+  },
+  {
+   "file": "weekly.py",
+   "bug": "同一条重复计数",
+   "caught": true,
+   "by": "FAILED tests/test_stats_alerts_weekly.py::test_summary_counts_shares_and_baseline"
+  },
+  {
+   "file": "weekly.py",
+   "bug": "低分只算一星",
+   "caught": true,
+   "by": "FAILED tests/test_stats_alerts_weekly.py::test_summary_counts_shares_and_baseline"
+  },
+  {
+   "file": "report.py",
+   "bug": "模板漏填也不报错",
+   "caught": true,
+   "by": "FAILED tests/test_classify_report.py::test_missing_placeholder_is_an_error - ..."
+  },
+  {
+   "file": "report.py",
+   "bug": "之前没出现过的类写成无穷倍",
+   "caught": false,
+   "by": ""
+  }
+ ]
+}

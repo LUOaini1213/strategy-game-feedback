@@ -9,9 +9,11 @@ import hashlib
 import json
 import time
 import urllib.request
+import xml.etree.ElementTree as ET  # noqa: S405 内容来自苹果官方订阅源
 
 # 同一份「最新在前」的评论有几种网址写法，各自单独缓存。一种返回空页时，换一种常常就有。
-VARIANTS = ("sortby=mostrecent/json", "json", "sortBy=mostRecent/json")
+VARIANTS = ("sortby=mostrecent/xml", "sortby=mostrecent/json", "xml", "json")
+ATOM, IM = "{http://www.w3.org/2005/Atom}", "{http://itunes.apple.com/rss}"
 URL = "https://itunes.apple.com/{country}/rss/customerreviews/page={page}/id={app_id}/{variant}"
 LOOKUP = "https://itunes.apple.com/lookup?id={app_id}&country={country}"
 MAX_PAGES = 10          # 订阅源最多给 10 页，每页 50 条
@@ -48,10 +50,26 @@ def parse_page(payload: dict, game: str, country: str, app_id: str) -> list[dict
     return [minimise(e, game, country, app_id) for e in entries if "im:rating" in e]
 
 
-def http_json(url: str, timeout: float = 25.0) -> dict:
+def parse_xml(text: str) -> dict:
+    """XML 写法转成和 JSON 写法一样的结构，后面共用一套处理。昵称在这一步就不读。"""
+    entries = []
+    for e in ET.fromstring(text).findall(f"{ATOM}entry"):       # noqa: S314
+        rating = e.find(f"{IM}rating")
+        if rating is None:
+            continue
+        body = next((c.text for c in e.findall(f"{ATOM}content") if c.get("type") == "text"), "")
+        entries.append({"id": {"label": e.findtext(f"{ATOM}id")}, "im:rating": {"label": rating.text},
+                        "im:version": {"label": e.findtext(f"{IM}version")},
+                        "updated": {"label": e.findtext(f"{ATOM}updated")},
+                        "title": {"label": e.findtext(f"{ATOM}title")}, "content": {"label": body}})
+    return {"feed": {"entry": entries}}
+
+
+def http_page(url: str, timeout: float = 25.0) -> dict:
     req = urllib.request.Request(url, headers={"User-Agent": USER_AGENT})
     with urllib.request.urlopen(req, timeout=timeout) as r:     # noqa: S310 固定的 https 网址
-        return json.loads(r.read().decode("utf-8"))
+        text = r.read().decode("utf-8")
+    return parse_xml(text) if url.endswith("xml") else json.loads(text)
 
 
 def dedupe(reviews: list[dict]) -> list[dict]:
@@ -64,8 +82,8 @@ def dedupe(reviews: list[dict]) -> list[dict]:
     return out
 
 
-def sweep(todo: list[tuple[str, int]], games: dict, *, rounds: int = 5, pause: float = 2.0,
-          get=http_json, sleep=time.sleep, on_page=None, clock=time.time, deadline: float | None = None) -> dict:
+def sweep(todo: list[tuple[str, int]], games: dict, *, rounds: int = 5, pause: float = 4.0,
+          get=http_page, sleep=time.sleep, on_page=None, clock=time.time, deadline: float | None = None) -> dict:
     """按「游戏、页码」清单一圈一圈地取。
 
     这个订阅源时好时坏：同一个网址这一分钟返回空页，下一分钟又有内容。盯着一页反复试没有用，
