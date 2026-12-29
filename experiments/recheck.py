@@ -76,6 +76,9 @@ def main():
     cfg = js("alerts.json")["config"]
     alerts = {(g, a["week"], a["label"]) for g, v in js("alerts.json")["games"].items() for a in v["real_alerts"]}
     mine, week = set(), dt.timedelta(days=7)
+    gaps = {g: v["gaps"] for g, v in json.loads((DATA / "pull_summary.json").read_text(encoding="utf-8"))["games"].items()}
+    jumps = {(g, a["week"], a["n"]) for g, v in js("alerts.json")["games"].items() for a in v["volume"]["alerts"]}
+    my_jumps = set()
     rows = table("labeled.csv")
     for g in {r["game"] for r in rows}:
         cell = {}
@@ -83,7 +86,13 @@ def main():
             if r["game"] == g:
                 d = dt.date.fromisoformat(r["date"])
                 cell.setdefault(d - dt.timedelta(days=d.isoweekday() - 1), []).append(set(r["labels"].split()))
+        first = min(dt.date.fromisoformat(r["date"]) for r in rows if r["game"] == g)
         for w, now in cell.items():
+            start = w - cfg["weeks_before"] * week
+            covered = first < start and not any(a <= w.isoformat() and b >= start.isoformat() for a, b in gaps[g])
+            seen = sum(len(cell.get(w - i * week, [])) for i in range(1, cfg["weeks_before"] + 1))
+            if covered and len(now) >= cfg["volume_min_now"] and len(now) * cfg["weeks_before"] >= cfg["volume_ratio"] * seen:
+                my_jumps.add((g, w.isoformat(), len(now)))
             old = [x for i in range(1, cfg["weeks_before"] + 1) for x in cell.get(w - i * week, [])]
             if len(now) < cfg["min_now"] or len(old) < cfg["min_before"]:
                 continue
@@ -92,9 +101,11 @@ def main():
                 if k >= cfg["min_hits"] and k * len(old) >= cfg["min_ratio"] * k0 * len(now) and fisher(k, len(now), k0, len(old)) < cfg["p_max"]:
                     mine.add((g, w.isoformat(), x))
                 checked += 1
+    if my_jumps != jumps:
+        problems.append(f"总数报警对不上：{sorted(my_jumps ^ jumps)}")
     if mine != alerts:
         problems.append(f"报警对不上：{sorted(mine ^ alerts)}")
-    print(f"另算一遍，核对 {checked} 个数，报警 {len(mine)} 次；对不上 {len(problems)} 处")
+    print(f"另算一遍，核对 {checked} 个数，占比报警 {len(mine)} 次，总数报警 {len(my_jumps)} 次；对不上 {len(problems)} 处")
     for p in problems:
         print("  ", p)
     raise SystemExit(1 if problems else 0)

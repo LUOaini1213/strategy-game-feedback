@@ -5,7 +5,9 @@
   "min_hits": 3,
   "min_ratio": 2.0,
   "min_now": 10,
-  "min_before": 30
+  "min_before": 30,
+  "volume_min_now": 10,
+  "volume_ratio": 3.0
  },
  "reps": 1000,
  "labels_from": "rules",
@@ -76,6 +78,10 @@
      },
      "mean": 0.9899999999999999
     }
+   },
+   "volume": {
+    "usable_weeks": 223,
+    "alerts": []
    }
   },
   "rok_tw": {
@@ -156,81 +162,151 @@
      },
      "mean": 0.777142857142857
     }
+   },
+   "volume": {
+    "usable_weeks": 262,
+    "alerts": []
    }
   },
   "rok_us": {
-   "reviews": 300,
-   "weeks": 19,
-   "usable_weeks": 13,
-   "median_per_week": 17.0,
+   "reviews": 400,
+   "weeks": 22,
+   "usable_weeks": 16,
+   "median_per_week": 18.0,
    "real_alerts": [],
    "real_weeks_with_alert": 0,
-   "reports_simulated": 13000,
-   "false_alarm_per_report": 0.02346153846153846,
-   "two_sigma_false_alarm_per_report": 0.5883846153846154,
+   "reports_simulated": 16000,
+   "false_alarm_per_report": 0.024375,
+   "two_sigma_false_alarm_per_report": 0.57975,
    "false_alarm_by_label": {
-    "pay_balance": 0.003923076923076923,
-    "stability": 0.004153846153846154,
-    "account": 0.0036923076923076922,
-    "purchase": 0.0,
-    "support": 0.0015384615384615385,
-    "matchmaking": 0.0022307692307692306,
-    "content": 0.004230769230769231,
-    "onboarding_ui": 0.0006923076923076923,
+    "pay_balance": 0.0054375,
+    "stability": 0.003375,
+    "account": 0.0041875,
+    "purchase": 0.0003125,
+    "support": 0.0023125,
+    "matchmaking": 0.0025,
+    "content": 0.0036875,
+    "onboarding_ui": 0.00025,
     "translation": 0.0,
-    "cheating_env": 0.004
+    "cheating_env": 0.003375
    },
    "power": {
     "2x": {
      "by_label": {
-      "pay_balance": 0.13666666666666666,
-      "stability": 0.016666666666666666,
-      "account": 0.023333333333333334,
-      "content": 0.05,
-      "cheating_env": 0.043333333333333335
+      "pay_balance": 0.16333333333333333,
+      "stability": 0.043333333333333335,
+      "account": 0.02666666666666667,
+      "matchmaking": 0.04666666666666667,
+      "content": 0.08,
+      "cheating_env": 0.03
      },
-     "mean": 0.054000000000000006
+     "mean": 0.065
     },
     "3x": {
      "by_label": {
-      "pay_balance": 0.49666666666666665,
-      "stability": 0.11,
-      "account": 0.12,
-      "content": 0.16333333333333333,
-      "cheating_env": 0.12
+      "pay_balance": 0.65,
+      "stability": 0.09666666666666666,
+      "account": 0.10666666666666667,
+      "matchmaking": 0.06666666666666667,
+      "content": 0.22333333333333333,
+      "cheating_env": 0.09
      },
-     "mean": 0.202
+     "mean": 0.20555555555555557
+    },
+    "5x": {
+     "by_label": {
+      "pay_balance": 1.0,
+      "stability": 0.34,
+      "account": 0.43333333333333335,
+      "matchmaking": 0.23,
+      "content": 0.8033333333333333,
+      "cheating_env": 0.46
+     },
+     "mean": 0.5444444444444444
+    }
+   },
+   "volume": {
+    "usable_weeks": 8,
+    "alerts": []
+   }
+  },
+  "sgz_hk": {
+   "reviews": 300,
+   "weeks": 209,
+   "usable_weeks": 5,
+   "median_per_week": 1.0,
+   "real_alerts": [],
+   "real_weeks_with_alert": 0,
+   "reports_simulated": 5000,
+   "false_alarm_per_report": 0.0216,
+   "two_sigma_false_alarm_per_report": 0.4218,
+   "false_alarm_by_label": {
+    "pay_balance": 0.0056,
+    "stability": 0.0068,
+    "account": 0.0036,
+    "purchase": 0.0002,
+    "support": 0.0034,
+    "matchmaking": 0.0006,
+    "content": 0.0014,
+    "onboarding_ui": 0.0,
+    "translation": 0.0,
+    "cheating_env": 0.0004
+   },
+   "power": {
+    "2x": {
+     "by_label": {
+      "pay_balance": 0.18333333333333332,
+      "stability": 0.19,
+      "account": 0.03666666666666667,
+      "support": 0.24333333333333335,
+      "content": 0.043333333333333335
+     },
+     "mean": 0.13933333333333334
+    },
+    "3x": {
+     "by_label": {
+      "pay_balance": 0.7,
+      "stability": 0.7433333333333333,
+      "account": 0.14,
+      "support": 0.8433333333333334,
+      "content": 0.14666666666666667
+     },
+     "mean": 0.5146666666666666
     },
     "5x": {
      "by_label": {
       "pay_balance": 0.9933333333333333,
-      "stability": 0.36333333333333334,
-      "account": 0.5066666666666667,
-      "content": 0.6233333333333333,
-      "cheating_env": 0.43666666666666665
+      "stability": 1.0,
+      "account": 0.5533333333333333,
+      "support": 0.99,
+      "content": 0.5666666666666667
      },
-     "mean": 0.5846666666666666
+     "mean": 0.8206666666666665
     }
+   },
+   "volume": {
+    "usable_weeks": 105,
+    "alerts": []
    }
   },
-  "sgz_hk": {
-   "reviews": 200,
-   "weeks": 203,
+  "sgz_tw": {
+   "reviews": 400,
+   "weeks": 210,
    "usable_weeks": 1,
-   "median_per_week": 1.0,
+   "median_per_week": 2.0,
    "real_alerts": [],
    "real_weeks_with_alert": 0,
    "reports_simulated": 1000,
-   "false_alarm_per_report": 0.024,
+   "false_alarm_per_report": 0.018,
    "two_sigma_false_alarm_per_report": 0.0,
    "false_alarm_by_label": {
-    "pay_balance": 0.005,
-    "stability": 0.003,
-    "account": 0.002,
+    "pay_balance": 0.009,
+    "stability": 0.004,
+    "account": 0.0,
     "purchase": 0.0,
-    "support": 0.011,
+    "support": 0.005,
     "matchmaking": 0.0,
-    "content": 0.004,
+    "content": 0.0,
     "onboarding_ui": 0.0,
     "translation": 0.0,
     "cheating_env": 0.0
@@ -238,56 +314,58 @@
    "power": {
     "2x": {
      "by_label": {
-      "pay_balance": 0.29,
-      "stability": 0.37333333333333335,
-      "account": 0.06,
-      "support": 0.49,
-      "content": 0.02
+      "pay_balance": 0.46,
+      "stability": 0.17666666666666667,
+      "account": 0.023333333333333334,
+      "support": 0.26666666666666666,
+      "content": 0.02,
+      "cheating_env": 0.0033333333333333335
      },
-     "mean": 0.24666666666666667
+     "mean": 0.15833333333333335
     },
     "3x": {
      "by_label": {
-      "pay_balance": 0.92,
-      "stability": 0.97,
-      "account": 0.22,
-      "support": 0.9766666666666667,
-      "content": 0.13
+      "pay_balance": 0.9766666666666667,
+      "stability": 0.77,
+      "account": 0.09333333333333334,
+      "support": 0.9133333333333333,
+      "content": 0.14666666666666667,
+      "cheating_env": 0.01
      },
-     "mean": 0.6433333333333333
+     "mean": 0.4849999999999999
     },
     "5x": {
      "by_label": {
-      "pay_balance": 1.0,
-      "stability": 0.9966666666666667,
-      "account": 0.77,
-      "support": 0.9666666666666667,
-      "content": 0.41333333333333333
+      "pay_balance": 0.9966666666666667,
+      "stability": 1.0,
+      "account": 0.4266666666666667,
+      "support": 1.0,
+      "content": 0.6666666666666666,
+      "cheating_env": 0.08333333333333333
      },
-     "mean": 0.8293333333333333
+     "mean": 0.6955555555555555
     }
+   },
+   "volume": {
+    "usable_weeks": 200,
+    "alerts": [
+     {
+      "week": "2023-04-03",
+      "n": 19,
+      "usual": 1.875
+     },
+     {
+      "week": "2025-05-26",
+      "n": 19,
+      "usual": 1.375
+     }
+    ]
    }
   },
-  "sgz_tw": {
-   "reviews": 250,
-   "weeks": 209,
-   "usable_weeks": 0,
-   "median_per_week": 2.0,
-   "real_alerts": [],
-   "real_weeks_with_alert": 0
-  },
-  "szzb_tw": {
-   "reviews": 200,
-   "weeks": 478,
-   "usable_weeks": 0,
-   "median_per_week": 1.0,
-   "real_alerts": [],
-   "real_weeks_with_alert": 0
-  },
   "wos_tw": {
-   "reviews": 300,
-   "weeks": 39,
-   "usable_weeks": 9,
+   "reviews": 350,
+   "weeks": 52,
+   "usable_weeks": 10,
    "median_per_week": 8.0,
    "real_alerts": [
     {
@@ -298,96 +376,122 @@
     }
    ],
    "real_weeks_with_alert": 1,
-   "reports_simulated": 9000,
-   "false_alarm_per_report": 0.016777777777777777,
-   "two_sigma_false_alarm_per_report": 0.5531111111111111,
+   "reports_simulated": 10000,
+   "false_alarm_per_report": 0.0172,
+   "two_sigma_false_alarm_per_report": 0.5711,
    "false_alarm_by_label": {
-    "pay_balance": 0.004222222222222222,
-    "stability": 0.0022222222222222222,
-    "account": 0.0011111111111111111,
-    "purchase": 0.0,
-    "support": 0.003111111111111111,
+    "pay_balance": 0.0037,
+    "stability": 0.0024,
+    "account": 0.0005,
+    "purchase": 0.0001,
+    "support": 0.0034,
     "matchmaking": 0.0,
-    "content": 0.004666666666666667,
-    "onboarding_ui": 0.0013333333333333333,
+    "content": 0.0056,
+    "onboarding_ui": 0.0013,
     "translation": 0.0,
-    "cheating_env": 0.00044444444444444447
+    "cheating_env": 0.0003
    },
    "power": {
     "2x": {
      "by_label": {
-      "pay_balance": 0.013333333333333334,
-      "stability": 0.013333333333333334,
+      "pay_balance": 0.04666666666666667,
+      "stability": 0.016666666666666666,
       "support": 0.023333333333333334,
-      "content": 0.38666666666666666
+      "content": 0.38333333333333336,
+      "onboarding_ui": 0.016666666666666666
      },
-     "mean": 0.10916666666666666
+     "mean": 0.09733333333333334
     },
     "3x": {
      "by_label": {
-      "pay_balance": 0.08,
-      "stability": 0.09,
-      "support": 0.07333333333333333,
-      "content": 0.87
+      "pay_balance": 0.11,
+      "stability": 0.05,
+      "support": 0.09333333333333334,
+      "content": 0.82,
+      "onboarding_ui": 0.023333333333333334
      },
-     "mean": 0.2783333333333333
+     "mean": 0.21933333333333332
     },
     "5x": {
      "by_label": {
-      "pay_balance": 0.38,
-      "stability": 0.21666666666666667,
-      "support": 0.31333333333333335,
-      "content": 0.8733333333333333
+      "pay_balance": 0.42333333333333334,
+      "stability": 0.22333333333333333,
+      "support": 0.3333333333333333,
+      "content": 0.8566666666666667,
+      "onboarding_ui": 0.14
      },
-     "mean": 0.4458333333333333
+     "mean": 0.3953333333333333
     }
+   },
+   "volume": {
+    "usable_weeks": 29,
+    "alerts": []
    }
   },
   "wos_us": {
-   "reviews": 150,
-   "weeks": 5,
-   "usable_weeks": 3,
-   "median_per_week": 25.0,
+   "reviews": 350,
+   "weeks": 8,
+   "usable_weeks": 6,
+   "median_per_week": 51.0,
    "real_alerts": [],
    "real_weeks_with_alert": 0,
-   "reports_simulated": 3000,
-   "false_alarm_per_report": 0.013,
-   "two_sigma_false_alarm_per_report": 0.654,
+   "reports_simulated": 6000,
+   "false_alarm_per_report": 0.027833333333333335,
+   "two_sigma_false_alarm_per_report": 0.6023333333333334,
    "false_alarm_by_label": {
-    "pay_balance": 0.0036666666666666666,
-    "stability": 0.0016666666666666668,
-    "account": 0.0026666666666666666,
-    "purchase": 0.0,
-    "support": 0.001,
+    "pay_balance": 0.0055,
+    "stability": 0.004333333333333333,
+    "account": 0.0035,
+    "purchase": 0.0036666666666666666,
+    "support": 0.004666666666666667,
     "matchmaking": 0.0,
     "content": 0.0,
-    "onboarding_ui": 0.0013333333333333333,
+    "onboarding_ui": 0.0036666666666666666,
     "translation": 0.0,
-    "cheating_env": 0.0026666666666666666
+    "cheating_env": 0.004
    },
    "power": {
     "2x": {
      "by_label": {
-      "content": 0.08
+      "pay_balance": 0.21666666666666667,
+      "stability": 0.056666666666666664,
+      "account": 0.06,
+      "support": 0.05333333333333334,
+      "content": 0.14,
+      "cheating_env": 0.06333333333333334
      },
-     "mean": 0.08
+     "mean": 0.09833333333333333
     },
     "3x": {
      "by_label": {
-      "content": 0.08666666666666667
+      "pay_balance": 0.7366666666666667,
+      "stability": 0.19,
+      "account": 0.35,
+      "support": 0.14333333333333334,
+      "content": 0.12666666666666668,
+      "cheating_env": 0.31333333333333335
      },
-     "mean": 0.08666666666666667
+     "mean": 0.31000000000000005
     },
     "5x": {
      "by_label": {
-      "content": 0.06
+      "pay_balance": 0.9866666666666667,
+      "stability": 0.64,
+      "account": 0.84,
+      "support": 0.58,
+      "content": 0.14,
+      "cheating_env": 0.78
      },
-     "mean": 0.06
+     "mean": 0.6611111111111111
     }
+   },
+   "volume": {
+    "usable_weeks": 0,
+    "alerts": []
    }
   },
   "zhanqi_hk": {
-   "reviews": 50,
+   "reviews": 100,
    "weeks": 4,
    "usable_weeks": 1,
    "median_per_week": 7.0,
@@ -397,30 +501,43 @@
    "false_alarm_per_report": 0.004,
    "two_sigma_false_alarm_per_report": 0.0,
    "false_alarm_by_label": {
-    "pay_balance": 0.004,
+    "pay_balance": 0.003,
     "stability": 0.0,
     "account": 0.0,
     "purchase": 0.0,
     "support": 0.0,
     "matchmaking": 0.0,
-    "content": 0.0,
+    "content": 0.003,
     "onboarding_ui": 0.0,
     "translation": 0.0,
     "cheating_env": 0.0
    },
    "power": {
     "2x": {
-     "by_label": {},
-     "mean": null
+     "by_label": {
+      "pay_balance": 0.04,
+      "content": 0.056666666666666664
+     },
+     "mean": 0.04833333333333333
     },
     "3x": {
-     "by_label": {},
-     "mean": null
+     "by_label": {
+      "pay_balance": 0.17,
+      "content": 0.20333333333333334
+     },
+     "mean": 0.18666666666666668
     },
     "5x": {
-     "by_label": {},
-     "mean": null
+     "by_label": {
+      "pay_balance": 0.7133333333333334,
+      "content": 0.7333333333333333
+     },
+     "mean": 0.7233333333333334
     }
+   },
+   "volume": {
+    "usable_weeks": 0,
+    "alerts": []
    }
   }
  },
@@ -428,86 +545,86 @@
   {
    "per_week": 10,
    "usual_share": 0.05,
-   "found": 0.07,
-   "false_alarm_one_label": 0.00475
-  },
-  {
-   "per_week": 10,
-   "usual_share": 0.1,
-   "found": 0.16875,
-   "false_alarm_one_label": 0.00275
-  },
-  {
-   "per_week": 10,
-   "usual_share": 0.2,
-   "found": 0.4835,
-   "false_alarm_one_label": 0.005
-  },
-  {
-   "per_week": 20,
-   "usual_share": 0.05,
-   "found": 0.167,
-   "false_alarm_one_label": 0.00275
-  },
-  {
-   "per_week": 20,
-   "usual_share": 0.1,
-   "found": 0.3975,
-   "false_alarm_one_label": 0.00525
-  },
-  {
-   "per_week": 20,
-   "usual_share": 0.2,
-   "found": 0.85975,
+   "found": 0.074,
    "false_alarm_one_label": 0.0025
   },
   {
+   "per_week": 10,
+   "usual_share": 0.1,
+   "found": 0.14475,
+   "false_alarm_one_label": 0.003
+  },
+  {
+   "per_week": 10,
+   "usual_share": 0.2,
+   "found": 0.489,
+   "false_alarm_one_label": 0.004
+  },
+  {
+   "per_week": 20,
+   "usual_share": 0.05,
+   "found": 0.16,
+   "false_alarm_one_label": 0.00375
+  },
+  {
+   "per_week": 20,
+   "usual_share": 0.1,
+   "found": 0.39525,
+   "false_alarm_one_label": 0.00625
+  },
+  {
+   "per_week": 20,
+   "usual_share": 0.2,
+   "found": 0.86525,
+   "false_alarm_one_label": 0.006
+  },
+  {
    "per_week": 40,
    "usual_share": 0.05,
-   "found": 0.3495,
-   "false_alarm_one_label": 0.00475
+   "found": 0.3675,
+   "false_alarm_one_label": 0.00375
   },
   {
    "per_week": 40,
    "usual_share": 0.1,
-   "found": 0.7495,
-   "false_alarm_one_label": 0.00625
+   "found": 0.73825,
+   "false_alarm_one_label": 0.004
   },
   {
    "per_week": 40,
    "usual_share": 0.2,
-   "found": 0.989,
-   "false_alarm_one_label": 0.0075
-  },
-  {
-   "per_week": 80,
-   "usual_share": 0.05,
-   "found": 0.7045,
+   "found": 0.98725,
    "false_alarm_one_label": 0.0035
   },
   {
    "per_week": 80,
+   "usual_share": 0.05,
+   "found": 0.6925,
+   "false_alarm_one_label": 0.0065
+  },
+  {
+   "per_week": 80,
    "usual_share": 0.1,
-   "found": 0.962,
-   "false_alarm_one_label": 0.00525
+   "found": 0.96725,
+   "false_alarm_one_label": 0.0065
   },
   {
    "per_week": 80,
    "usual_share": 0.2,
-   "found": 0.99925,
-   "false_alarm_one_label": 0.0005
+   "found": 0.99975,
+   "false_alarm_one_label": 0.0
   },
   {
    "per_week": 150,
    "usual_share": 0.05,
-   "found": 0.942,
-   "false_alarm_one_label": 0.00625
+   "found": 0.9475,
+   "false_alarm_one_label": 0.00525
   },
   {
    "per_week": 150,
    "usual_share": 0.1,
-   "found": 0.99325,
-   "false_alarm_one_label": 0.0005
+   "found": 0.99275,
+   "false_alarm_one_label": 0.00075
   },
   {
    "per_week": 150,

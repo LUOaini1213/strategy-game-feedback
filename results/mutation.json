@@ -1,6 +1,6 @@
 {
- "planted": 36,
- "caught": 33,
+ "planted": 50,
+ "caught": 47,
  "rows": [
   {
    "file": "fetch.py",
@@ -17,8 +17,8 @@
   {
    "file": "fetch.py",
    "bug": "不检查星级范围",
-   "caught": false,
-   "by": ""
+   "caught": true,
+   "by": "FAILED tests/test_fetch.py::test_impossible_stars_are_refused[0] - Failed: DI..."
   },
   {
    "file": "fetch.py",
@@ -48,13 +48,13 @@
    "file": "evidence.py",
    "bug": "字都出现过就算原话",
    "caught": true,
-   "by": "FAILED tests/test_text_evidence_rules.py::test_evidence_must_be_the_reviewers_own_words[\\u4e00\\u6253\\u958b...\\"
+   "by": "FAILED tests/test_page.py::test_page_examples_agree_with_the_real_checker[\\u7528\\u7701\\u7565\\u53f7\\u62fc\\u63a5"
   },
   {
    "file": "text.py",
    "bug": "核对时不去标点",
    "caught": true,
-   "by": "FAILED tests/test_text_evidence_rules.py::test_evidence_must_be_the_reviewers_own_words[\\u4e00\\u6253\\u958b\\u5c"
+   "by": "FAILED tests/test_page.py::test_page_examples_agree_with_the_real_checker[\\u591a\\u4e86\\u7a7a\\u683c]"
   },
   {
    "file": "llm.py",
@@ -126,7 +126,7 @@
    "file": "stats.py",
    "bug": "精确检验少算一项",
    "caught": true,
-   "by": "FAILED tests/test_stats_alerts_weekly.py::test_fisher_matches_hand_example_and_full_enumeration"
+   "by": "FAILED tests/test_experiments.py::test_shuffled_dates_rarely_alarm_and_a_real_jump_does"
   },
   {
    "file": "stats.py",
@@ -138,7 +138,7 @@
    "file": "stats.py",
    "bug": "空的类也参加平均",
    "caught": true,
-   "by": "FAILED tests/test_stats_alerts_weekly.py::test_prf_and_averages_by_hand - ass..."
+   "by": "FAILED tests/test_experiments.py::test_score_by_hand - assert (nan == 0.5 ± 5..."
   },
   {
    "file": "stats.py",
@@ -173,8 +173,8 @@
   {
    "file": "alerts.py",
    "bug": "标准差少除一",
-   "caught": false,
-   "by": ""
+   "caught": true,
+   "by": "FAILED tests/test_stats_alerts_weekly.py::test_two_sigma_rule - assert (not T..."
   },
   {
    "file": "weekly.py",
@@ -213,10 +213,94 @@
    "by": "FAILED tests/test_classify_report.py::test_missing_placeholder_is_an_error - ..."
   },
   {
-   "file": "report.py",
-   "bug": "之前没出现过的类写成无穷倍",
+   "file": "fetch.py",
+   "bug": "历史更早的页也算缺口",
+   "caught": true,
+   "by": "FAILED tests/test_fetch.py::test_missing_pages_are_turned_into_date_ranges - ..."
+  },
+  {
+   "file": "fetch.py",
+   "bug": "下次运行不换网址写法",
+   "caught": true,
+   "by": "FAILED tests/test_fetch.py::test_next_run_starts_with_another_address_form - ..."
+  },
+  {
+   "file": "evidence.py",
+   "bug": "拼接里有一段是编的也算拼接",
+   "caught": true,
+   "by": "FAILED tests/test_text_evidence_rules.py::test_failed_quotes_are_sorted_by_what_went_wrong[\\u6628\\u5929\\u66f4\\"
+  },
+  {
+   "file": "make_sample.py",
+   "bug": "切分当天的评论放错段",
+   "caught": true,
+   "by": "FAILED tests/test_experiments.py::test_split_puts_every_later_review_in_the_test_part"
+  },
+  {
+   "file": "compile_gold.py",
+   "bug": "两遍不同又没有裁定也放过",
+   "caught": true,
+   "by": "FAILED tests/test_experiments.py::test_gold_needs_a_decision_exactly_where_the_two_passes_differ"
+  },
+  {
+   "file": "compile_gold.py",
+   "bug": "裁定没有生效",
+   "caught": true,
+   "by": "FAILED tests/test_experiments.py::test_gold_needs_a_decision_exactly_where_the_two_passes_differ"
+  },
+  {
+   "file": "evaluate.py",
+   "bug": "没问题的评论取反了",
    "caught": false,
    "by": ""
+  },
+  {
+   "file": "evaluate.py",
+   "bug": "比较时减反了",
+   "caught": true,
+   "by": "FAILED tests/test_experiments.py::test_difference_is_second_minus_first - ass..."
+  },
+  {
+   "file": "evaluate.py",
+   "bug": "每类挑了更差的一边",
+   "caught": true,
+   "by": "FAILED tests/test_experiments.py::test_per_label_choice_takes_the_better_side"
+  },
+  {
+   "file": "choose.py",
+   "bug": "差一点点也换成更复杂的",
+   "caught": true,
+   "by": "FAILED tests/test_experiments.py::test_choice_prefers_the_simpler_one_when_close"
+  },
+  {
+   "file": "run_llm.py",
+   "bug": "依据原文写进了仓库",
+   "caught": true,
+   "by": "FAILED tests/test_experiments.py::test_quotes_are_stripped_before_going_into_the_repository"
+  },
+  {
+   "file": "score_author.py",
+   "bug": "作者没标的也算进去",
+   "caught": true,
+   "by": "FAILED tests/test_experiments.py::test_author_agreement - assert (4 == 3)"
+  },
+  {
+   "file": "alert_study.py",
+   "bug": "报警研究里多看了三周",
+   "caught": false,
+   "by": ""
+  },
+  {
+   "file": "alert_study.py",
+   "bug": "人为加的问题没有加上",
+   "caught": false,
+   "by": ""
+  },
+  {
+   "file": "report.py",
+   "bug": "之前没出现过的类写成无穷倍",
+   "caught": true,
+   "by": "FAILED tests/test_classify_report.py::test_report_for_a_problem_never_seen_before"
   }
  ]
 }

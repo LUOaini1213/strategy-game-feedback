@@ -74,6 +74,13 @@ def test_report_without_alert_or_without_reviews(labels):
     assert "这一周没有抓到评论" in render(week_rows(0, 0, 1, 100), labels)
 
 
+def test_report_says_when_the_total_jumps_even_if_shares_cannot_be_judged(labels):
+    few = [{"date": "2026-10-01", "stars": 3, "labels": [], "version": "1"}] + week_rows(5, 15, 0, 2)
+    t = render(few, labels)
+    assert "评论总数突然变多：这一周 15 条，平时一周约 0 条" in t and "前几周平均每周 0.2 条" in t and "评论太少，不判断" in t
+    assert "没有报警。" not in t
+
+
 def test_report_for_a_problem_never_seen_before(labels):
     assert "之前没有出现过" in render(week_rows(8, 20, 0, 100), labels)
 

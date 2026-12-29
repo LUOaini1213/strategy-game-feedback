@@ -53,6 +53,21 @@ def usable_weeks(n, cfg) -> list[int]:
             and n[max(0, w - cfg["weeks_before"]):w].sum() >= cfg["min_before"]]
 
 
+def volume_alerts(rows: list[dict], gaps, cfg) -> dict:
+    """评论总条数报警在真实数据上：哪些周能判断，哪些周报了。没有评论的周也算能判断的周。"""
+    n = {w: t["n"] for w, t in weekly.by_week([{**r, "labels": []} for r in rows], []).items()}
+    week, last, can, hit = min(n), max(n), 0, []
+    while week <= last:
+        ok = weekly.history_complete(rows, week, cfg["weeks_before"], gaps)
+        before = [n.get(weekly.shift(week, -i), 0) for i in range(1, cfg["weeks_before"] + 1)]
+        v = alerts.check_volume(n.get(week, 0), before, ok, cfg)
+        can += ok
+        if v["alert"]:
+            hit.append({"week": week, "n": n[week], "usual": v["usual"]})
+        week = weekly.shift(week, 1)
+    return {"usable_weeks": can, "alerts": hit}
+
+
 def study(dates, L, cfg, rng) -> dict:
     mondays = [weekly.monday(d) for d in dates]
     first = min(mondays)
@@ -133,6 +148,7 @@ def main():
         sub = [r for r in rows if r["game"] == g]
         L = np.array([[int(x in r["labels"].split()) for x in LABELS] for r in sub])
         out["games"][g] = study([r["date"] for r in sub], L, cfg, rng)
+        out["games"][g]["volume"] = volume_alerts(sub, load_json(DATA / "pull_summary.json")["games"][g]["gaps"], cfg)
         print(g, {k: v for k, v in out["games"][g].items() if k not in ("real_alerts", "power", "false_alarm_by_label")}, flush=True)
     out["volume"] = volume_table(cfg, rng)
     save_json(RESULTS / "alerts.json", out)

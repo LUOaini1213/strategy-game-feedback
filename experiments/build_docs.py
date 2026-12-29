@@ -29,7 +29,8 @@ def fill(template: str, v: dict) -> str:
 def sample(name: str, d: dict, rows: list[dict]) -> str:
     """一份周报样例。例子是转述，不是原文。"""
     para = load_json(DATA / "paraphrases.json")[name]
-    s = weekly.summarise([r for r in rows if r["game"] == para["game"]], para["week"], list(facts.LABELS), facts.CFG)
+    s = weekly.summarise([r for r in rows if r["game"] == para["game"]], para["week"], list(facts.LABELS), facts.CFG,
+                         d["pull"]["games"][para["game"]]["gaps"])
     note = "下面是 AI 助手读完原文后用自己的话写的大意，不是原文。"
     settings = facts.yaml.safe_load((facts.SKILL / "config" / "settings.yaml").read_text(encoding="utf-8"))
     text = report.render((facts.SKILL / "templates" / "weekly_report.md").read_text(encoding="utf-8"), s,
@@ -46,6 +47,7 @@ def build() -> dict:
     return {"README.md": fill((T / "README.md").read_text(encoding="utf-8"), v),
             "docs/results.md": fill((T / "results.md").read_text(encoding="utf-8"), v),
             "docs/weekly_sample_alert.md": sample("alert", d, rows),
+            "docs/weekly_sample_quiet_game.md": sample("quiet_game", d, rows),
             "docs/weekly_sample_recent.md": sample("recent", d, rows),
             "docs/index.html": (T / "page.html").read_text(encoding="utf-8").replace("__DATA__", data)}
 

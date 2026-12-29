@@ -37,6 +37,8 @@ def headline(s: dict, names: dict) -> str:
     t = top[0]
     text = (f"{s['n']} 条评论里，提到最多的是「{names[t['label']]}」，{t['k']} 条，占 {pct(t['share'])}"
             f"（可能的范围 {pct(t['low'])} 到 {pct(t['high'])}）。")
+    if s["volume"]["alert"]:
+        text = f"**评论总数突然变多：这一周 {s['n']} 条，平时一周约 {s['volume']['usual']:.0f} 条。**" + text
     up = [names[it["label"]] for it in s["items"] if it["alert"]]
     if up:
         return text + "突然变多的有：" + "、".join(f"「{x}」" for x in up) + "。"
@@ -47,11 +49,14 @@ def headline(s: dict, names: dict) -> str:
 
 def actions(s: dict, names: dict, checks: dict) -> str:
     up = [it for it in s["items"] if it["alert"]]
-    if not up:
+    v = s["volume"]
+    first = [f"- **评论总数突然变多**：这一周 {s['n']} 条，前几周平均每周 {v['usual']:.1f} 条。多半出了一件大家都在说的事，"
+             "今天先把这一周的原文全部读一遍，再看下面哪几类最多。"] if v["alert"] else []
+    if not up and not first:
         return "没有报警。按平时的节奏处理，不用因为这份报告临时加人。"
-    return "\n".join(f"- **{names[it['label']]}**：这一周 {it['k']} 条，占 {pct(it['share'])}，{times(it['ratio'])}"
+    return "\n".join(first + [f"- **{names[it['label']]}**：这一周 {it['k']} 条，占 {pct(it['share'])}，{times(it['ratio'])}"
                      f"（碰巧这么多的机会 {chance(it['p'])}）。先查：{checks.get(it['label'], '翻一翻这几条评论的原文')}。"
-                     for it in up)
+                     for it in up])
 
 
 def examples(items: list[dict], names: dict, note: str) -> str:
@@ -72,7 +77,8 @@ def render(template: str, s: dict, *, game: str, labels: dict, cfg: dict, method
             "headline": headline(s, names), "actions": actions(s, names, checks), "table": table(s, names, set(weak)),
             "examples": examples_md, "caveats": "\n".join(f"- {c}" for c in caveats), "method": method,
             "weeks_before": cfg["weeks_before"], "p_max": pct(cfg["p_max"]), "min_hits": cfg["min_hits"],
-            "min_ratio": f"{cfg['min_ratio']:g}", "min_now": cfg["min_now"], "min_before": cfg["min_before"]}
+            "min_ratio": f"{cfg['min_ratio']:g}", "min_now": cfg["min_now"], "min_before": cfg["min_before"],
+            "volume_min_now": cfg["volume_min_now"], "volume_ratio": f"{cfg['volume_ratio']:g}", "volume_note": s["volume"]["reason"]}
     out = template
     for k, v in fill.items():
         out = out.replace("{{" + k + "}}", str(v))

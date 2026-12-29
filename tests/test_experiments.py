@@ -45,6 +45,12 @@ def test_score_by_hand():
     assert s["labels"]["support"]["recall"] == 0 and s["labels"]["account"]["f1"] is None
 
 
+def test_false_labels_are_counted_on_clean_reviews_only():
+    G = np.array([[1, 0], [0, 1], [0, 0], [0, 0]], bool)
+    P = np.array([[1, 0], [1, 1], [1, 0], [0, 0]], bool)
+    assert evaluate.clean_rate(G, P) == 0.5 and evaluate.clean_rate(G[:2], P[:2]) is None
+
+
 def test_difference_is_second_minus_first():
     worse, better = {k: set() for k in KEYS}, GOLD
     d = evaluate.diff(KEYS, GOLD, worse, better)
@@ -97,6 +103,20 @@ def test_weekly_counts_and_baseline_window_in_the_alert_study():
     assert alert_study.usable_weeks(n, {**cfg, "min_before": 2}) == [1]
 
 
+def test_the_judge_only_looks_eight_weeks_back():
+    n, K = np.full(12, 20), np.zeros((12, len(alert_study.LABELS)), int)
+    K[1, 0] = 20                                                # 十周前爆发过一次，不该算进比较
+    K[11, 0] = 5
+    ours, _ = alert_study.judge(n, K, 11, alerts.DEFAULT, alert_study.Memo(alerts.DEFAULT))
+    assert ours[0] and not ours[1:].any()
+
+
+def test_volume_alerts_count_empty_weeks_too():
+    rows = [{"date": "2026-01-05", "labels": "a"}] + [{"date": "2026-03-23", "labels": ""}] * 12
+    r = alert_study.volume_alerts(rows, [], alerts.DEFAULT)
+    assert [a["week"] for a in r["alerts"]] == ["2026-03-23"] and r["usable_weeks"] == 3   # 3-9、3-16、3-23 三周往前都够 8 周
+
+
 def test_shuffled_dates_rarely_alarm_and_a_real_jump_does():
     rng = np.random.default_rng(1)
     dates = [f"2026-{m:02d}-{d:02d}" for m in (1, 2, 3, 4) for d in range(1, 29) for _ in range(6)]
@@ -111,4 +131,4 @@ def test_shuffled_dates_rarely_alarm_and_a_real_jump_does():
         alert_study.REPS = old
     assert {a["label"] for a in r["real_alerts"]} == {alert_study.LABELS[2]}
     assert r["false_alarm_per_report"] < 0.1 < r["two_sigma_false_alarm_per_report"]
-    assert r["power"]["2x"]["mean"] < r["power"]["5x"]["mean"]
+    assert r["power"]["2x"]["mean"] < r["power"]["5x"]["mean"] > 0.6

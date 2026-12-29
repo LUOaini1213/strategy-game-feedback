@@ -105,12 +105,13 @@ def weeks_for_page(rows: list[dict], cfg: dict, pull: dict) -> list[dict]:
         table, ws = weekly.by_week(sub, list(LABELS)), []
         for w in sorted(table):
             before = sum(table[weekly.shift(w, -i)]["n"] for i in range(1, cfg["weeks_before"] + 1) if weekly.shift(w, -i) in table)
-            if table[w]["n"] < cfg["min_now"] or before < cfg["min_before"]:
+            s = weekly.summarise(sub, w, list(LABELS), cfg, pull[g]["gaps"])
+            if table[w]["n"] < cfg["min_now"] or (before < cfg["min_before"] and not s["volume"]["alert"]):
                 continue
-            s = weekly.summarise(sub, w, list(LABELS), cfg)
-            ws.append({"w": w, "end": s["end"], "n": s["n"], "gap": in_gap(w, s["end"], pull[g]["gaps"]), "headline": report.headline(s, NAMES),
+            ws.append({"w": w, "end": s["end"], "n": s["n"], "gap": in_gap(w, s["end"], pull[g]["gaps"]), "headline": report.headline(s, NAMES).replace("**", ""),
+                       "volume": round(s["volume"]["usual"], 1) if s["volume"]["alert"] else None,
                        "items": [{"id": i["label"], "k": i["k"], "share": round(i["share"], 4), "lo": round(i["low"], 4),
-                                  "hi": round(i["high"], 4), "base": round(i["share_before"], 4), "alert": i["alert"],
+                                  "hi": round(i["high"], 4), "base": None if i["share_before"] is None else round(i["share_before"], 4), "alert": i["alert"],
                                   "reason": i["reason"]} for i in s["items"]]})
         if ws:
             out.append({"id": g, "name": GAMES[g]["name"], "weeks": ws})

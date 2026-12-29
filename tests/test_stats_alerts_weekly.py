@@ -59,6 +59,27 @@ def test_alert_needs_all_three_conditions_and_enough_reviews():
     assert alerts.check(0, 20, 0, 160)["ratio"] is None
 
 
+def test_volume_alert_for_games_with_few_reviews():
+    quiet = [2, 1, 3, 2, 2, 2, 1, 3]                                       # 平时一周两条
+    v = alerts.check_volume(19, quiet, True)
+    assert v["alert"] and v["usual"] == 2
+    assert not alerts.check_volume(9, quiet, True)["alert"]                # 不到 10 条
+    assert not alerts.check_volume(50, [20] * 8, True)["alert"]            # 只到两倍半
+    assert alerts.check_volume(60, [20] * 8, True)["alert"]
+    assert not alerts.check_volume(50, [0] * 8, False)["alert"]            # 前几周没取全，不能当成本来就少
+
+
+def test_history_must_reach_back_and_have_no_holes():
+    old = rows([("2026-10-01", 1, []), ("2026-12-22", 1, [])])
+    ok = lambda r, gaps=(): weekly.history_complete(r, "2026-12-21", 8, gaps)      # noqa: E731 前 8 周从 10-26 开始
+    assert ok(old) and not ok(rows([("2026-10-26", 1, [])])) and not ok([])
+    assert not ok(old, [("2026-11-01", "2026-11-10")]) and ok(old, [("2026-09-01", "2026-10-25")])
+    s = weekly.summarise(old + rows([("2026-12-23", 1, [])] * 11), "2026-12-21", ["a"])
+    assert s["volume"]["alert"] and s["n"] == 12 and s["volume"]["usual"] == 0
+    s = weekly.summarise(old + rows([("2026-12-23", 1, [])] * 11), "2026-12-21", ["a"], gaps=[("2026-11-01", "2026-11-10")])
+    assert not s["volume"]["alert"]
+
+
 def test_two_sigma_rule():
     assert alerts.two_sigma([0.1, 0.2, 0.1, 0.2], 0.4) and not alerts.two_sigma([0.1, 0.2, 0.1, 0.2], 0.25)
     assert not alerts.two_sigma([0.1], 0.9)

@@ -1,10 +1,10 @@
 {
  "source": "苹果应用商店公开评论订阅源",
- "runs": 10,
+ "runs": 13,
  "first_run": "2026-12-29T05:27:20+00:00",
- "last_run": "2026-12-29T07:08:15+00:00",
- "requests": 642,
- "requests_with_data": 44,
+ "last_run": "2026-12-29T07:39:51+00:00",
+ "requests": 739,
+ "requests_with_data": 51,
  "games": {
   "hongtu_tw": {
    "n": 150,
@@ -41,13 +41,12 @@
    "raw_sha256": "bb04b62c4d2e703588b4079681c29ded28ec71ff9d50774b5a93c2f06c7e4d54"
   },
   "rok_us": {
-   "n": 350,
-   "first": "2026-07-20",
+   "n": 400,
+   "first": "2026-07-08",
    "last": "2026-12-06",
    "pages_missing": [
     1,
-    3,
-    10
+    3
    ],
    "gaps": [
     [
@@ -59,18 +58,17 @@
      "2026-11-14"
     ]
    ],
-   "raw_sha256": "6169111196c3fa6f910f49d463489b96aa4f8357f55aa115518017de66473c0a"
+   "raw_sha256": "d95a0df1e10ca5e6701eb30afe8e4b69b322e75530d7be90cdf0f4b1dbdae9b8"
   },
   "sgz_hk": {
-   "n": 250,
-   "first": "2021-01-24",
+   "n": 300,
+   "first": "2021-01-12",
    "last": "2025-01-12",
    "pages_missing": [
     1,
     5,
     6,
-    7,
-    10
+    7
    ],
    "gaps": [
     [
@@ -82,58 +80,57 @@
      "2022-12-18"
     ]
    ],
-   "raw_sha256": "f9ab01741d25d8ca1a24867715d52d8b0bbef3963a5e793616d4423df3beca94"
+   "raw_sha256": "f0f69e77b4c94f47002bbd1332da58bf64d64333b75f0f7e1a1ec311802a75f6"
   },
   "sgz_tw": {
-   "n": 250,
-   "first": "2022-12-20",
+   "n": 400,
+   "first": "2022-12-18",
    "last": "2026-12-18",
    "pages_missing": [
-    5,
-    6,
     8,
-    9,
     10
    ],
    "gaps": [
     [
-     "2023-03-07",
-     "2024-01-04"
+     "2022-12-18",
+     "2022-12-20"
     ]
    ],
-   "raw_sha256": "fa088f6831f922e791a3d4c584e27e8308b05d3cbfb9ab183827d5df95cc1b28"
+   "raw_sha256": "5963afd4d623ec31e2b09e471ec5d0ddbc88ae38b254e71f95e4daaa4dad4a60"
   },
   "wos_tw": {
-   "n": 300,
-   "first": "2026-01-18",
+   "n": 350,
+   "first": "2025-10-16",
    "last": "2026-10-05",
    "pages_missing": [
     1,
     8,
-    9,
     10
    ],
    "gaps": [
     [
      "2026-10-05",
      "9999-12-31"
+    ],
+    [
+     "2025-11-13",
+     "2026-01-18"
     ]
    ],
-   "raw_sha256": "a5ee4db573b2edcb2f413119aa3f66c0a4437bf1546c2b6bb8b8ef6584bcecbd"
+   "raw_sha256": "326461cd902144a95f6511cfd4296228a5c24d725d9f26c447e1c5fba6211d82"
   },
   "wos_us": {
-   "n": 300,
+   "n": 350,
    "first": "2026-11-08",
    "last": "2026-12-27",
    "pages_missing": [
     2,
-    3,
     5,
     10
    ],
    "gaps": [
     [
-     "2026-12-09",
+     "2026-12-17",
      "2026-12-21"
     ],
     [
@@ -141,7 +138,7 @@
      "2026-12-04"
     ]
    ],
-   "raw_sha256": "40994cf35cef7d73a6ef15d5397491d8a612da249c77a10a68a72e08dc719eb6"
+   "raw_sha256": "3b064b25c56bf2fc00f72eb05d5be4dbef1e451ffa6f01402dcddf3ef564d6ee"
   },
   "zhanqi_hk": {
    "n": 100,

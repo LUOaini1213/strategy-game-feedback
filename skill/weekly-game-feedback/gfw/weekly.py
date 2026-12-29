@@ -40,8 +40,17 @@ def before(table: dict, week: str, label: str, weeks_before: int) -> tuple[int, 
     return k, n, shares
 
 
-def summarise(rows: list[dict], week: str, labels: list[str], cfg: dict = alerts.DEFAULT) -> dict:
-    """一个游戏一周的全部数字：每类占比、区间、和前几周比、要不要报警。"""
+def history_complete(rows: list[dict], week: str, weeks_before: int, gaps=()) -> bool:
+    """前几周的评论是不是都在手上：最早一条要早于那几周的开头，中间也没有没取到的日期。"""
+    start = shift(week, -weeks_before)
+    return bool(rows) and min(r["date"] for r in rows) < start and not any(a <= week and b >= start for a, b in gaps)
+
+
+def summarise(rows: list[dict], week: str, labels: list[str], cfg: dict = alerts.DEFAULT, gaps=()) -> dict:
+    """一个游戏一周的全部数字：每类占比、区间、和前几周比、要不要报警，还有评论总条数的变化。
+
+    gaps 是没有取到评论的日期范围，见 fetch.gaps。
+    """
     table = by_week(rows, labels)
     now = table.get(week, {"n": 0, **{x: 0 for x in labels}})
     this = [r for r in rows if monday(r["date"]) == week]
@@ -57,5 +66,8 @@ def summarise(rows: list[dict], week: str, labels: list[str], cfg: dict = alerts
     return {"week": week, "end": (dt.date.fromisoformat(week) + dt.timedelta(days=6)).isoformat(),
             "n": now["n"], "mean_stars": sum(stars) / len(stars) if stars else None,
             "low_star_share": sum(s <= 2 for s in stars) / len(stars) if stars else None,
+            "volume": alerts.check_volume(now["n"], [table.get(shift(week, -i), {"n": 0})["n"]
+                                                     for i in range(1, cfg["weeks_before"] + 1)],
+                                          history_complete(rows, week, cfg["weeks_before"], gaps), cfg),
             "no_problem": sum(not r["labels"] for r in this), "items": items,
             "versions": sorted({r.get("version") or "未知" for r in this})}

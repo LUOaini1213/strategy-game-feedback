@@ -23,4 +23,4 @@
 {{caveats}}
 
 ---
-生成方式：{{method}}。报警规则：和前 {{weeks_before}} 周混在一起随便抽，抽到这么多的机会小于 {{p_max}}，并且至少 {{min_hits}} 条、占比至少是之前的 {{min_ratio}} 倍；这一周不到 {{min_now}} 条，或者前几周合计不到 {{min_before}} 条，就不判断。
+生成方式：{{method}}。某一类报警的规则：和前 {{weeks_before}} 周混在一起随便抽，抽到这么多的机会小于 {{p_max}}，并且至少 {{min_hits}} 条、占比至少是之前的 {{min_ratio}} 倍；这一周不到 {{min_now}} 条，或者前几周合计不到 {{min_before}} 条，就不判断。评论总数报警的规则：至少 {{volume_min_now}} 条，并且至少是前 {{weeks_before}} 周平均的 {{volume_ratio}} 倍；这一周的判断是「{{volume_note}}」。

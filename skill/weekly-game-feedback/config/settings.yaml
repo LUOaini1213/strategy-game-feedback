@@ -7,7 +7,7 @@ merge: fallback
 per_label: {}
 # 核对下来查全率或查准率低于 0.6 的类，报告里会标上「要人看过再用」
 weak_labels: []
-alert: {weeks_before: 8, p_max: 0.01, min_hits: 3, min_ratio: 2.0, min_now: 10, min_before: 30}
+alert: {weeks_before: 8, p_max: 0.01, min_hits: 3, min_ratio: 2.0, min_now: 10, min_before: 30, volume_min_now: 10, volume_ratio: 3.0}
 caveats:
   - 只代表会去商店写评论的玩家，这些人通常特别不满或特别满意，不等于全部玩家。
   - 分类由程序完成，会有分错的。引用某一类的数字之前，先读几条原文。
