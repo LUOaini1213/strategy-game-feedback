@@ -1,1 +1,19 @@
-{"rules":"v2","model":"qwen3.5-4b__v2","hybrid":"fallback","per_label":{},"weekly_labels_from":"rules"}
+{
+ "chosen_on": "调试段",
+ "rules": "v2",
+ "model": "qwen3.5-4b__v3",
+ "hybrid": "per_label",
+ "per_label": {
+  "pay_balance": "rules",
+  "stability": "model",
+  "account": "rules",
+  "purchase": "rules",
+  "support": "rules",
+  "matchmaking": "rules",
+  "content": "rules",
+  "onboarding_ui": "rules",
+  "translation": "rules",
+  "cheating_env": "rules"
+ },
+ "weekly_labels_from": "rules"
+}
