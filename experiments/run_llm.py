@@ -18,7 +18,7 @@ from gfw import evidence, llm
 from gfw.text import full_text
 
 
-ORDER = ("hongtu_tw", "rok_us", "rok_tw", "sgz_tw", "sgz_hk", "zhanqi_hk", "wos_us", "wos_tw")      # 跑全部评论时的先后
+ORDER = ("hongtu_tw", "rok_us", "sgz_tw", "rok_tw", "wos_us", "zhanqi_hk", "sgz_hk", "wos_tw")      # 跑全部评论时的先后
 
 
 def someone_else_is_using(model: str) -> list[str]:

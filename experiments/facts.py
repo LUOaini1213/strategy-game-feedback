@@ -38,7 +38,8 @@ def md(head: list[str], rows: list[list]) -> str:
 
 def labeled() -> list[dict]:
     with open(DATA / "labeled.csv", encoding="utf-8") as f:
-        return [{**r, "stars": int(r["stars"]), "labels": r["labels"].split()} for r in csv.DictReader(f)]
+        rows = list(csv.DictReader(f))
+    return [{**r, "stars": int(r["stars"]), "labels": r["labels"].split()} for r in rows if r["labels"] != "?"]
 
 
 def load() -> dict:

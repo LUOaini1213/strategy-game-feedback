@@ -146,8 +146,13 @@ def main():
            "games": {}}
     for g in games:
         sub = [r for r in rows if r["game"] == g]
-        L = np.array([[int(x in r["labels"].split()) for x in LABELS] for r in sub])
-        out["games"][g] = study([r["date"] for r in sub], L, cfg, rng)
+        if all(r["labels"] != "?" for r in sub):
+            L = np.array([[int(x in r["labels"].split()) for x in LABELS] for r in sub])
+            out["games"][g] = study([r["date"] for r in sub], L, cfg, rng)
+        else:                               # 没有用小模型标完的游戏，只看总条数
+            per_week = weekly.by_week([{**r, "labels": []} for r in sub], [])
+            out["games"][g] = {"reviews": len(sub), "median_per_week": float(np.median([w["n"] for w in per_week.values()])),
+                               "real_alerts": []}
         out["games"][g]["volume"] = volume_alerts(sub, load_json(DATA / "pull_summary.json")["games"][g]["gaps"], cfg)
         print(g, {k: v for k, v in out["games"][g].items() if k not in ("real_alerts", "power", "false_alarm_by_label")}, flush=True)
     out["volume"] = volume_table(cfg, rng)

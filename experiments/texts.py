@@ -28,7 +28,7 @@ def games_table(d: dict) -> str:
     for g, v in d["pull"]["games"].items():
         a = d["alerts"]["games"].get(g, {})
         rows.append([F.GAMES[g]["name"], v["n"], f"{v['first']} 到 {v['last']}", f"{a.get('median_per_week', 0):.0f}",
-                     a.get("usable_weeks", 0)])
+                     a["usable_weeks"] if "usable_weeks" in a else "没有跑小模型"])
     return md(["游戏", "抓到的评论", "日期", "有评论的周里，一周的中位数", "够条数、能判断的周"], rows)
 
 
@@ -146,7 +146,7 @@ def values(d: dict, rows: list[dict]) -> dict:
         "sec": f"{h['seconds_median']:.1f}", "sec95": f"{h['seconds_p95']:.1f}", "lost": h["labels_lost_after_check"],
         "unchecked_macro": f2(un["macro_f1"]), "asked_again": h["asked_again"],
         "fmt_free": d["basics"]["format"]["bad_without_schema"], "fmt_schema": d["basics"]["format"]["bad_with_schema"],
-        "fmt_n": d["basics"]["format"]["asked"],
+        "fmt_n": d["basics"]["format"]["asked"], "fmt_unwrapped": d["basics"]["format"]["bad_after_unwrapping"],
         "fa": pct(ours[0], 1), "fa_lo": pct(ours[1], 1), "fa_hi": pct(ours[2], 1), "sig": pct(sig[0]), "sig_hi": pct(sig[2]),
         "fa_table": md(["游戏", "能判断的周", "一份周报误报的机会：本规则", "平均值加两倍标准差", "真实数据里报警的周"],
                        [[F.GAMES[g]["name"], a["usable_weeks"], pct(a["false_alarm_per_report"], 1), pct(a["two_sigma_false_alarm_per_report"]),
@@ -157,7 +157,11 @@ def values(d: dict, rows: list[dict]) -> dict:
         "jump_weeks": sum(a["volume"]["usable_weeks"] for a in al.values()), "n_jumps_true": sum(r["same_event"] for r in d["real"]["volume"]),
         "n_true_all": sum(r["same_event"] for k in ("alerts", "volume") for r in d["real"][k]),
         "volume_table": volume_table(d), "v20": pct(F.volume(d, 20, 0.1)), "v40": pct(F.volume(d, 40, 0.1)), "v80": pct(F.volume(d, 80, 0.1)),
-        "usable": sum(a["usable_weeks"] for a in al.values()), "sgz_week": f"{al['sgz_tw']['median_per_week']:.0f}",
+        "usable": sum(a.get("usable_weeks", 0) for a in al.values()),
+        "usable_note": (lambda some: f"周报用小模型的标签，每条评论要几秒，所以先跑完了 {len(some)} 个「游戏加地区」共 {sum(d['pull']['games'][g]['n'] for g in some):,} 条，"
+                        f"其中够条数、能按占比判断的一共 {sum(al[g].get('usable_weeks', 0) for g in some)} 周。"
+                        + ("" if len(some) == len(al) else "其余的只参加总条数的计算：" + "、".join(F.GAMES[g]["name"] for g in al if g not in some) + "。"))(
+            [g for g in al if d["pull"]["games"][g]["labeled"]]), "sgz_week": f"{al['sgz_tw']['median_per_week']:.0f}",
         "new_rules": f2(Rn["macro_f1"]), "new_rules_ci": ci2(Rn["macro_ci"]), "new_model": f2(Mn["macro_f1"]), "new_model_ci": ci2(Mn["macro_ci"]),
         "new_rules_micro": f2(Rn["micro_f1"]), "new_model_micro": f2(Mn["micro_f1"]), "new_hybrid": f2(Hn["macro_f1"]),
         "new_drop": f"{R['macro_f1'] - Rn['macro_f1']:.2f}", "new_model_drop": f"{M['macro_f1'] - Mn['macro_f1']:.2f}",

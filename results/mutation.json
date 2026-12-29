@@ -1,6 +1,6 @@
 {
- "planted": 50,
- "caught": 47,
+ "planted": 55,
+ "caught": 55,
  "rows": [
   {
    "file": "fetch.py",
@@ -172,6 +172,30 @@
   },
   {
    "file": "alerts.py",
+   "bug": "前几周没取全也报总数",
+   "caught": true,
+   "by": "FAILED tests/test_stats_alerts_weekly.py::test_volume_alert_for_games_with_few_reviews"
+  },
+  {
+   "file": "alerts.py",
+   "bug": "总数没变多也报",
+   "caught": true,
+   "by": "FAILED tests/test_stats_alerts_weekly.py::test_volume_alert_for_games_with_few_reviews"
+  },
+  {
+   "file": "weekly.py",
+   "bug": "历史不够长也当作够",
+   "caught": true,
+   "by": "FAILED tests/test_experiments.py::test_volume_alerts_count_empty_weeks_too - ..."
+  },
+  {
+   "file": "weekly.py",
+   "bug": "中间缺页也当作取全了",
+   "caught": true,
+   "by": "FAILED tests/test_stats_alerts_weekly.py::test_history_must_reach_back_and_have_no_holes"
+  },
+  {
+   "file": "alerts.py",
    "bug": "标准差少除一",
    "caught": true,
    "by": "FAILED tests/test_stats_alerts_weekly.py::test_two_sigma_rule - assert (not T..."
@@ -251,8 +275,8 @@
   {
    "file": "evaluate.py",
    "bug": "没问题的评论取反了",
-   "caught": false,
-   "by": ""
+   "caught": true,
+   "by": "FAILED tests/test_experiments.py::test_false_labels_are_counted_on_clean_reviews_only"
   },
   {
    "file": "evaluate.py",
@@ -265,6 +289,12 @@
    "bug": "每类挑了更差的一边",
    "caught": true,
    "by": "FAILED tests/test_experiments.py::test_per_label_choice_takes_the_better_side"
+  },
+  {
+   "file": "evaluate.py",
+   "bug": "区间包含 0 也推荐更复杂的",
+   "caught": true,
+   "by": "FAILED tests/test_experiments.py::test_more_complex_method_is_recommended_only_past_the_bar"
   },
   {
    "file": "choose.py",
@@ -287,14 +317,14 @@
   {
    "file": "alert_study.py",
    "bug": "报警研究里多看了三周",
-   "caught": false,
-   "by": ""
+   "caught": true,
+   "by": "FAILED tests/test_experiments.py::test_the_judge_only_looks_eight_weeks_back"
   },
   {
    "file": "alert_study.py",
    "bug": "人为加的问题没有加上",
-   "caught": false,
-   "by": ""
+   "caught": true,
+   "by": "FAILED tests/test_experiments.py::test_shuffled_dates_rarely_alarm_and_a_real_jump_does"
   },
   {
    "file": "report.py",

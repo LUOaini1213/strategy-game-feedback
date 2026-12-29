@@ -4,9 +4,10 @@
 
 1. 分词：同一句话的繁体、简体、英文各占多少个词元。
 2. 温度：同一个问题问 10 次，温度 0 和温度 1 各得到几种不同的回答。
-3. 不约束结构：同一批句子，不给 JSON 结构约束时，有几次回答不能直接解析。
+3. 不约束结构：同一批句子，不给 JSON 结构约束时，有几次回答不能直接解析；去掉外面包的代码标记以后，还有几次不能。
 """
 import json
+import re
 import urllib.request
 
 from common import RESULTS, SKILL, save_json
@@ -45,13 +46,15 @@ def main():
         got = [raw([{"role": "user", "content": OPEN}], temperature=t, seed=s, num_predict=80)["message"]["content"] for s in range(10)]
         out["temperature"][str(t)] = {"asked": 10, "different_answers": len(set(got)), "first_two": got[:2]}
     labels, prompt = llm.load_labels(SKILL / "config"), llm.load_prompt(SKILL / "prompts" / "v2.md")
-    bad = {"free": 0, "schema": 0}
+    bad = {"free": 0, "unwrapped": 0, "schema": 0}
     for s in TRICKY:
         r = {"title": "", "text": s, "stars": 1}
         msgs = llm.build_messages(prompt, labels, r)
-        bad["free"] += llm.parse(raw(msgs, temperature=0)["message"]["content"], labels) is None
+        answer = raw(msgs, temperature=0)["message"]["content"]
+        bad["free"] += llm.parse(answer, labels) is None
+        bad["unwrapped"] += llm.parse(re.sub(r"^```(json)?|```$", "", answer.strip()).strip(), labels) is None
         bad["schema"] += llm.parse(llm.ollama(MODEL, msgs, llm.schema(labels, False))["content"], labels) is None
-    out["format"] = {"asked": len(TRICKY), "bad_without_schema": bad["free"], "bad_with_schema": bad["schema"]}
+    out["format"] = {"asked": len(TRICKY), "bad_without_schema": bad["free"], "bad_after_unwrapping": bad["unwrapped"], "bad_with_schema": bad["schema"]}
     save_json(RESULTS / "llm_basics.json", out)
     print(json.dumps(out, ensure_ascii=False, indent=1))
 

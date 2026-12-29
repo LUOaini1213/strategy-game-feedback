@@ -81,6 +81,7 @@ def main():
     my_jumps = set()
     rows = table("labeled.csv")
     for g in {r["game"] for r in rows}:
+        labeled = all(r["labels"] != "?" for r in rows if r["game"] == g)
         cell = {}
         for r in rows:
             if r["game"] == g:
@@ -94,7 +95,7 @@ def main():
             if covered and len(now) >= cfg["volume_min_now"] and len(now) * cfg["weeks_before"] >= cfg["volume_ratio"] * seen:
                 my_jumps.add((g, w.isoformat(), len(now)))
             old = [x for i in range(1, cfg["weeks_before"] + 1) for x in cell.get(w - i * week, [])]
-            if len(now) < cfg["min_now"] or len(old) < cfg["min_before"]:
+            if not labeled or len(now) < cfg["min_now"] or len(old) < cfg["min_before"]:
                 continue
             for x in labels:
                 k, k0 = sum(x in t for t in now), sum(x in t for t in old)

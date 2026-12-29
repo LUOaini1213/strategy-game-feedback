@@ -1,0 +1,44 @@
+{
+ "model": "qwen3.5:4b",
+ "tokens": {
+  "繁体": {
+   "text": "更新之後一直閃退，客服只會回罐頭訊息，儲值的元寶也沒有收到。",
+   "chars": 30,
+   "tokens": 20
+  },
+  "简体": {
+   "text": "更新之后一直闪退，客服只会回罐头消息，充值的元宝也没有收到。",
+   "chars": 30,
+   "tokens": 18
+  },
+  "英文": {
+   "text": "It keeps crashing after the update, support only sends canned replies, and I never got the gems I paid for.",
+   "chars": 107,
+   "tokens": 23
+  }
+ },
+ "temperature": {
+  "0": {
+   "asked": 10,
+   "different_answers": 1,
+   "first_two": [
+    "策略手游玩家因版本更新打出一星，通常是因为新内容破坏了原有的平衡性、削弱了核心玩法或增加了不必要的操作门槛，导致他们感到挫败并认为该更新毫无价值。",
+    "策略手游玩家因版本更新打出一星，通常是因为新内容破坏了原有的平衡性、削弱了核心玩法或增加了不必要的操作门槛，导致他们感到挫败并认为该更新毫无价值。"
+   ]
+  },
+  "1": {
+   "asked": 10,
+   "different_answers": 10,
+   "first_two": [
+    "因为玩家感到“肝度”与“付费成本”的门槛被大幅抬升，却未能换来预期的游戏体验或数值公平感。",
+    "在策略手游中，玩家因版本更新打出一星，通常是因为他们认为新推出的平衡性调整、玩法变更或运营活动严重破坏了原有的数值体系与游戏乐趣，导致其投入时间、金钱或情感所获得的收益大幅贬值。"
+   ]
+  }
+ },
+ "format": {
+  "asked": 10,
+  "bad_without_schema": 9,
+  "bad_after_unwrapping": 0,
+  "bad_with_schema": 0
+ }
+}
