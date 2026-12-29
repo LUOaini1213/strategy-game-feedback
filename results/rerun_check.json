@@ -1,0 +1,17 @@
+{
+ "model": "qwen3.5:4b",
+ "earlier": 1163,
+ "later": 1537,
+ "n": 120,
+ "same_all": 116,
+ "same_all_ci": [
+  0.9174196619,
+  0.986962449
+ ],
+ "labels_first": 132,
+ "labels_again": 128,
+ "only_first": 5,
+ "only_again": 1,
+ "seconds_earlier": 4.29,
+ "seconds_later": 1.24
+}

@@ -7,6 +7,7 @@ import choose
 import compile_gold
 import evaluate
 import make_sample
+import rerun_check
 import run_llm
 import score_author
 from gfw import alerts
@@ -91,6 +92,12 @@ def test_quotes_are_stripped_before_going_into_the_repository():
     out = run_llm.public(rec, "客服不理人")["quotes"][0]
     assert out["why"] == "absent" and "quote" not in out
     assert run_llm.public(rec, "客服不理人", "例子：客服打我")["quotes"][0]["why"] == "from_prompt"
+
+
+def test_rerun_comparison_counts_each_side():
+    old = {"1": {"stability"}, "2": {"support", "account"}, "3": set(), "9": {"content"}}
+    r = rerun_check.compare(old, {"1": {"stability"}, "2": {"support"}, "3": {"content"}})
+    assert (r["n"], r["same_all"], r["only_first"], r["only_again"]) == (3, 1, 1, 1)
 
 
 def test_author_agreement():
