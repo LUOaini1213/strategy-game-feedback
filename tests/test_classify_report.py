@@ -90,3 +90,10 @@ def test_missing_placeholder_is_an_error(labels):
     from gfw import alerts
     with pytest.raises(ValueError):
         report.render("{{typo}}", s, game="g", labels=labels, cfg=alerts.DEFAULT, method="x")
+
+
+def test_missing_pages_are_mentioned_only_when_they_touch_these_weeks():
+    gaps = [("2026-11-01", "2026-11-10"), ("2026-12-26", "9999-12-31")]
+    t = report.missing_note(gaps, "2026-10-26", "2026-12-27")
+    assert "2026-11-01 到 2026-11-10" in t[0] and "2026-12-26 到 现在" in t[0]
+    assert report.missing_note(gaps, "2026-11-11", "2026-12-20") == [] and report.missing_note([], "2026-01-01", "2026-12-31") == []

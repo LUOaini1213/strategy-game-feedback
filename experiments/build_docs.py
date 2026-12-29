@@ -29,14 +29,16 @@ def fill(template: str, v: dict) -> str:
 def sample(name: str, d: dict, rows: list[dict]) -> str:
     """一份周报样例。例子是转述，不是原文。"""
     para = load_json(DATA / "paraphrases.json")[name]
+    gaps = d["pull"]["games"][para["game"]]["gaps"]
+    missing = report.missing_note(gaps, weekly.shift(para["week"], -facts.CFG["weeks_before"]), weekly.shift(para["week"], 1))
     s = weekly.summarise([r for r in rows if r["game"] == para["game"]], para["week"], list(facts.LABELS), facts.CFG,
-                         d["pull"]["games"][para["game"]]["gaps"])
+                         gaps)
     note = "下面是 AI 助手读完原文后用自己的话写的大意，不是原文。"
     settings = facts.yaml.safe_load((facts.SKILL / "config" / "settings.yaml").read_text(encoding="utf-8"))
     text = report.render((facts.SKILL / "templates" / "weekly_report.md").read_text(encoding="utf-8"), s,
                          game=facts.GAMES[para["game"]]["name"], labels=facts.LABELS, cfg=facts.CFG, method="关键词规则分类",
                          weak=facts.weak(d), examples_md=report.examples(para["examples"], facts.NAMES, note),
-                         caveats=settings["caveats"] + para.get("notes", []))
+                         caveats=missing + settings["caveats"] + para.get("notes", []))
     return text.rstrip("\n") + "\n"
 
 

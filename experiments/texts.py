@@ -60,6 +60,16 @@ def alert_rows(d: dict) -> str:
     return md(["游戏", "那一周的周一", "哪一类", "条数 / 当周评论", "读原文：说的是同一件事吗", "发生了什么"], rows)
 
 
+def jump_rows(d: dict) -> str:
+    real = {(r["game"], r["week"]): r for r in d["real"]["volume"]}
+    rows = []
+    for g, v in d["alerts"]["games"].items():
+        for a in v["volume"]["alerts"]:
+            r = real[(g, a["week"])]
+            rows.append([F.GAMES[g]["name"], a["week"], a["n"], f"{a['usual']:.1f}", "是" if r["same_event"] else "不是", r["what"]])
+    return md(["游戏", "那一周的周一", "这一周条数", "前 8 周平均", "读原文：说的是同一件事吗", "发生了什么"], rows)
+
+
 def volume_table(d: dict) -> str:
     vs = d["alerts"]["volume"]
     return md(["每周评论条数"] + [f"平时占 {pct(b)}" for b in (0.05, 0.1, 0.2)],
@@ -128,6 +138,8 @@ def values(d: dict, rows: list[dict]) -> dict:
                          a["real_weeks_with_alert"]] for g, a in al.items() if "reports_simulated" in a]),
         "alert_table": alert_rows(d), "n_alerts": len(d["real"]["alerts"]), "n_true": sum(r["same_event"] for r in d["real"]["alerts"]),
         "n_alert_weeks": len({(r["game"], r["week"]) for r in d["real"]["alerts"]}),
+        "jump_table": jump_rows(d), "n_jumps": sum(len(a["volume"]["alerts"]) for a in al.values()),
+        "jump_weeks": sum(a["volume"]["usable_weeks"] for a in al.values()), "n_jumps_true": sum(r["same_event"] for r in d["real"]["volume"]),
         "volume_table": volume_table(d), "v20": pct(F.volume(d, 20, 0.1)), "v40": pct(F.volume(d, 40, 0.1)), "v80": pct(F.volume(d, 80, 0.1)),
         "usable": sum(a["usable_weeks"] for a in al.values()), "sgz_week": f"{al['sgz_tw']['median_per_week']:.0f}",
         "new_rules": f2(Rn["macro_f1"]), "new_rules_ci": ci2(Rn["macro_ci"]), "new_model": f2(Mn["macro_f1"]), "new_model_ci": ci2(Mn["macro_ci"]),

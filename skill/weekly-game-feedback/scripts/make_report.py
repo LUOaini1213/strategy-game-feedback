@@ -43,13 +43,6 @@ def load_gaps(data: Path, game: str) -> list[tuple[str, str]]:
     return fetch.gaps(pages, state.get("_last", {}).get(game, fetch.MAX_PAGES))
 
 
-def missing_note(gaps, first_week: str, end: str) -> list[str]:
-    """这一周和用来比较的前几周里，如果有没取到的页，在报告里说清楚。"""
-    hit = [(a, b) for a, b in gaps if a <= end and b >= first_week]
-    text = "、".join(f"{a} 到 {'现在' if b.startswith('9999') else b}" for a, b in hit)
-    return [f"评论没有取全：{text} 之间缺了一部分，这几周的条数偏少，占比也可能不准。先补齐再下结论。"] if hit else []
-
-
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--data", required=True)
@@ -76,7 +69,7 @@ def main():
     gaps = load_gaps(data, a.game)
     older = [{**r, "labels": []} for r in rows if r["date"] < week and r["key"] not in tags]     # 只用来判断历史够不够长
     s = weekly.summarise([{**r, "labels": tags[r["key"]]} for r in need] + older, week, list(labels), cfg["alert"], gaps)
-    note_gap = missing_note(gaps, weekly.shift(week, -cfg["alert"]["weeks_before"]), s["end"])
+    note_gap = report.missing_note(gaps, weekly.shift(week, -cfg["alert"]["weeks_before"]), s["end"])
     this = [r for r in need if weekly.monday(r["date"]) == week]
     names = {k: v["name"] for k, v in labels.items()}
     note = "下面是评论原文，只供内部查看。" if not a.no_quotes else ""

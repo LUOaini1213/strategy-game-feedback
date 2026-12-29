@@ -75,3 +75,17 @@ def test_documents_match_the_results():
     import build_docs
     for name, text in build_docs.build().items():
         assert (ROOT / name).read_text(encoding="utf-8") == text, f"{name} 不是最新的，运行 build_docs.py"
+
+
+def test_hand_written_counts_in_the_samples():
+    """周报样例的说明里有几个手写的数，和标签表对一遍。"""
+    from gfw import weekly
+    t = [r for r in rows("labeled.csv") if r["game"] == "sgz_tw" and weekly.monday(r["date"]) == "2025-05-26"]
+    assert len(t) == 19 and sum(not r["labels"] for r in t) == 5
+    t = [r for r in rows("labeled.csv") if r["game"] == "hongtu_tw" and weekly.monday(r["date"]) == "2021-05-10"]
+    assert len(t) == 46
+    review = json.loads((DATA / "alert_review.json").read_text(encoding="utf-8"))
+    found = json.loads((ROOT / "results" / "alerts.json").read_text(encoding="utf-8"))["games"]
+    assert {(r["game"], r["week"], r["label"]) for r in review["alerts"]} == {
+        (g, a["week"], a["label"]) for g, v in found.items() for a in v["real_alerts"]}
+    assert {(r["game"], r["week"]) for r in review["volume"]} == {(g, a["week"]) for g, v in found.items() for a in v["volume"]["alerts"]}

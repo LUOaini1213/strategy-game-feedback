@@ -67,6 +67,13 @@ def examples(items: list[dict], names: dict, note: str) -> str:
     return "\n".join(rows)
 
 
+def missing_note(gaps, first_week: str, end: str) -> list[str]:
+    """这一周和用来比较的前几周里，如果有没取到的页，在报告里说清楚。"""
+    hit = [(a, b) for a, b in gaps if a <= end and b >= first_week]
+    text = "、".join(f"{a} 到 {'现在' if b.startswith('9999') else b}" for a, b in hit)
+    return [f"评论没有取全：{text} 之间缺了一部分，这几周的条数偏少，占比也可能不准。先补齐再下结论。"] if hit else []
+
+
 def render(template: str, s: dict, *, game: str, labels: dict, cfg: dict, method: str, weak=(), examples_md: str = "",
            caveats: list[str] = ()) -> str:
     names = {k: v["name"] for k, v in labels.items()}
