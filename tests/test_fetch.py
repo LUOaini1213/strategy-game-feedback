@@ -84,6 +84,12 @@ def test_sweep_logs_errors_and_reports_what_is_left():
     assert res["left"] == [("a", 1)] and len(res["log"]) == 2 and "断网" in res["log"][0]["error"]
 
 
+def test_next_run_starts_with_another_address_form():
+    seen = []
+    fetch.sweep([("a", 1)], GAMES, rounds=1, get=lambda u: seen.append(u) or {}, sleep=lambda s: None, start=1)
+    assert seen[0].endswith(fetch.VARIANTS[1])
+
+
 def test_sweep_stops_at_deadline():
     res = fetch.sweep([("a", 1)], GAMES, get=lambda u: 1 / 0, sleep=lambda s: None, clock=lambda: 10, deadline=5)
     assert res == {"left": [("a", 1)], "log": [], "last": {}}

@@ -95,16 +95,18 @@ def dedupe(reviews: list[dict]) -> list[dict]:
 
 
 def sweep(todo: list[tuple[str, int]], games: dict, *, rounds: int = 5, pause: float = 4.0,
-          get=http_page, sleep=time.sleep, on_page=None, clock=time.time, deadline: float | None = None) -> dict:
+          get=http_page, sleep=time.sleep, on_page=None, clock=time.time, deadline: float | None = None,
+          start: int = 0) -> dict:
     """按「游戏、页码」清单一圈一圈地取。
 
     这个订阅源时好时坏：同一个网址这一分钟返回空页，下一分钟又有内容。盯着一页反复试没有用，
     所以每一圈把还没取到的页各试一次，每圈换一种网址写法。取到一页就从清单里划掉。
+    空页会被缓存一阵子，所以下次运行要换一种写法开始，用 start 指定。
     返回还没取到的页、请求记录、每个游戏一共几页。超过 deadline（时间戳）就提前结束，下次运行接着来。
     """
     left, log, lasts = list(todo), [], {}
     for r in range(rounds):
-        variant = VARIANTS[r % len(VARIANTS)]
+        variant = VARIANTS[(r + start) % len(VARIANTS)]
         for item in list(left):
             if item not in left:
                 continue
