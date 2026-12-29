@@ -29,7 +29,7 @@ def ci2(c) -> str:
 
 
 def signed(x) -> str:
-    return f"{'+' if x >= 0 else '−'}{abs(x):.2f}"
+    return "0.00" if round(abs(x), 2) == 0 else f"{'+' if x > 0 else '−'}{abs(x):.2f}"
 
 
 def md(head: list[str], rows: list[list]) -> str:
@@ -40,6 +40,13 @@ def labeled() -> list[dict]:
     with open(DATA / "labeled.csv", encoding="utf-8") as f:
         rows = list(csv.DictReader(f))
     return [{**r, "stars": int(r["stars"]), "labels": r["labels"].split()} for r in rows if r["labels"] != "?"]
+
+
+def examples(rows: list[dict], para: dict) -> list[dict]:
+    """转述的例子：日期、星级和标签从标签表里按编号取，不手写。"""
+    by = {r["key"][:6]: r for r in rows if r["game"] == para["game"]}
+    return [{"date": by[e["key"]]["date"], "stars": by[e["key"]]["stars"], "labels": by[e["key"]]["labels"], "text": e["text"]}
+            for e in para["examples"]]
 
 
 def load() -> dict:

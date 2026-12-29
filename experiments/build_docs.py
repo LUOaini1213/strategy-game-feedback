@@ -37,7 +37,7 @@ def sample(name: str, d: dict, rows: list[dict]) -> str:
     settings = facts.yaml.safe_load((facts.SKILL / "config" / "settings.yaml").read_text(encoding="utf-8"))
     text = report.render((facts.SKILL / "templates" / "weekly_report.md").read_text(encoding="utf-8"), s,
                          game=facts.GAMES[para["game"]]["name"], labels=facts.LABELS, cfg=facts.CFG, method=report.METHOD_NAME[facts.used(d)[0]],
-                         weak=facts.weak(d), examples_md=report.examples(para["examples"], facts.NAMES, note),
+                         weak=facts.weak(d), examples_md=report.examples(facts.examples(rows, para), facts.NAMES, note),
                          caveats=missing + settings["caveats"] + para.get("notes", []))
     return text.rstrip("\n") + "\n"
 

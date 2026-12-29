@@ -3,56 +3,56 @@
  "all": {
   "n": 522,
   "same_all": 508,
-  "same_all_share": 0.9731800766283525,
+  "same_all_share": 0.9731800766,
   "labels": {
    "pay_balance": {
     "first": 110,
     "second": 112,
     "both": 109,
-    "agree": 0.9923371647509579,
-    "kappa": 0.977116303537767
+    "agree": 0.9923371648,
+    "kappa": 0.9771163035
    },
    "stability": {
     "first": 51,
     "second": 51,
     "both": 50,
-    "agree": 0.9961685823754789,
-    "kappa": 0.9782690146122142
+    "agree": 0.9961685824,
+    "kappa": 0.9782690146
    },
    "account": {
     "first": 39,
     "second": 38,
     "both": 38,
-    "agree": 0.9980842911877394,
-    "kappa": 0.985979049153908
+    "agree": 0.9980842912,
+    "kappa": 0.9859790492
    },
    "purchase": {
     "first": 12,
     "second": 11,
     "both": 11,
-    "agree": 0.9980842911877394,
-    "kappa": 0.9555442003065913
+    "agree": 0.9980842912,
+    "kappa": 0.9555442003
    },
    "support": {
     "first": 50,
     "second": 49,
     "both": 48,
-    "agree": 0.9942528735632183,
-    "kappa": 0.9665227243576037
+    "agree": 0.9942528736,
+    "kappa": 0.9665227244
    },
    "matchmaking": {
     "first": 13,
     "second": 15,
     "both": 13,
-    "agree": 0.9961685823754789,
-    "kappa": 0.9266132433572326
+    "agree": 0.9961685824,
+    "kappa": 0.9266132434
    },
    "content": {
     "first": 113,
     "second": 111,
     "both": 110,
-    "agree": 0.9923371647509579,
-    "kappa": 0.9772653034559353
+    "agree": 0.9923371648,
+    "kappa": 0.9772653035
    },
    "onboarding_ui": {
     "first": 9,
@@ -81,28 +81,28 @@
   "dev": {
    "n": 162,
    "same_all": 155,
-   "same_all_share": 0.9567901234567902,
+   "same_all_share": 0.9567901235,
    "labels": {
     "pay_balance": {
      "first": 35,
      "second": 35,
      "both": 34,
-     "agree": 0.9876543209876543,
-     "kappa": 0.9635545556805397
+     "agree": 0.987654321,
+     "kappa": 0.9635545557
     },
     "stability": {
      "first": 22,
      "second": 22,
      "both": 21,
-     "agree": 0.9876543209876543,
-     "kappa": 0.9474025974025971
+     "agree": 0.987654321,
+     "kappa": 0.9474025974
     },
     "account": {
      "first": 14,
      "second": 13,
      "both": 13,
-     "agree": 0.9938271604938271,
-     "kappa": 0.9596009975062342
+     "agree": 0.9938271605,
+     "kappa": 0.9596009975
     },
     "purchase": {
      "first": 3,
@@ -115,22 +115,22 @@
      "first": 27,
      "second": 25,
      "both": 25,
-     "agree": 0.9876543209876543,
-     "kappa": 0.9541984732824426
+     "agree": 0.987654321,
+     "kappa": 0.9541984733
     },
     "matchmaking": {
      "first": 4,
      "second": 5,
      "both": 4,
-     "agree": 0.9938271604938271,
-     "kappa": 0.885754583921015
+     "agree": 0.9938271605,
+     "kappa": 0.8857545839
     },
     "content": {
      "first": 14,
      "second": 13,
      "both": 13,
-     "agree": 0.9938271604938271,
-     "kappa": 0.9596009975062342
+     "agree": 0.9938271605,
+     "kappa": 0.9596009975
     },
     "onboarding_ui": {
      "first": 3,
@@ -158,14 +158,14 @@
   "newgame": {
    "n": 120,
    "same_all": 116,
-   "same_all_share": 0.9666666666666667,
+   "same_all_share": 0.9666666667,
    "labels": {
     "pay_balance": {
      "first": 6,
      "second": 8,
      "both": 6,
-     "agree": 0.9833333333333333,
-     "kappa": 0.8484848484848482
+     "agree": 0.9833333333,
+     "kappa": 0.8484848485
     },
     "stability": {
      "first": 7,
@@ -185,8 +185,8 @@
      "first": 4,
      "second": 3,
      "both": 3,
-     "agree": 0.9916666666666667,
-     "kappa": 0.8529411764705886
+     "agree": 0.9916666667,
+     "kappa": 0.8529411765
     },
     "support": {
      "first": 8,
@@ -206,8 +206,8 @@
      "first": 76,
      "second": 75,
      "both": 75,
-     "agree": 0.9916666666666667,
-     "kappa": 0.9821428571428572
+     "agree": 0.9916666667,
+     "kappa": 0.9821428571
     },
     "onboarding_ui": {
      "first": 1,
@@ -269,22 +269,22 @@
      "first": 15,
      "second": 16,
      "both": 15,
-     "agree": 0.9958333333333333,
-     "kappa": 0.9655172413793105
+     "agree": 0.9958333333,
+     "kappa": 0.9655172414
     },
     "matchmaking": {
      "first": 8,
      "second": 9,
      "both": 8,
-     "agree": 0.9958333333333333,
-     "kappa": 0.9390243902439027
+     "agree": 0.9958333333,
+     "kappa": 0.9390243902
     },
     "content": {
      "first": 23,
      "second": 23,
      "both": 22,
-     "agree": 0.9916666666666667,
-     "kappa": 0.9519134441995594
+     "agree": 0.9916666667,
+     "kappa": 0.9519134442
     },
     "onboarding_ui": {
      "first": 5,

@@ -1,16 +1,88 @@
 {
- "who": "AI 助手读完那一周的全部原文后判断，作者还没有核对",
+ "who": "AI 助手读完那一周相关的全部原文后判断，作者还没有核对",
  "alerts": [
-  {"game": "hongtu_tw", "week": "2021-05-10", "label": "stability", "same_event": true, "what": "5 月 14 日更新后，苹果手机进不了游戏或一开就闪退，安卓玩家照常攻城"},
-  {"game": "hongtu_tw", "week": "2021-05-10", "label": "account", "same_event": true, "what": "同一次更新，登不进去，还有人账号资料错乱"},
-  {"game": "hongtu_tw", "week": "2021-05-10", "label": "support", "same_event": true, "what": "同一次更新，嫌修得慢、没有公告、补偿不公"},
-  {"game": "rok_tw", "week": "2020-12-28", "label": "support", "same_event": true, "what": "检举外挂后，官方只回套话"},
-  {"game": "rok_tw", "week": "2020-12-28", "label": "cheating_env", "same_event": true, "what": "外挂和脚本成堆，玩家集中来打一星"},
-  {"game": "rok_tw", "week": "2021-01-04", "label": "cheating_env", "same_event": true, "what": "上一周的外挂问题还在继续"},
-  {"game": "wos_tw", "week": "2026-03-09", "label": "account", "same_event": false, "what": "三条说的是三件事：账号被删、卡在登录画面、小号被封"}
+  {
+   "game": "hongtu_tw",
+   "week": "2021-05-10",
+   "label": "stability",
+   "same_event": true,
+   "what": "5 月 14 日更新后，苹果手机进不了游戏或一开就闪退，安卓玩家照常攻城"
+  },
+  {
+   "game": "hongtu_tw",
+   "week": "2021-05-10",
+   "label": "account",
+   "same_event": true,
+   "what": "同一次更新，登不进去，还有人账号资料错乱"
+  },
+  {
+   "game": "rok_tw",
+   "week": "2020-12-14",
+   "label": "pay_balance",
+   "same_event": true,
+   "what": "12 月 16 日改版后宝石和加速的掉落变少，新赛季又要花更多钱，玩家集中来打一星"
+  },
+  {
+   "game": "rok_tw",
+   "week": "2020-12-28",
+   "label": "support",
+   "same_event": true,
+   "what": "检举外挂后，官方只回套话"
+  },
+  {
+   "game": "rok_tw",
+   "week": "2020-12-28",
+   "label": "cheating_env",
+   "same_event": true,
+   "what": "外挂和脚本成堆，玩家集中来打一星"
+  },
+  {
+   "game": "rok_tw",
+   "week": "2021-01-04",
+   "label": "cheating_env",
+   "same_event": true,
+   "what": "上一周的外挂问题还在继续"
+  },
+  {
+   "game": "rok_us",
+   "week": "2026-10-12",
+   "label": "pay_balance",
+   "same_event": false,
+   "what": "都嫌花钱才能赢，但看不出那一周发生了什么事，多半是碰巧凑在一起"
+  },
+  {
+   "game": "sgz_hk",
+   "week": "2021-02-22",
+   "label": "pay_balance",
+   "same_event": false,
+   "what": "都嫌抽卡贵、抽不到，但看不出那一周发生了什么事"
+  },
+  {
+   "game": "wos_us",
+   "week": "2026-12-21",
+   "label": "stability",
+   "same_event": true,
+   "what": "12 月 21 日更新后打不开或反复重来，Mac 上最多"
+  }
  ],
  "volume": [
-  {"game": "sgz_tw", "week": "2023-04-03", "same_event": true, "what": "有玩家利用程序漏洞刷资源，官方只补一千金珠、没有封号，玩家说不公平"},
-  {"game": "sgz_tw", "week": "2025-05-26", "same_event": true, "what": "玩家要求改版一名老武将，等了很久没有改，集中来打一星"}
+  {
+   "game": "rok_tw",
+   "week": "2020-12-14",
+   "same_event": true,
+   "what": "12 月 16 日改版砍掉落、新赛季更花钱"
+  },
+  {
+   "game": "sgz_tw",
+   "week": "2023-04-03",
+   "same_event": true,
+   "what": "有玩家利用程序漏洞刷资源，官方只补一千金珠、没有封号，玩家说不公平"
+  },
+  {
+   "game": "sgz_tw",
+   "week": "2025-05-26",
+   "same_event": true,
+   "what": "玩家要求改版一名老武将，等了很久没有改，集中来打一星"
+  }
  ]
 }

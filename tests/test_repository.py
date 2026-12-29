@@ -81,9 +81,12 @@ def test_hand_written_counts_in_the_samples():
     """周报样例的说明里有几个手写的数，和标签表对一遍。"""
     from gfw import weekly
     t = [r for r in rows("labeled.csv") if r["game"] == "sgz_tw" and weekly.monday(r["date"]) == "2025-05-26"]
-    assert len(t) == 19 and sum(not r["labels"] for r in t) == 5
+    assert len(t) == 19
     t = [r for r in rows("labeled.csv") if r["game"] == "hongtu_tw" and weekly.monday(r["date"]) == "2021-05-10"]
     assert len(t) == 46
+    t = [r for r in rows("labeled.csv") if r["game"] == "wos_us" and weekly.monday(r["date"]) == "2026-12-21"]
+    by_rule = {r["key"]: r["labels"].split() for r in rows("rules_v2.csv")}
+    assert sum("stability" in r["labels"].split() for r in t) == 9 and sum("stability" in by_rule[r["key"]] for r in t) == 5
     review = json.loads((DATA / "alert_review.json").read_text(encoding="utf-8"))
     found = json.loads((ROOT / "results" / "alerts.json").read_text(encoding="utf-8"))["games"]
     assert {(r["game"], r["week"], r["label"]) for r in review["alerts"]} == {

@@ -83,7 +83,7 @@ PROMPT_STORY = (
     "没有问题的评论被误打标签从 {clean_v3} 升到 {clean_v4}，微平均 F1 从 {micro_v3} 降到 {micro_v4}。"
     "按事先定的规则（宏平均差不到 0.01 就选更早的），用第 {prompt_no} 版。")
 NEW_STORY = (
-    "这个游戏的评论和之前的很不一样：{new_content} 的评论在说「实际玩法和广告不一样」一类的事，别的 9 类都不到 10 条，所以宏平均 F1 晃得很厉害，更要看微平均。\n\n"
+    "这个游戏的评论和之前的很不一样：{new_content} 的评论属于「玩法内容与时间投入」，多半在说实际玩法和广告不一样，别的 9 类都不到 10 条，所以宏平均 F1 晃得很厉害，更要看微平均。\n\n"
     "- 小模型：宏平均 {new_model}（95% 区间 {new_model_ci}），微平均 {new_model_micro}。检验段上是 {model_macro} 和 {model_micro}。{new_model_say}\n"
     "{new_ones}- 关键词规则：宏平均 {new_rules}（95% 区间 {new_rules_ci}），微平均 {new_rules_micro}。检验段上是 {rules_macro} 和 {rules_micro}。小模型比它{new_vs}。\n"
     "- 评论最多的「玩法内容与时间投入」，小模型查全率 {new_content_recall}，查准率 {new_content_precision}。\n"
@@ -194,7 +194,7 @@ def page_data(d: dict, rows: list[dict]) -> dict:
         for j, w in enumerate(g["weeks"]):
             for p in para.values():
                 if p["game"] == g["id"] and p["week"] == w["w"]:
-                    w["examples"] = [f"{e['date']}，{e['stars']} 星：{e['text']}" for e in p["examples"]]
+                    w["examples"] = [f"{e['date']}，{e['stars']} 星：{e['text']}" for e in F.examples(rows, p)]
             if g["id"] == para["alert"]["game"] and w["w"] == para["alert"]["week"]:
                 start = {"game": i, "week": j}
     three = F.three(d, "test")

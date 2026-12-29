@@ -2,11 +2,11 @@
 
 把策略手游在苹果应用商店的公开评论，自动分成 10 类问题，每周算出哪一类占多少、哪一类突然变多，写成运营能直接用的周报，再把整套做法打包成别人也能用的技能包。
 
-在 240 条没看过的评论上，本机小模型的准确程度（宏平均 F1，0 到 1）是 0.80，关键词规则只有 0.58，差距超过事先定的门槛，所以周报用小模型。报警很少误报（一份周报 2.1%），真实数据里报过的 8 次占比报警和 3 次总数报警，读原文后 10 次确实是同一件事。
+在 240 条没看过的评论上，本机小模型的准确程度（宏平均 F1，0 到 1）是 0.80，关键词规则只有 0.58，差距超过事先定的门槛，所以周报用小模型。报警很少误报（一份周报 2.6%），真实数据里报过的 9 次占比报警和 3 次总数报警，读原文后 10 次确实是同一件事。
 
 最大的局限有两个。**标准答案是 AI 助手标的，作者尚未核对**，而 AI 助手和小模型可能错在相似的地方，对小模型有利。另外，会去商店写评论的人很少，三國志・戰略版在台灣一周只有 2 条左右，只有出了大事才看得出变化。
 
-- 先看：[有报警的一周](docs/weekly_sample_alert.md)，[最近的一周](docs/weekly_sample_recent.md)，网页版（下载后双击 `docs/index.html`，不用联网）
+- 先看周报样例：[最近的一周](docs/weekly_sample_recent.md)，[一次更新事故](docs/weekly_sample_alert.md)，[评论很少的游戏](docs/weekly_sample_quiet_game.md)，网页版（下载后双击 `docs/index.html`，不用联网）
 - 再看：[完整结果](docs/results.md)，[动手之前写的设计](docs/design.md)，[技能包](skill/weekly-game-feedback/SKILL.md)，[换一个游戏的试用记录](docs/new_game_trial.md)
 
 ![网页截图](docs/img/page.png)
@@ -49,7 +49,7 @@
 
 - **用小模型。** 它的宏平均 F1 比关键词规则高 0.22（95% 区间 +0.14 到 +0.31），达到了事先定的门槛，值得换。每条评论约 4.8 秒，一周几十条，几分钟就能跑完。
 - **看着错例补关键词，等于背答案。** 关键词在调试段上从 0.57 补到 0.83，到了新评论只剩 0.58，和一次没调过的第一版（0.57）差不多。
-- **两个合起来没有更好。** 比关键词规则高 0.01（95% 区间 −0.00 到 +0.03），没有达到事先定的门槛。
+- **两个合起来没有更好。** 比关键词规则高 0.01（95% 区间 0.00 到 +0.03），没有达到事先定的门槛。
 - 小模型的错多半是「打多了」：一条评论里每提到一件事，它就想给一个标签。
 
 ## 结果二：提示词改了四版
@@ -78,14 +78,14 @@
 
 「突然变多」的规则：把这一周和前 8 周的评论混在一起随便抽，抽到这么多的机会小于 1%，并且至少 3 条、占比至少是之前的 2 倍。
 
-- **误报少。** 把评论日期打乱 1,000 次来试，一份周报出现误报的机会是 2.1%。常见的「超过平均值加两倍标准差」是 53%。
-- **漏报多。** 每周 20 条评论，平时占 10% 的问题翻到 3 倍，只有 40% 的机会被报出来；每周 80 条是 96%。
-- **真实的报警。** 5 周里报了 8 次，读完原文，7 次说的确实是同一件事。最典型的是鴻圖之下 2021 年 5 月 14 日更新后，苹果手机登不进去。
-- **评论少的游戏要另想办法。** 三國志・戰略版平时一周两条，占比没法判断。看过数据之后，又加了一条「评论总数至少 10 条，并且是平时的 3 倍」：在 876 个能判断的周里报了 3 次，读原文都是大事（2023 年 4 月的程序漏洞，2025 年 5 月要求改版一名武将）。这条规则的门槛是看着这批数据定的，还没有在别的数据上验证。
+- **误报少。** 把评论日期打乱 1,000 次来试，一份周报出现误报的机会是 2.6%。常见的「超过平均值加两倍标准差」是 54%。
+- **漏报多。** 每周 20 条评论，平时占 10% 的问题翻到 3 倍，只有 40% 的机会被报出来；每周 80 条是 97%。
+- **真实的报警。** 7 周里报了 9 次，读完原文，7 次说的确实是同一件事。比如鴻圖之下 2021 年 5 月 14 日更新后苹果手机登不进去；最近的一次是寒霜啟示錄 2026 年 12 月 21 日更新后，Mac 上打不开。同一周用关键词来分，只找出一半，没有报警。
+- **评论少的游戏要另想办法。** 三國志・戰略版平时一周两条，占比没法判断。看过数据之后，又加了一条「评论总数至少 10 条，并且是平时的 3 倍」：在 876 个能判断的周里报了 3 次，读原文 3 次是真事，其中三國志・戰略版 2 次（2023 年 4 月的程序漏洞，2025 年 5 月要求改版一名武将）。这条规则的门槛是看着数据定的，还要在新数据上验证。
 
 ## 结果五：换一个没用过的游戏
 
-这个游戏的评论和之前的很不一样：63% 的评论在说「实际玩法和广告不一样」一类的事，别的 9 类都不到 10 条，所以宏平均 F1 晃得很厉害，更要看微平均。
+这个游戏的评论和之前的很不一样：63% 的评论属于「玩法内容与时间投入」，多半在说实际玩法和广告不一样，别的 9 类都不到 10 条，所以宏平均 F1 晃得很厉害，更要看微平均。
 
 - 小模型：宏平均 0.54（95% 区间 0.42 到 0.67），微平均 0.79。检验段上是 0.80 和 0.83。宏平均掉了 0.26，超过了事先定的 0.10，**不能说换个游戏直接能用**。
 - 掉分主要来自小类：「匹配、分区与赛季」、「新手引导与界面」在标准答案里各只有 1 条，小模型一条没认出来，这一类就是 0 分。
@@ -95,8 +95,8 @@
 
 ## 哪些类可以直接用
 
-- 可以直接引用数字的：「付费强度与平衡」、「卡顿、闪退与程序错误」、「登录与账号」、「客服处理」。
-- 要人看过再用的：「充值到账与退款」、「匹配、分区与赛季」、「玩法内容与时间投入」、「新手引导与界面」、「翻译与语言」、「作弊与玩家环境」。原因是检验段上标准答案不到 10 条，说不准，或者查全率、查准率不到 60%。周报里会自动标出来。
+- 可以直接引用数字的：「付费强度与平衡」、「卡顿、闪退与程序错误」、「登录与账号」、「客服处理」、「玩法内容与时间投入」、「作弊与玩家环境」。
+- 要人看过再用的：「充值到账与退款」、「匹配、分区与赛季」、「新手引导与界面」、「翻译与语言」。原因是检验段上标准答案不到 10 条，说不准，或者查全率、查准率不到 60%。周报里会自动标出来。
 
 ## 怎么运行
 
@@ -127,7 +127,8 @@ python experiments/score_author.py 下载到的文件.json   # 一条命令算�
 - 三國志・戰略版在台灣商店平均一周只有 2 条左右新评论，这个渠道撑不起它的每周报告。要按周看，得加上别的渠道，比如客服工单和游戏内反馈。
 - 订阅源经常返回空页，805 次请求只有 58 次有内容，有几页一直没有取到。
 - 占比的区间只算了「碰巧抽到哪些评论」，没有算分类错误。
-- 标准答案、裁定和报警核对都由 AI 助手完成，作者还没有核对。
+- 标准答案、裁定和报警核对都由 AI 助手完成（作者尚未核对）。
+- 换到没用过的游戏，小模型宏平均 F1 从 0.80 变成 0.54，新游戏要先抽样核对，再用它的数字。
 - 只试了 4 个能在 4 GB 显存上跑的小模型。更大的模型可能更好，这里没有试。
 
 ## 数据、隐私和署名
@@ -140,6 +141,6 @@ python experiments/score_author.py 下载到的文件.json   # 一条命令算�
 
 Weekly feedback reports for strategy mobile games, built from 2,700 public App Store reviews. Reviews are sorted into 10 problem types; the report gives each type's share with an interval and flags sudden increases with an exact test.
 
-On 240 later, unseen reviews, a 4B model running on a laptop scored a macro F1 of 0.80 against 0.58 for a tuned keyword list. The keyword list looked good on the development set (0.83) but that was memorisation. Every label must come with a quote that the program finds in the review: 5 of 312 quotes failed. On shuffled dates a weekly report raises a false alarm 2.1% of the time; the usual mean-plus-two-standard-deviations rule does so 53% of the time. The cost is missed alarms when there are few reviews.
+On 240 later, unseen reviews, a 4B model running on a laptop scored a macro F1 of 0.80 against 0.58 for a tuned keyword list. The keyword list looked good on the development set (0.83) but that was memorisation. Every label must come with a quote that the program finds in the review: 5 of 312 quotes failed. On shuffled dates a weekly report raises a false alarm 2.6% of the time; the usual mean-plus-two-standard-deviations rule does so 54% of the time. The cost is missed alarms when there are few reviews.
 
 Reference labels were made by an AI assistant in two passes and have not been checked by the author yet. No review text is stored in this repository. Personal study project; not affiliated with any of the games or with Apple.

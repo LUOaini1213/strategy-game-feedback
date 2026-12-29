@@ -65,7 +65,7 @@ def examples(items: list[dict], names: dict, note: str) -> str:
     if not items:
         return "这一周没有可用的例子。"
     rows = [note, ""]
-    rows += [f"- {e['date']}，{e['stars']} 星，{'、'.join(names[x] for x in e['labels'])}：{e['text']}" for e in items]
+    rows += [f"- {e['date']}，{e['stars']} 星，{'、'.join(names[x] for x in e['labels']) or '没有打上标签'}：{e['text']}" for e in items]
     return "\n".join(rows)
 
 
