@@ -1,77 +1,77 @@
 {
  "who": "AI 助手标两遍，每遍顺序不同；第二遍不看第一遍",
  "all": {
-  "n": 162,
-  "same_all": 155,
-  "same_all_share": 0.9567901234567902,
+  "n": 522,
+  "same_all": 508,
+  "same_all_share": 0.9731800766283525,
   "labels": {
    "pay_balance": {
-    "first": 35,
-    "second": 35,
-    "both": 34,
-    "agree": 0.9876543209876543,
-    "kappa": 0.9635545556805397
+    "first": 110,
+    "second": 112,
+    "both": 109,
+    "agree": 0.9923371647509579,
+    "kappa": 0.977116303537767
    },
    "stability": {
-    "first": 22,
-    "second": 22,
-    "both": 21,
-    "agree": 0.9876543209876543,
-    "kappa": 0.9474025974025971
+    "first": 51,
+    "second": 51,
+    "both": 50,
+    "agree": 0.9961685823754789,
+    "kappa": 0.9782690146122142
    },
    "account": {
-    "first": 14,
-    "second": 13,
-    "both": 13,
-    "agree": 0.9938271604938271,
-    "kappa": 0.9596009975062342
+    "first": 39,
+    "second": 38,
+    "both": 38,
+    "agree": 0.9980842911877394,
+    "kappa": 0.985979049153908
    },
    "purchase": {
-    "first": 3,
-    "second": 3,
-    "both": 3,
-    "agree": 1.0,
-    "kappa": 1.0
+    "first": 12,
+    "second": 11,
+    "both": 11,
+    "agree": 0.9980842911877394,
+    "kappa": 0.9555442003065913
    },
    "support": {
-    "first": 27,
-    "second": 25,
-    "both": 25,
-    "agree": 0.9876543209876543,
-    "kappa": 0.9541984732824426
+    "first": 50,
+    "second": 49,
+    "both": 48,
+    "agree": 0.9942528735632183,
+    "kappa": 0.9665227243576037
    },
    "matchmaking": {
-    "first": 4,
-    "second": 5,
-    "both": 4,
-    "agree": 0.9938271604938271,
-    "kappa": 0.885754583921015
+    "first": 13,
+    "second": 15,
+    "both": 13,
+    "agree": 0.9961685823754789,
+    "kappa": 0.9266132433572326
    },
    "content": {
-    "first": 14,
-    "second": 13,
-    "both": 13,
-    "agree": 0.9938271604938271,
-    "kappa": 0.9596009975062342
+    "first": 113,
+    "second": 111,
+    "both": 110,
+    "agree": 0.9923371647509579,
+    "kappa": 0.9772653034559353
    },
    "onboarding_ui": {
-    "first": 3,
-    "second": 3,
-    "both": 3,
+    "first": 9,
+    "second": 9,
+    "both": 9,
     "agree": 1.0,
     "kappa": 1.0
    },
    "translation": {
-    "first": 0,
-    "second": 0,
-    "both": 0,
+    "first": 4,
+    "second": 4,
+    "both": 4,
     "agree": 1.0,
-    "kappa": null
+    "kappa": 1.0
    },
    "cheating_env": {
-    "first": 12,
-    "second": 12,
-    "both": 12,
+    "first": 27,
+    "second": 27,
+    "both": 27,
     "agree": 1.0,
     "kappa": 1.0
    }
@@ -154,14 +154,170 @@
      "kappa": 1.0
     }
    }
+  },
+  "newgame": {
+   "n": 120,
+   "same_all": 116,
+   "same_all_share": 0.9666666666666667,
+   "labels": {
+    "pay_balance": {
+     "first": 6,
+     "second": 8,
+     "both": 6,
+     "agree": 0.9833333333333333,
+     "kappa": 0.8484848484848482
+    },
+    "stability": {
+     "first": 7,
+     "second": 7,
+     "both": 7,
+     "agree": 1.0,
+     "kappa": 1.0
+    },
+    "account": {
+     "first": 8,
+     "second": 8,
+     "both": 8,
+     "agree": 1.0,
+     "kappa": 1.0
+    },
+    "purchase": {
+     "first": 4,
+     "second": 3,
+     "both": 3,
+     "agree": 0.9916666666666667,
+     "kappa": 0.8529411764705886
+    },
+    "support": {
+     "first": 8,
+     "second": 8,
+     "both": 8,
+     "agree": 1.0,
+     "kappa": 1.0
+    },
+    "matchmaking": {
+     "first": 1,
+     "second": 1,
+     "both": 1,
+     "agree": 1.0,
+     "kappa": 1.0
+    },
+    "content": {
+     "first": 76,
+     "second": 75,
+     "both": 75,
+     "agree": 0.9916666666666667,
+     "kappa": 0.9821428571428572
+    },
+    "onboarding_ui": {
+     "first": 1,
+     "second": 1,
+     "both": 1,
+     "agree": 1.0,
+     "kappa": 1.0
+    },
+    "translation": {
+     "first": 0,
+     "second": 0,
+     "both": 0,
+     "agree": 1.0,
+     "kappa": null
+    },
+    "cheating_env": {
+     "first": 3,
+     "second": 3,
+     "both": 3,
+     "agree": 1.0,
+     "kappa": 1.0
+    }
+   }
+  },
+  "test": {
+   "n": 240,
+   "same_all": 237,
+   "same_all_share": 0.9875,
+   "labels": {
+    "pay_balance": {
+     "first": 69,
+     "second": 69,
+     "both": 69,
+     "agree": 1.0,
+     "kappa": 1.0
+    },
+    "stability": {
+     "first": 22,
+     "second": 22,
+     "both": 22,
+     "agree": 1.0,
+     "kappa": 1.0
+    },
+    "account": {
+     "first": 17,
+     "second": 17,
+     "both": 17,
+     "agree": 1.0,
+     "kappa": 1.0
+    },
+    "purchase": {
+     "first": 5,
+     "second": 5,
+     "both": 5,
+     "agree": 1.0,
+     "kappa": 1.0
+    },
+    "support": {
+     "first": 15,
+     "second": 16,
+     "both": 15,
+     "agree": 0.9958333333333333,
+     "kappa": 0.9655172413793105
+    },
+    "matchmaking": {
+     "first": 8,
+     "second": 9,
+     "both": 8,
+     "agree": 0.9958333333333333,
+     "kappa": 0.9390243902439027
+    },
+    "content": {
+     "first": 23,
+     "second": 23,
+     "both": 22,
+     "agree": 0.9916666666666667,
+     "kappa": 0.9519134441995594
+    },
+    "onboarding_ui": {
+     "first": 5,
+     "second": 5,
+     "both": 5,
+     "agree": 1.0,
+     "kappa": 1.0
+    },
+    "translation": {
+     "first": 4,
+     "second": 4,
+     "both": 4,
+     "agree": 1.0,
+     "kappa": 1.0
+    },
+    "cheating_env": {
+     "first": 12,
+     "second": 12,
+     "both": 12,
+     "agree": 1.0,
+     "kappa": 1.0
+    }
+   }
   }
  },
- "decided": 7,
- "decided_as_first": 0,
- "decided_as_second": 7,
+ "decided": 14,
+ "decided_as_first": 1,
+ "decided_as_second": 13,
  "reasons": {
   "没说具体的事": 2,
-  "边界重读定义": 4,
+  "清单里没有这一类": 1,
+  "漏看了一句": 3,
+  "边界重读定义": 7,
   "顺带提到的不算": 1
  }
 }
