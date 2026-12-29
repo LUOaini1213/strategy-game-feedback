@@ -17,6 +17,13 @@ def test_evidence_must_be_the_reviewers_own_words(quote, want):
     assert evidence.check(quote, SRC) == want
 
 
+@pytest.mark.parametrize("quote,why", [
+    ("昨天更新完...只會回罐頭訊息", "spliced"), ("一打开就闪退", "script"), ("昨天更新完，打開遊戲就閃退", "reworded"),
+    ("扣了我三百塊錢", "absent"), ("昨天更新完...扣了我三百塊", "absent"), ("", "absent")])
+def test_failed_quotes_are_sorted_by_what_went_wrong(quote, why):
+    assert evidence.check(quote, SRC) == "made_up" and evidence.why_not(quote, SRC) == why
+
+
 def test_normalise_makes_traditional_width_and_case_the_same():
     assert text.normalise("閃退  ＡＢＣ") == "闪退 abc"
 

@@ -9,6 +9,8 @@ import json
 from common import DATA, RAW, load_json, raw_reviews, save_json
 from evaluate import LABELS, rules
 
+from gfw import fetch
+
 
 def main():
     choice, reviews = load_json(DATA / "choices.json"), raw_reviews()
@@ -28,7 +30,9 @@ def main():
         g = games.setdefault(r["game"], {"n": 0, "first": "9999", "last": ""})
         g["n"], g["first"], g["last"] = g["n"] + 1, min(g["first"], r["date"]), max(g["last"], r["date"])
     for g, d in games.items():
-        d["pages_missing"] = [p for p in range(1, 11) if p not in pages.get(g, [])]
+        last = pages.get("_last", {}).get(g, fetch.MAX_PAGES)
+        d["pages_missing"] = [p for p in range(1, last + 1) if p not in pages.get(g, [])]
+        d["gaps"] = fetch.gaps({int(k): tuple(v) for k, v in pages["_dates"][g].items()}, last)
         d["raw_sha256"] = hashlib.sha256((RAW / f"{g}.jsonl").read_bytes()).hexdigest()
     save_json(DATA / "pull_summary.json", {"source": "苹果应用商店公开评论订阅源", "runs": len(log), "first_run": log[0]["started"],
                                            "last_run": log[-1]["started"], "requests": sum(x["requests"] for x in log),

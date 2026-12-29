@@ -1,0 +1,5 @@
+# 用来检验「换一个游戏能不能直接用」的游戏。调关键词和提示词时没有看过它们的评论。
+# 格式和技能包里的 config/games.yaml 一样，取评论时只改了这份配置，没有改代码。
+games:
+  wos_tw: {name: 寒霜啟示錄（台灣）,           app_id: "6443575749", country: tw}
+  wos_us: {name: Whiteout Survival（美國）,    app_id: "6443575749", country: us}

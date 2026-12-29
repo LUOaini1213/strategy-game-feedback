@@ -54,7 +54,7 @@ def main():
     raw, labels = raw_reviews(), llm.load_labels(SKILL / "config")
     data = [{"key": k, "title": raw[k]["title"], "text": raw[k]["text"]} for k in keys]
     safe = lambda o: json.dumps(o, ensure_ascii=False).replace("</", "<\\/")        # noqa: E731
-    page = PAGE.replace("__DATA__", safe(data)).replace("__LABELS__", safe([[k, v["name"], v["def"]] for k, v in labels.items()]))
+    page = PAGE.replace("__DATA__", safe(data)).replace("__LABELS__", safe([[k, v["name"], v["def"] + "注意：" + v["edge"]] for k, v in labels.items()]))
     out = LOCAL / "作者打分页.html"
     out.write_text(page, encoding="utf-8", newline="\n")
     (DATA / "author_sample.json").write_text(json.dumps(keys, indent=1) + "\n", encoding="utf-8", newline="\n")

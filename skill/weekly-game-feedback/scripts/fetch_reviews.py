@@ -39,6 +39,8 @@ def main():
         path = data / "raw" / f"{game}.jsonl"
         store.write_jsonl(path, fetch.dedupe(store.read_jsonl(path) + rows))
         state.setdefault(game, []).append(page)
+        days = sorted(r["date"] for r in rows)
+        state.setdefault("_dates", {}).setdefault(game, {})[str(page)] = [days[0], days[-1]]
         state_file.write_text(json.dumps(state), encoding="utf-8")
 
     data.mkdir(parents=True, exist_ok=True)

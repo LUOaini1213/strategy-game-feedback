@@ -7,6 +7,7 @@
 """
 import argparse
 import datetime as dt
+import json
 import sys
 from pathlib import Path
 
@@ -14,7 +15,7 @@ import yaml
 
 HERE = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(HERE))
-from gfw import classify, llm, report, rules, store, weekly  # noqa: E402
+from gfw import classify, fetch, llm, report, rules, store, weekly  # noqa: E402
 
 METHOD_NAME = {"rules": "关键词规则分类", "model": "本机小模型分类，每个标签都核对过原文依据", "hybrid": "关键词规则加本机小模型分类"}
 
@@ -30,6 +31,18 @@ def pick_examples(reviews: list[dict], tags: dict, summary: dict, per_label: int
             out.append({"date": r["date"], "stars": r["stars"], "labels": tags[r["key"]],
                         "text": " ".join(f"{r['title']}。{r['text']}".split())[:200]})
     return out
+
+
+def missing_note(data: Path, game: str, first_week: str, end: str) -> list[str]:
+    """这一周和用来比较的前几周里，如果有没取到的页，在报告里说清楚。"""
+    path = data / "pages_done.json"
+    if not path.exists():
+        return []
+    state = json.loads(path.read_text(encoding="utf-8"))
+    pages = {int(k): tuple(v) for k, v in state.get("_dates", {}).get(game, {}).items()}
+    hit = [(a, b) for a, b in fetch.gaps(pages, state.get("_last", {}).get(game, fetch.MAX_PAGES)) if a <= end and b >= first_week]
+    text = "、".join(f"{a} 到 {'现在' if b.startswith('9999') else b}" for a, b in hit)
+    return [f"评论没有取全：{text} 之间缺了一部分，这几周的条数偏少，占比也可能不准。先补齐再下结论。"] if hit else []
 
 
 def main():
@@ -56,13 +69,14 @@ def main():
                         llm.load_prompt(HERE / "prompts" / f"{cfg['prompt']}.md"),
                         done={r["key"]: r for r in store.read_jsonl(cache)}, on_record=lambda r: store.append_jsonl(cache, r))
     s = weekly.summarise([{**r, "labels": tags[r["key"]]} for r in need], week, list(labels), cfg["alert"])
+    note_gap = missing_note(data, a.game, weekly.shift(week, -cfg["alert"]["weeks_before"]), s["end"])
     this = [r for r in need if weekly.monday(r["date"]) == week]
     names = {k: v["name"] for k, v in labels.items()}
     note = "下面是评论原文，只供内部查看。" if not a.no_quotes else ""
     ex = "这份报告不附评论原文。" if a.no_quotes else report.examples(pick_examples(this, tags, s), names, note)
     text = report.render((HERE / "templates" / "weekly_report.md").read_text(encoding="utf-8"), s,
                          game=games[a.game]["name"], labels=labels, cfg=cfg["alert"], method=METHOD_NAME[cfg["method"]],
-                         weak=cfg.get("weak_labels", []), examples_md=ex, caveats=cfg["caveats"])
+                         weak=cfg.get("weak_labels", []), examples_md=ex, caveats=note_gap + cfg["caveats"])
     out = Path(a.out or data / "reports")
     out.mkdir(parents=True, exist_ok=True)
     path = out / f"{a.game}_{week}.md"

@@ -98,7 +98,7 @@ D.games.forEach((g,i)=>$('#g').append(el('option',{value:i},g.name)));
 function weeks(){const g=D.games[$('#g').value],s=$('#w');s.textContent='';g.weeks.forEach((w,i)=>s.append(el('option',{value:i},`${w.w} 到 ${w.end}，${w.n} 条${w.items.some(x=>x.alert)?'，有报警':''}`)));
  s.value=g.weeks.length-1}
 function week(){const g=D.games[$('#g').value],w=g.weeks[$('#w').value];if(!w)return;
- $('#headline').textContent=w.headline;const A=$('#alerts');A.textContent='';
+ $('#headline').textContent=w.headline+(w.gap?' 注意：这一周有一部分评论没有取到，条数偏少。':'');const A=$('#alerts');A.textContent='';
  for(const it of w.items.filter(x=>x.alert)){const d=el('div',{class:'alert'});d.append(el('b',{},'⚠ 突然变多：'+name[it.id]));
   d.append(document.createTextNode(`。这一周 ${it.k} 条，占 ${pct(it.share)}；前 8 周占 ${pct(it.base)}。先查：${D.labels.find(l=>l.id===it.id).check}。`));A.append(d)}
  const n=narrow(),W=n?340:860,L=n?0:220,R=n?300:760,rh=n?50:34,box=$('#bars'),top=8;box.textContent='';

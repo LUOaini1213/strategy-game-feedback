@@ -5,7 +5,7 @@
 选的标准都是调试段的宏平均 F1，差距不到 0.01 时选更简单、更早的那个。检验段在这一步之后才打开。
 """
 from common import DATA, RESULTS, save_json
-from evaluate import LABELS, combine, gold, model, pick_per_label, read_csv, rules, score
+from evaluate import LABELS, combine, diff, gold, model, pick_per_label, read_csv, rules, score
 
 SCREEN = 80
 MODELS = ("qwen3.5-4b", "gemma3-4b", "phi4-mini-3.8b", "qwen2.5-3b")
@@ -27,6 +27,7 @@ def main():
     m = best({k: v["macro_f1"] for k, v in screen.items()})
     keys = sorted(order)
     prompts = {p: score(keys, g, model("dev", f"{m}__{p}"))["macro_f1"] for p in PROMPTS}
+    steps = {f"{a}_{b}": diff(keys, g, model("dev", f"{m}__{a}"), model("dev", f"{m}__{b}")) for a, b in zip(PROMPTS, PROMPTS[1:])}
     p = best(prompts)
     rule = {v: score(keys, g, rules(v))["macro_f1"] for v in ("v1", "v2")}
     r = best(rule)
@@ -38,7 +39,7 @@ def main():
                                       "weekly_labels_from": "rules"})
     save_json(RESULTS / "choice_dev.json", {"screen_n": SCREEN, "screen": {k: {x: v[x] for x in ("macro_f1", "micro_f1", "false_alarm_on_clean")}
                                                                           for k, v in screen.items()},
-                                            "prompts": prompts, "rules": rule, "ways": ways, "labels": LABELS,
+                                            "prompts": prompts, "prompt_steps": steps, "rules": rule, "ways": ways, "labels": LABELS,
                                             "chosen": {"model": m, "prompt": p, "rules": r, "hybrid": w}})
     print(screen.keys(), {k: round(v["macro_f1"], 3) for k, v in screen.items()})
     print(prompts, rule, ways, per, m, p, r, w, sep="\n")

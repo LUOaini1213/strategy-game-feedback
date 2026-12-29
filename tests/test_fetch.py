@@ -104,3 +104,9 @@ def test_impossible_stars_are_refused(bad):
 def test_review_without_id_is_refused():
     with pytest.raises(ValueError):
         fetch.minimise({"im:rating": {"label": "3"}}, "a", "tw", "1")
+
+
+def test_missing_pages_are_turned_into_date_ranges():
+    pages = {2: ("2026-12-10", "2026-12-20"), 4: ("2026-11-01", "2026-11-20"), 5: ("2026-10-01", "2026-11-01")}
+    assert fetch.gaps(pages, 7) == [("2026-12-20", "9999-12-31"), ("2026-11-20", "2026-12-10")]     # 第 6、7 页更早，不算
+    assert fetch.gaps({1: ("2026-12-01", "2026-12-02")}, 3) == [] and fetch.gaps({}, 3) == []

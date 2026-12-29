@@ -13,7 +13,8 @@ import urllib.request
 
 from common import DATA, LOCAL, SKILL, raw_reviews, store
 
-from gfw import llm
+from gfw import evidence, llm
+from gfw.text import full_text
 
 
 def someone_else_is_using(model: str) -> list[str]:
@@ -21,10 +22,15 @@ def someone_else_is_using(model: str) -> list[str]:
         return [m["name"] for m in json.loads(r.read()).get("models", []) if m["name"] != model]
 
 
-def public(rec: dict) -> dict:
-    """去掉依据原文，只留每条依据属于哪个标签、核对结果和字数。"""
-    return {**rec, "quotes": [{"turn": q["turn"], "label": q["label"], "check": q["check"], "chars": len(q["quote"])}
-                              for q in rec["quotes"]]}
+def public(rec: dict, source: str) -> dict:
+    """去掉依据原文，只留每条依据属于哪个标签、核对结果和字数；没过关的再写明是哪一种。"""
+    out = []
+    for q in rec["quotes"]:
+        row = {"turn": q["turn"], "label": q["label"], "check": q["check"], "chars": len(q["quote"])}
+        if q["check"] == "made_up":
+            row["why"] = evidence.why_not(q["quote"], source)
+        out.append(row)
+    return {**rec, "quotes": out}
 
 
 def name_of(model: str, prompt: str) -> str:
@@ -58,7 +64,8 @@ def main():
         store.append_jsonl(path, llm.classify(reviews[k], a.model, prompt, labels))
         n += 1
     rows = {r["key"]: r for r in store.read_jsonl(path)}
-    store.write_jsonl(DATA / "llm" / a.split / path.name, [public(rows[k]) for k in keys if k in rows])
+    store.write_jsonl(DATA / "llm" / a.split / path.name, [public(rows[k], full_text(reviews[k])[:llm.MAX_CHARS])
+                                                      for k in keys if k in rows])
     left = sum(k not in rows for k in keys)
     print(f"{a.split} {a.model} {a.prompt}: 这次 {n} 条，还剩 {left} 条", flush=True)
     raise SystemExit(3 if left else 0)

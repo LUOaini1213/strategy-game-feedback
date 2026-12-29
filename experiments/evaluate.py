@@ -85,6 +85,7 @@ def model_health(split: str, name: str) -> dict:
     sec = np.array([r["seconds"] for r in rows])
     return {"n": len(rows), "quotes": len(q1), "exact": sum(q["check"] == "exact" for q in q1),
             "loose": sum(q["check"] == "loose" for q in q1), "made_up": made,
+            "why": {w: sum(q.get("why") == w for q in q1) for w in ("spliced", "script", "reworded", "absent")},
             "made_up_rate": made / len(q1) if q1 else None, "made_up_ci": stats.wilson(made, len(q1)),
             "reviews_with_made_up": len(asked), "asked_again": len(asked),
             "labels_lost_after_check": sum(len(set(r["first"] or []) - set(r["final"])) for r in rows),

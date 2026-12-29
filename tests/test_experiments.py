@@ -73,7 +73,10 @@ def test_split_puts_every_later_review_in_the_test_part():
 
 def test_quotes_are_stripped_before_going_into_the_repository():
     rec = {"key": "k", "quotes": [{"turn": 1, "label": "support", "quote": "客服不理人", "check": "exact"}]}
-    assert run_llm.public(rec)["quotes"] == [{"turn": 1, "label": "support", "check": "exact", "chars": 5}]
+    assert run_llm.public(rec, "客服不理人")["quotes"] == [{"turn": 1, "label": "support", "check": "exact", "chars": 5}]
+    rec["quotes"][0] |= {"check": "made_up", "quote": "客服打我"}
+    out = run_llm.public(rec, "客服不理人")["quotes"][0]
+    assert out["why"] == "absent" and "quote" not in out
 
 
 def test_author_agreement():

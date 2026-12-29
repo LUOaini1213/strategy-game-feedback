@@ -94,6 +94,24 @@ def dedupe(reviews: list[dict]) -> list[dict]:
     return out
 
 
+def gaps(pages: dict[int, tuple[str, str]], last: int) -> list[tuple[str, str]]:
+    """没取到的页大概落在哪些日期。pages 是 {页码: (最早日期, 最晚日期)}，页码越小越新。
+
+    夹在两页之间的，日期就在两页之间；比取到的第一页还新的，到 9999-12-31 为止；比最后一页还旧的不算，
+    因为那只是历史短一点，不会让已有的周变得不完整。
+    """
+    out = []
+    for p in range(1, last + 1):
+        older = [q for q in pages if q > p]
+        if p in pages or not older:
+            continue
+        newer = [q for q in pages if q < p]
+        span = (pages[min(older)][1], pages[max(newer)][0] if newer else "9999-12-31")
+        if span not in out:
+            out.append(span)
+    return out
+
+
 def sweep(todo: list[tuple[str, int]], games: dict, *, rounds: int = 5, pause: float = 4.0,
           get=http_page, sleep=time.sleep, on_page=None, clock=time.time, deadline: float | None = None,
           start: int = 0) -> dict:

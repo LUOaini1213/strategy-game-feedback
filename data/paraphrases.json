@@ -1,0 +1,14 @@
+{
+ "alert": {
+  "game": "hongtu_tw", "week": "2021-05-10",
+  "examples": [
+   {"date": "2021-05-14", "stars": 1, "labels": ["stability", "account", "support"], "text": "苹果手机更新后进不了游戏，服务器却没有关，安卓玩家照样攻城，自己的城一天就没了。"},
+   {"date": "2021-05-14", "stars": 1, "labels": ["stability", "account", "support"], "text": "更新后三个小时还登不进去，也看不到官方说明修到哪一步。"},
+   {"date": "2021-05-14", "stars": 1, "labels": ["stability", "account"], "text": "登不进去，而且不同账号、不同服务器的资料混在了一起。"},
+   {"date": "2021-05-15", "stars": 1, "labels": ["account", "support"], "text": "连着两天登不进去，官方社群页面没有消息，只说先不要更新。"},
+   {"date": "2021-05-16", "stars": 1, "labels": ["stability"], "text": "闪退了一整天，没有人处理。"}
+  ],
+  "notes": ["这是过去真实发生的一周，用来示范有报警时报告长什么样。读完这一周的原文，46 条里绝大多数说的是同一件事：5 月 14 日更新后，苹果手机登不进去或一打开就闪退。"]
+ },
+ "recent": {"game": "rok_us", "week": "2026-11-23", "examples": [], "notes": []}
+}
