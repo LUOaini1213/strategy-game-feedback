@@ -1,22 +1,25 @@
 """把全部评论的日期、星级、版本和标签放进一张表 data/labeled.csv。没有原文、标题和昵称。需要本机原文。
 
-标签来自 data/choices.json 里选定的做法。报警研究、网页和周报样例都从这张表算。
+标签来自检验段上推荐的做法（results/eval_test.json 的 recommended）。推荐小模型时，要先用 run_llm.py --split all 跑完全部评论。报警研究、网页和周报样例都从这张表算。
 """
 import csv
 import hashlib
 import json
 
-from common import DATA, RAW, load_json, raw_reviews, save_json
-from evaluate import LABELS, rules
+from common import DATA, RAW, RESULTS, load_json, raw_reviews, save_json
+from evaluate import LABELS, combine, model, rules
 
 from gfw import fetch
 
 
 def main():
     choice, reviews = load_json(DATA / "choices.json"), raw_reviews()
-    if choice["weekly_labels_from"] != "rules":
-        raise SystemExit("现在只支持用关键词规则的结果做周报；换做法要先把全部评论用小模型跑一遍")
-    tags = rules(choice["rules"])
+    how = load_json(RESULTS / "eval_test.json")["recommended"]
+    by_rule, by_model = rules(choice["rules"]), model("all", choice["model"]) or {}
+    left = [k for k in reviews if how != "rules" and k not in by_model]
+    if left:
+        raise SystemExit(f"还有 {len(left)} 条没有用小模型跑过，先运行 run_llm.py --split all")
+    tags = {"rules": by_rule, "model": by_model}.get(how) or combine(choice["hybrid"], by_rule, by_model, reviews, choice["per_label"])
     with open(DATA / "labeled.csv", "w", encoding="utf-8", newline="") as f:
         w = csv.writer(f, lineterminator="\n")
         w.writerow(["key", "game", "date", "stars", "version", "chars", "labels"])
@@ -34,7 +37,7 @@ def main():
         d["pages_missing"] = [p for p in range(1, last + 1) if p not in pages.get(g, [])]
         d["gaps"] = fetch.gaps({int(k): tuple(v) for k, v in pages["_dates"][g].items()}, last)
         d["raw_sha256"] = hashlib.sha256((RAW / f"{g}.jsonl").read_bytes()).hexdigest()
-    save_json(DATA / "pull_summary.json", {"source": "苹果应用商店公开评论订阅源", "runs": len(log), "first_run": log[0]["started"],
+    save_json(DATA / "pull_summary.json", {"labels_from": how, "source": "苹果应用商店公开评论订阅源", "runs": len(log), "first_run": log[0]["started"],
                                            "last_run": log[-1]["started"], "requests": sum(x["requests"] for x in log),
                                            "requests_with_data": sum(x["pages_with_data"] for x in log),
                                            "games": dict(sorted(games.items()))})

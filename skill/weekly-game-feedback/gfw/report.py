@@ -3,6 +3,8 @@ from __future__ import annotations
 
 import math
 
+METHOD_NAME = {"rules": "关键词规则分类", "model": "本机小模型分类，每个标签都核对过原文依据", "hybrid": "关键词规则加本机小模型分类"}
+
 
 def pct(x: float | None, digits: int = 0) -> str:
     return "没有数据" if x is None else f"{x * 100:.{digits}f}%"

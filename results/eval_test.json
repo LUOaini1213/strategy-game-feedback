@@ -1,0 +1,461 @@
+{
+ "split": "test",
+ "n": 240,
+ "gold_counts": {
+  "pay_balance": 69,
+  "stability": 22,
+  "account": 17,
+  "purchase": 5,
+  "support": 16,
+  "matchmaking": 9,
+  "content": 23,
+  "onboarding_ui": 5,
+  "translation": 4,
+  "cheating_env": 12
+ },
+ "gold_none": 93,
+ "methods": {
+  "rules_v2": {
+   "n": 240,
+   "macro_f1": 0.5782622502905613,
+   "macro_ci": [
+    0.4755072033027757,
+    0.6436665142899157
+   ],
+   "micro_f1": 0.6468842729970327,
+   "micro_ci": [
+    0.5835802938196555,
+    0.7048368319905387
+   ],
+   "exact": 0.6291666666666667,
+   "false_alarm_on_clean": 0.053763440860215055,
+   "labels": {
+    "pay_balance": {
+     "n_gold": 69,
+     "n_pred": 54,
+     "tp": 42,
+     "precision": 0.7777777777777778,
+     "recall": 0.6086956521739131,
+     "f1": 0.6829268292682927
+    },
+    "stability": {
+     "n_gold": 22,
+     "n_pred": 24,
+     "tp": 17,
+     "precision": 0.7083333333333334,
+     "recall": 0.7727272727272727,
+     "f1": 0.7391304347826086
+    },
+    "account": {
+     "n_gold": 17,
+     "n_pred": 19,
+     "tp": 16,
+     "precision": 0.8421052631578947,
+     "recall": 0.9411764705882353,
+     "f1": 0.8888888888888888
+    },
+    "purchase": {
+     "n_gold": 5,
+     "n_pred": 6,
+     "tp": 3,
+     "precision": 0.5,
+     "recall": 0.6,
+     "f1": 0.5454545454545454
+    },
+    "support": {
+     "n_gold": 16,
+     "n_pred": 16,
+     "tp": 11,
+     "precision": 0.6875,
+     "recall": 0.6875,
+     "f1": 0.6875
+    },
+    "matchmaking": {
+     "n_gold": 9,
+     "n_pred": 6,
+     "tp": 0,
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0
+    },
+    "content": {
+     "n_gold": 23,
+     "n_pred": 17,
+     "tp": 10,
+     "precision": 0.5882352941176471,
+     "recall": 0.43478260869565216,
+     "f1": 0.5
+    },
+    "onboarding_ui": {
+     "n_gold": 5,
+     "n_pred": 3,
+     "tp": 1,
+     "precision": 0.3333333333333333,
+     "recall": 0.2,
+     "f1": 0.25
+    },
+    "translation": {
+     "n_gold": 4,
+     "n_pred": 3,
+     "tp": 3,
+     "precision": 1.0,
+     "recall": 0.75,
+     "f1": 0.8571428571428571
+    },
+    "cheating_env": {
+     "n_gold": 12,
+     "n_pred": 7,
+     "tp": 6,
+     "precision": 0.8571428571428571,
+     "recall": 0.5,
+     "f1": 0.631578947368421
+    }
+   }
+  },
+  "qwen3.5-4b__v3": {
+   "n": 240,
+   "macro_f1": 0.7979988989594746,
+   "macro_ci": [
+    0.7036457003139609,
+    0.8545603853010524
+   ],
+   "micro_f1": 0.8290155440414507,
+   "micro_ci": [
+    0.7839979899497488,
+    0.8680284804277041
+   ],
+   "exact": 0.7791666666666667,
+   "false_alarm_on_clean": 0.0967741935483871,
+   "labels": {
+    "pay_balance": {
+     "n_gold": 69,
+     "n_pred": 75,
+     "tp": 63,
+     "precision": 0.84,
+     "recall": 0.9130434782608695,
+     "f1": 0.875
+    },
+    "stability": {
+     "n_gold": 22,
+     "n_pred": 25,
+     "tp": 20,
+     "precision": 0.8,
+     "recall": 0.9090909090909091,
+     "f1": 0.851063829787234
+    },
+    "account": {
+     "n_gold": 17,
+     "n_pred": 19,
+     "tp": 17,
+     "precision": 0.8947368421052632,
+     "recall": 1.0,
+     "f1": 0.9444444444444444
+    },
+    "purchase": {
+     "n_gold": 5,
+     "n_pred": 5,
+     "tp": 5,
+     "precision": 1.0,
+     "recall": 1.0,
+     "f1": 1.0
+    },
+    "support": {
+     "n_gold": 16,
+     "n_pred": 20,
+     "tp": 15,
+     "precision": 0.75,
+     "recall": 0.9375,
+     "f1": 0.8333333333333334
+    },
+    "matchmaking": {
+     "n_gold": 9,
+     "n_pred": 8,
+     "tp": 5,
+     "precision": 0.625,
+     "recall": 0.5555555555555556,
+     "f1": 0.5882352941176471
+    },
+    "content": {
+     "n_gold": 23,
+     "n_pred": 29,
+     "tp": 19,
+     "precision": 0.6551724137931034,
+     "recall": 0.8260869565217391,
+     "f1": 0.7307692307692307
+    },
+    "onboarding_ui": {
+     "n_gold": 5,
+     "n_pred": 7,
+     "tp": 3,
+     "precision": 0.42857142857142855,
+     "recall": 0.6,
+     "f1": 0.5
+    },
+    "translation": {
+     "n_gold": 4,
+     "n_pred": 3,
+     "tp": 3,
+     "precision": 1.0,
+     "recall": 0.75,
+     "f1": 0.8571428571428571
+    },
+    "cheating_env": {
+     "n_gold": 12,
+     "n_pred": 13,
+     "tp": 10,
+     "precision": 0.7692307692307693,
+     "recall": 0.8333333333333334,
+     "f1": 0.8
+    }
+   }
+  },
+  "qwen3.5-4b__v3__unchecked": {
+   "n": 240,
+   "macro_f1": 0.7984871104383982,
+   "macro_ci": [
+    0.7061947472057917,
+    0.8560114664683249
+   ],
+   "micro_f1": 0.8277634961439588,
+   "micro_ci": [
+    0.7837714346199985,
+    0.8668596678922307
+   ],
+   "exact": 0.7708333333333334,
+   "false_alarm_on_clean": 0.0967741935483871,
+   "labels": {
+    "pay_balance": {
+     "n_gold": 69,
+     "n_pred": 75,
+     "tp": 63,
+     "precision": 0.84,
+     "recall": 0.9130434782608695,
+     "f1": 0.875
+    },
+    "stability": {
+     "n_gold": 22,
+     "n_pred": 25,
+     "tp": 20,
+     "precision": 0.8,
+     "recall": 0.9090909090909091,
+     "f1": 0.851063829787234
+    },
+    "account": {
+     "n_gold": 17,
+     "n_pred": 19,
+     "tp": 17,
+     "precision": 0.8947368421052632,
+     "recall": 1.0,
+     "f1": 0.9444444444444444
+    },
+    "purchase": {
+     "n_gold": 5,
+     "n_pred": 5,
+     "tp": 5,
+     "precision": 1.0,
+     "recall": 1.0,
+     "f1": 1.0
+    },
+    "support": {
+     "n_gold": 16,
+     "n_pred": 20,
+     "tp": 15,
+     "precision": 0.75,
+     "recall": 0.9375,
+     "f1": 0.8333333333333334
+    },
+    "matchmaking": {
+     "n_gold": 9,
+     "n_pred": 10,
+     "tp": 6,
+     "precision": 0.6,
+     "recall": 0.6666666666666666,
+     "f1": 0.631578947368421
+    },
+    "content": {
+     "n_gold": 23,
+     "n_pred": 29,
+     "tp": 19,
+     "precision": 0.6551724137931034,
+     "recall": 0.8260869565217391,
+     "f1": 0.7307692307692307
+    },
+    "onboarding_ui": {
+     "n_gold": 5,
+     "n_pred": 8,
+     "tp": 3,
+     "precision": 0.375,
+     "recall": 0.6,
+     "f1": 0.46153846153846156
+    },
+    "translation": {
+     "n_gold": 4,
+     "n_pred": 3,
+     "tp": 3,
+     "precision": 1.0,
+     "recall": 0.75,
+     "f1": 0.8571428571428571
+    },
+    "cheating_env": {
+     "n_gold": 12,
+     "n_pred": 13,
+     "tp": 10,
+     "precision": 0.7692307692307693,
+     "recall": 0.8333333333333334,
+     "f1": 0.8
+    }
+   }
+  },
+  "hybrid_per_label": {
+   "n": 240,
+   "macro_f1": 0.5894555897910239,
+   "macro_ci": [
+    0.48776195153773005,
+    0.6542349135977739
+   ],
+   "micro_f1": 0.6627218934911243,
+   "micro_ci": [
+    0.6013482424141933,
+    0.7178106976231584
+   ],
+   "exact": 0.6416666666666667,
+   "false_alarm_on_clean": 0.053763440860215055,
+   "labels": {
+    "pay_balance": {
+     "n_gold": 69,
+     "n_pred": 54,
+     "tp": 42,
+     "precision": 0.7777777777777778,
+     "recall": 0.6086956521739131,
+     "f1": 0.6829268292682927
+    },
+    "stability": {
+     "n_gold": 22,
+     "n_pred": 25,
+     "tp": 20,
+     "precision": 0.8,
+     "recall": 0.9090909090909091,
+     "f1": 0.851063829787234
+    },
+    "account": {
+     "n_gold": 17,
+     "n_pred": 19,
+     "tp": 16,
+     "precision": 0.8421052631578947,
+     "recall": 0.9411764705882353,
+     "f1": 0.8888888888888888
+    },
+    "purchase": {
+     "n_gold": 5,
+     "n_pred": 6,
+     "tp": 3,
+     "precision": 0.5,
+     "recall": 0.6,
+     "f1": 0.5454545454545454
+    },
+    "support": {
+     "n_gold": 16,
+     "n_pred": 16,
+     "tp": 11,
+     "precision": 0.6875,
+     "recall": 0.6875,
+     "f1": 0.6875
+    },
+    "matchmaking": {
+     "n_gold": 9,
+     "n_pred": 6,
+     "tp": 0,
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0
+    },
+    "content": {
+     "n_gold": 23,
+     "n_pred": 17,
+     "tp": 10,
+     "precision": 0.5882352941176471,
+     "recall": 0.43478260869565216,
+     "f1": 0.5
+    },
+    "onboarding_ui": {
+     "n_gold": 5,
+     "n_pred": 3,
+     "tp": 1,
+     "precision": 0.3333333333333333,
+     "recall": 0.2,
+     "f1": 0.25
+    },
+    "translation": {
+     "n_gold": 4,
+     "n_pred": 3,
+     "tp": 3,
+     "precision": 1.0,
+     "recall": 0.75,
+     "f1": 0.8571428571428571
+    },
+    "cheating_env": {
+     "n_gold": 12,
+     "n_pred": 7,
+     "tp": 6,
+     "precision": 0.8571428571428571,
+     "recall": 0.5,
+     "f1": 0.631578947368421
+    }
+   }
+  }
+ },
+ "health": {
+  "qwen3.5-4b__v3": {
+   "n": 240,
+   "quotes": 312,
+   "exact": 278,
+   "loose": 29,
+   "made_up": 5,
+   "why": {
+    "spliced": 0,
+    "script": 0,
+    "reworded": 3,
+    "absent": 2
+   },
+   "made_up_rate": 0.016025641025641024,
+   "made_up_ci": [
+    0.00686412019485058,
+    0.03695995195299905
+   ],
+   "reviews_with_made_up": 5,
+   "asked_again": 5,
+   "labels_lost_after_check": 3,
+   "bad_format": 0,
+   "calls": 245,
+   "timeouts": 0,
+   "errors": 0,
+   "no_result": 0,
+   "seconds_median": 4.8,
+   "seconds_p95": 10.621999999999995
+  }
+ },
+ "other_ways_afterwards": {
+  "fallback": 0.7024147671443491,
+  "union": 0.7218542072138018,
+  "both": 0.6394213486318748,
+  "per_label": 0.5894555897910239
+ },
+ "rules_v1_afterwards": 0.5691517272680087,
+ "vs_rules": {
+  "model": {
+   "diff": 0.2197366486689133,
+   "ci": [
+    0.1411408947855248,
+    0.30720996318844324
+   ]
+  },
+  "hybrid": {
+   "diff": 0.011193339500462529,
+   "ci": [
+    -0.004179206473355332,
+    0.027569714741184095
+   ]
+  }
+ },
+ "recommended": "model"
+}

@@ -3,6 +3,7 @@
     python experiments/run_llm.py --split dev --model qwen3.5:4b --prompt v2 [--limit 60] [--minutes 9]
 
 带依据原文的结果写进 local/llm/（不进仓库），去掉原文的写进 data/llm/（进仓库，能重算全部准确率）。
+--split all 表示给取到的全部评论打标签（周报用），调试段、检验段、新游戏段已经跑过的直接拿来用，不再重跑。
 开始前看一眼显卡有没有别的模型在跑，有就不抢。
 """
 import argparse
@@ -15,6 +16,9 @@ from common import DATA, LOCAL, SKILL, raw_reviews, store
 
 from gfw import evidence, llm
 from gfw.text import full_text
+
+
+ORDER = ("hongtu_tw", "rok_us", "rok_tw", "sgz_tw", "sgz_hk", "zhanqi_hk", "wos_us", "wos_tw")      # 跑全部评论时的先后
 
 
 def someone_else_is_using(model: str) -> list[str]:
@@ -49,12 +53,17 @@ def main():
     busy = [] if a.publish_only else someone_else_is_using(a.model)
     if busy:
         raise SystemExit(f"显卡上有别的模型在跑：{busy}，稍后再来")
-    with open(DATA / "sample.csv", encoding="utf-8") as f:
-        keys = [d["key"] for d in csv.DictReader(f) if d["split"] == a.split]
-    keys = keys[:a.limit] if a.limit else keys
     reviews, labels = raw_reviews(), llm.load_labels(SKILL / "config")
+    with open(DATA / "sample.csv", encoding="utf-8") as f:
+        sample = list(csv.DictReader(f))
+    keys = sorted(reviews, key=lambda k: (ORDER.index(reviews[k]["game"]), k)) if a.split == "all" else [d["key"] for d in sample if d["split"] == a.split]
+    keys = keys[:a.limit] if a.limit else keys
     prompt = llm.load_prompt(SKILL / "prompts" / f"{a.prompt}.md")
     path = LOCAL / "llm" / a.split / f"{name_of(a.model, a.prompt)}.jsonl"
+    if a.split == "all" and not path.exists():
+        for part in ("dev", "test", "newgame"):
+            for r in store.read_jsonl(LOCAL / "llm" / part / path.name):
+                store.append_jsonl(path, r)
     done = {r["key"] for r in store.read_jsonl(path)}
     end, n = time.time() + a.minutes * 60, 0
     for k in keys:

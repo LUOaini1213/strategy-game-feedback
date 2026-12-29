@@ -58,9 +58,14 @@ def three(d: dict, split: str) -> list[tuple[str, str, dict]]:
             ("hybrid", "规则加小模型", m[f"hybrid_{c['hybrid']}"])]
 
 
+def used(d: dict) -> tuple[str, str, dict]:
+    """周报实际用的做法：检验段上按事先定的门槛推荐的那一种。"""
+    return next(x for x in three(d, "test") if x[0] == d["test"]["recommended"])
+
+
 def weak(d: dict) -> list[str]:
-    """选定做法在检验段上查全或查准低于 0.6 的类，和标准答案太少、说不准的类。"""
-    s = three(d, "test")[0][2]["labels"]
+    """周报用的做法在检验段上查全或查准低于 0.6 的类，和标准答案太少、说不准的类。"""
+    s = used(d)[2]["labels"]
     return [x for x in LABELS if s[x]["n_gold"] < MIN_GOLD or (s[x]["recall"] or 0) < 0.6 or (s[x]["precision"] or 0) < 0.6]
 
 

@@ -1,12 +1,12 @@
-# 分类用哪种做法：rules（关键词）、model（小模型）、hybrid（两者合用）
-method: rules
-keywords: keywords_v1.yaml
+# 分类用哪种做法：model（小模型，准，每条评论约 5 秒）、rules（关键词，不用显卡，几秒钟出结果，但漏得多）、hybrid（两者合用）
+method: model
+keywords: keywords_v2.yaml
 model: qwen3.5:4b
-prompt: v2
+prompt: v3
 merge: fallback
 per_label: {}
 # 核对下来查全率或查准率低于 0.6 的类，报告里会标上「要人看过再用」
-weak_labels: []
+weak_labels: [purchase, matchmaking, onboarding_ui, translation]
 alert: {weeks_before: 8, p_max: 0.01, min_hits: 3, min_ratio: 2.0, min_now: 10, min_before: 30, volume_min_now: 10, volume_ratio: 3.0}
 caveats:
   - 只代表会去商店写评论的玩家，这些人通常特别不满或特别满意，不等于全部玩家。

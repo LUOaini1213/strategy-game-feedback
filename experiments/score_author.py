@@ -10,7 +10,7 @@ import sys
 
 import numpy as np
 from common import DATA, RESULTS, load_json, save_json
-from evaluate import LABELS, gold, matrix
+from evaluate import LABELS, diff, gold, matrix, model, rules, score
 
 from gfw import stats
 
@@ -32,12 +32,24 @@ def agreement(author: dict[str, list], g: dict[str, set]) -> dict:
             "different": [k for k, s in zip(keys, np.asarray(same)) if not s]}
 
 
+def methods_against_author(author: dict[str, list]) -> dict:
+    """拿作者的答案当标准，再算一次两种做法的准确率。标准答案是 AI 助手标的，可能偏向小模型，这一步能看出来。"""
+    pick = load_json(DATA / "choices.json")
+    keys = sorted(k for k, v in author.items() if v)
+    a = {k: set(author[k]) - {"none"} for k in keys}
+    r, m, g = rules(pick["rules"]), model("test", pick["model"]), gold("test")
+    return {"rules_vs_author": score(keys, a, r)["macro_f1"], "model_vs_author": score(keys, a, m)["macro_f1"],
+            "rules_vs_gold_same_60": score(keys, g, r)["macro_f1"], "model_vs_gold_same_60": score(keys, g, m)["macro_f1"],
+            "model_minus_rules_vs_author": diff(keys, a, r, m)}
+
+
 def main():
     author = json.loads(open(sys.argv[1], encoding="utf-8").read())
     want = load_json(DATA / "author_sample.json")
     author = {k: v for k, v in author.items() if k in want}
     r = agreement(author, gold("test"))
     r["asked"] = len(want)
+    r["methods"] = methods_against_author(author)
     save_json(RESULTS / "author.json", r)
     with open(DATA / "author_labels.csv", "w", encoding="utf-8", newline="") as f:
         w = csv.writer(f, lineterminator="\n")
@@ -48,6 +60,9 @@ def main():
     for x, d in r["labels"].items():
         print(f"  {x:14s} 作者 {d['author']:3d}，标准答案 {d['gold']:3d}，一致 {d['agree']:.0%}，"
               f"kappa {'算不了' if d['kappa'] is None else format(d['kappa'], '.2f')}")
+    m = r["methods"]
+    print(f"拿作者的答案当标准：关键词 {m['rules_vs_author']:.2f}，小模型 {m['model_vs_author']:.2f}；"
+          f"拿原来的标准答案（同样这些评论）：关键词 {m['rules_vs_gold_same_60']:.2f}，小模型 {m['model_vs_gold_same_60']:.2f}")
     print("不一样的：", " ".join(k[:6] for k in r["different"]))
 
 

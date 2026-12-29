@@ -89,3 +89,12 @@ def test_hand_written_counts_in_the_samples():
     assert {(r["game"], r["week"], r["label"]) for r in review["alerts"]} == {
         (g, a["week"], a["label"]) for g, v in found.items() for a in v["real_alerts"]}
     assert {(r["game"], r["week"]) for r in review["volume"]} == {(g, a["week"]) for g, v in found.items() for a in v["volume"]["alerts"]}
+
+
+def test_skill_ships_with_the_method_the_evaluation_recommends():
+    import facts
+    import yaml
+    d, cfg = facts.load(), yaml.safe_load((SKILL / "config" / "settings.yaml").read_text(encoding="utf-8"))
+    assert cfg["method"] == d["test"]["recommended"] and set(cfg["weak_labels"]) == set(facts.weak(d))
+    assert cfg["model"] == facts.MODEL_NAME[d["pick"]["model"].split("__")[0]] and cfg["prompt"] == d["pick"]["model"].split("__")[1]
+    assert cfg["keywords"] == f"keywords_{d['pick']['rules']}.yaml" and cfg["alert"] == facts.CFG

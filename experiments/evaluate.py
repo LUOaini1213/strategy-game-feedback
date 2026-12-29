@@ -12,7 +12,7 @@ from gfw import classify, llm, stats
 
 LABELS = list(llm.load_labels(SKILL / "config"))
 CHOICE = DATA / "choices.json"
-MIN_GOLD = 10
+GAP = 0.05          # 看结果之前定的：更复杂的做法要高出这么多，而且区间不包含 0，才推荐它
 
 
 def read_csv(path) -> list[dict]:
@@ -76,6 +76,12 @@ def pick_per_label(keys, g, r, m) -> dict[str, str]:
     return {x: "rules" if f(R, j) >= f(M, j) else "model" for j, x in enumerate(LABELS)}
 
 
+def recommend(vs_rules: dict) -> str:
+    """默认推荐关键词规则。小模型、规则加小模型达到门槛才换；两个都达到，选高出更多的。"""
+    ok = {k: v["diff"] for k, v in vs_rules.items() if v["diff"] > GAP and v["ci"][0] > 0}
+    return max(ok, key=ok.get) if ok else "rules"
+
+
 def model_health(split: str, name: str) -> dict:
     """编造、格式错误、超时、重问的次数和比例。"""
     rows = store.read_jsonl(DATA / "llm" / split / f"{name}.jsonl")
@@ -126,8 +132,11 @@ def main():
                 if split != "dev":          # 事后看一眼别的组合会怎样，只作参考，没有拿来改选择
                     out["other_ways_afterwards"] = {w: score(keys, g, combine(w, r, m, keys, choice["per_label"]))["macro_f1"]
                                                     for w in ("fallback", "union", "both", "per_label")}
+                    out["rules_v1_afterwards"] = score(keys, g, rules("v1"))["macro_f1"]
                 h = combine(choice["hybrid"], r, m, keys, choice["per_label"])
                 out["vs_rules"] = {"model": diff(keys, g, r, m), "hybrid": diff(keys, g, r, h)}
+                if split == "test":
+                    out["recommended"] = recommend(out["vs_rules"])
         save_json(RESULTS / f"eval_{split}.json", out)
         print(split, {k: round(v["macro_f1"], 3) for k, v in out["methods"].items() if "unchecked" not in k})
 

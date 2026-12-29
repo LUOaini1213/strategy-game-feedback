@@ -17,9 +17,6 @@ HERE = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(HERE))
 from gfw import classify, fetch, llm, report, rules, store, weekly  # noqa: E402
 
-METHOD_NAME = {"rules": "关键词规则分类", "model": "本机小模型分类，每个标签都核对过原文依据", "hybrid": "关键词规则加本机小模型分类"}
-
-
 def pick_examples(reviews: list[dict], tags: dict, summary: dict, per_label: int = 2, top: int = 3) -> list[dict]:
     """报警的类优先，再按条数取前几类；每类挑最短的几条完整评论，读起来快。"""
     order = sorted(summary["items"], key=lambda it: (not it["alert"], -it["k"]))
@@ -75,7 +72,7 @@ def main():
     note = "下面是评论原文，只供内部查看。" if not a.no_quotes else ""
     ex = "这份报告不附评论原文。" if a.no_quotes else report.examples(pick_examples(this, tags, s), names, note)
     text = report.render((HERE / "templates" / "weekly_report.md").read_text(encoding="utf-8"), s,
-                         game=games[a.game]["name"], labels=labels, cfg=cfg["alert"], method=METHOD_NAME[cfg["method"]],
+                         game=games[a.game]["name"], labels=labels, cfg=cfg["alert"], method=report.METHOD_NAME[cfg["method"]],
                          weak=cfg.get("weak_labels", []), examples_md=ex, caveats=note_gap + cfg["caveats"])
     out = Path(a.out or data / "reports")
     out.mkdir(parents=True, exist_ok=True)

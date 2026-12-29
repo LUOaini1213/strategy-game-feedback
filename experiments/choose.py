@@ -36,8 +36,7 @@ def main():
     per = pick_per_label(keys, g, R, M)
     ways = {w: score(keys, g, combine(w, R, M, keys, per))["macro_f1"] for w in WAYS}
     w = best(ways)
-    save_json(DATA / "choices.json", {"chosen_on": "调试段", "rules": r, "model": f"{m}__{p}", "hybrid": w, "per_label": per,
-                                      "weekly_labels_from": "rules"})
+    save_json(DATA / "choices.json", {"chosen_on": "调试段", "rules": r, "model": f"{m}__{p}", "hybrid": w, "per_label": per})
     save_json(RESULTS / "choice_dev.json", {"screen_n": SCREEN, "screen": {k: {x: v[x] for x in ("macro_f1", "micro_f1", "false_alarm_on_clean")}
                                                                           for k, v in screen.items()},
                                             "prompts": prompts, "prompt_steps": steps, "first_to_chosen": first_to_chosen, "rules": rule, "ways": ways, "labels": LABELS,

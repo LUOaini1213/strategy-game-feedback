@@ -142,7 +142,7 @@ def main():
         rows = list(csv.DictReader(f))
     games = sorted({r["game"] for r in rows})
     cfg, rng = alerts.DEFAULT, np.random.default_rng(SEED)
-    out = {"config": cfg, "reps": REPS, "labels_from": load_json(DATA / "choices.json").get("weekly_labels_from"),
+    out = {"config": cfg, "reps": REPS, "labels_from": load_json(DATA / "pull_summary.json")["labels_from"],
            "games": {}}
     for g in games:
         sub = [r for r in rows if r["game"] == g]

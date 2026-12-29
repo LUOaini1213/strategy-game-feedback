@@ -57,6 +57,13 @@ def test_difference_is_second_minus_first():
     assert d["diff"] == pytest.approx(1.0) and d["ci"][1] == pytest.approx(1.0)
 
 
+def test_more_complex_method_is_recommended_only_past_the_bar():
+    d = lambda x, lo: {"diff": x, "ci": [lo, 1.0]}                                      # noqa: E731
+    assert evaluate.recommend({"model": d(0.20, 0.1), "hybrid": d(0.06, 0.01)}) == "model"
+    assert evaluate.recommend({"model": d(0.04, 0.01), "hybrid": d(0.30, -0.01)}) == "rules"
+    assert evaluate.recommend({"model": d(-0.1, -0.2), "hybrid": d(0.06, 0.01)}) == "hybrid"
+
+
 def test_per_label_choice_takes_the_better_side():
     r = {"1": {"stability"}, "2": set(), "3": set(), "4": set()}
     m = {"1": set(), "2": {"support"}, "3": set(), "4": set()}

@@ -68,6 +68,7 @@ BUGS = [
     ("experiments/evaluate.py", "clean = ~G.any(1)", "clean = G.any(1)", "没问题的评论取反了"),
     ("experiments/evaluate.py", "stats.macro_f1(G[i], B[i]) - stats.macro_f1(G[i], A[i])", "stats.macro_f1(G[i], A[i]) - stats.macro_f1(G[i], B[i])", "比较时减反了"),
     ("experiments/evaluate.py", 'return {x: "rules" if f(R, j) >= f(M, j) else "model"', 'return {x: "model" if f(R, j) >= f(M, j) else "rules"', "每类挑了更差的一边"),
+    ("experiments/evaluate.py", 'if v["diff"] > GAP and v["ci"][0] > 0', 'if v["diff"] > GAP', "区间包含 0 也推荐更复杂的"),
     ("experiments/choose.py", "if v >= top - slack", "if v >= top", "差一点点也换成更复杂的"),
     ("experiments/run_llm.py", '"check": q["check"], "chars": len(q["quote"])}', '"check": q["check"], "chars": len(q["quote"]), "quote": q["quote"]}', "依据原文写进了仓库"),
     ("experiments/score_author.py", 'if v and k in g', 'if k in g', "作者没标的也算进去"),
