@@ -60,6 +60,9 @@ BUGS = [
     (G + "report.py", 'if "{{" in out:', "if False:", "模板漏填也不报错"),
     (G + "fetch.py", "if p in pages or not older:", "if p in pages:", "历史更早的页也算缺口"),
     (G + "fetch.py", 'VARIANTS[(r + start) % len(VARIANTS)]', "VARIANTS[r % len(VARIANTS)]", "下次运行不换网址写法"),
+    (G + "fetch.py", "> had:", "> '9999':", "更新时没接上的一段没有记下来"),
+    (G + "fetch.py", '"_holes": {g: known_gaps(state, g) for g in names}', '"_holes": {}', "每周更新后忘了以前的缺口"),
+    ("skill/weekly-game-feedback/scripts/fetch_reviews.py", 'return "enough" if joined else None', "return None", "接上了还一直往前取"),
     (G + "evidence.py", 'if len(parts) > 1 and all(', 'if len(parts) > 1 and any(', "拼接里有一段是编的也算拼接"),
     # 实验脚本
     ("experiments/make_sample.py", 'r["date"] < cut', 'r["date"] <= cut', "切分当天的评论放错段"),

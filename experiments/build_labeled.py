@@ -36,7 +36,7 @@ def main():
         last = pages.get("_last", {}).get(g, fetch.MAX_PAGES)
         d["labeled"] = g not in unfinished
         d["pages_missing"] = [p for p in range(1, last + 1) if p not in pages.get(g, [])]
-        d["gaps"] = fetch.gaps({int(k): tuple(v) for k, v in pages["_dates"][g].items()}, last)
+        d["gaps"] = fetch.known_gaps(pages, g)
         d["raw_sha256"] = hashlib.sha256((RAW / f"{g}.jsonl").read_bytes()).hexdigest()
     save_json(DATA / "pull_summary.json", {"labels_from": how, "source": "苹果应用商店公开评论订阅源", "runs": len(log), "first_run": log[0]["started"],
                                            "last_run": log[-1]["started"], "requests": sum(x["requests"] for x in log),

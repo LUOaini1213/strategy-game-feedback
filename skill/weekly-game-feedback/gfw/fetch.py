@@ -112,6 +112,26 @@ def gaps(pages: dict[int, tuple[str, str]], last: int) -> list[tuple[str, str]]:
     return out
 
 
+def known_gaps(state: dict, game: str) -> list[tuple[str, str]]:
+    """一个游戏所有已知没取到的日期。state 就是 pages_done.json。
+
+    包括：以前留下的缺口；这次抓取里夹在中间没取到的页；这次取到的和以前已有的评论之间没有接上的一段。
+    """
+    pages = {int(k): tuple(v) for k, v in state.get("_dates", {}).get(game, {}).items()}
+    out = [tuple(x) for x in state.get("_holes", {}).get(game, [])]
+    out += gaps(pages, state.get("_last", {}).get(game, MAX_PAGES))
+    had = state.get("_had_until", {}).get(game)
+    if had and pages and min(d[0] for d in pages.values()) > had:
+        out.append((had, min(d[0] for d in pages.values())))
+    return out
+
+
+def fresh_state(state: dict, newest: dict[str, str]) -> dict:
+    """每周更新从第 1 页重新取。以前的缺口要记住，还要记住以前取到了哪一天，用来判断有没有接上。"""
+    names = set(state.get("_dates", {})) | set(state.get("_holes", {}))
+    return {"_holes": {g: known_gaps(state, g) for g in names}, "_had_until": newest}
+
+
 def sweep(todo: list[tuple[str, int]], games: dict, *, rounds: int = 5, pause: float = 4.0,
           get=http_page, sleep=time.sleep, on_page=None, clock=time.time, deadline: float | None = None,
           start: int = 0) -> dict:
@@ -146,8 +166,8 @@ def sweep(todo: list[tuple[str, int]], games: dict, *, rounds: int = 5, pause: f
             log.append({"game": game, "page": page, "round": r + 1, "variant": variant, "n": len(rows), "error": err})
             if rows and item in left:
                 left.remove(item)
-                if on_page:
-                    on_page(game, page, rows)
+                if on_page and on_page(game, page, rows) == "enough":       # 接上了以前的评论，更早的页不用取
+                    left = [(g, p) for g, p in left if g != game or p < page]
             sleep(pause)
         if not left:
             break

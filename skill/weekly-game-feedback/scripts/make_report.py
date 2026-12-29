@@ -33,11 +33,7 @@ def pick_examples(reviews: list[dict], tags: dict, summary: dict, per_label: int
 def load_gaps(data: Path, game: str) -> list[tuple[str, str]]:
     """没有取到评论的日期范围。没有抓取记录就当作取全了。"""
     path = data / "pages_done.json"
-    if not path.exists():
-        return []
-    state = json.loads(path.read_text(encoding="utf-8"))
-    pages = {int(k): tuple(v) for k, v in state.get("_dates", {}).get(game, {}).items()}
-    return fetch.gaps(pages, state.get("_last", {}).get(game, fetch.MAX_PAGES))
+    return fetch.known_gaps(json.loads(path.read_text(encoding="utf-8")), game) if path.exists() else []
 
 
 def main():
