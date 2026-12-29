@@ -152,7 +152,7 @@ D.alarm.tiles.forEach(t=>{const d=el('div',{class:'tile'});d.append(el('div',{cl
  xs.forEach((x,i)=>{const g=sv('g',{class:'hit'});const w=(R-L)/(xs.length-1);g.append(sv('rect',{x:X(i)-w/2,y:T,width:w,height:B-T,fill:'transparent'}));tips(g,`每周 ${x} 条\n`+S.lines.map(l=>`${l.name}：${pct(l.v[i])}`).join('\n'));s.append(g)});$('#vol').append(s);
  table($('#vtable'),[['每周条数',1],...S.lines.map(l=>[l.name,1])],xs.map((x,i)=>[x,...S.lines.map(l=>pct(l.v[i]))]))})();
 for(const [id,k] of [['#lead','lead'],['#cmpText','compare'],['#healthText','health'],['#promptText','prompt'],['#alarmText','alarm'],['#newText','new'],['#limitText','limit']])paras($(id),D.text[k]);
-$('#foot').textContent=D.text.foot;
+$('#foot').textContent=D.text.foot[0];
 let was=narrow();addEventListener('resize',()=>{if(narrow()!==was){was=narrow();week();dots()}});
 </script>
 </body></html>

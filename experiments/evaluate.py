@@ -123,6 +123,9 @@ def main():
                 ways = ("fallback", "union", "both", "per_label") if split == "dev" else (choice["hybrid"],)
                 for w in ways:
                     out["methods"][f"hybrid_{w}"] = score(keys, g, combine(w, r, m, keys, choice["per_label"]))
+                if split != "dev":          # 事后看一眼别的组合会怎样，只作参考，没有拿来改选择
+                    out["other_ways_afterwards"] = {w: score(keys, g, combine(w, r, m, keys, choice["per_label"]))["macro_f1"]
+                                                    for w in ("fallback", "union", "both", "per_label")}
                 h = combine(choice["hybrid"], r, m, keys, choice["per_label"])
                 out["vs_rules"] = {"model": diff(keys, g, r, m), "hybrid": diff(keys, g, r, h)}
         save_json(RESULTS / f"eval_{split}.json", out)

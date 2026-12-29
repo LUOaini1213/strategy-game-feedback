@@ -54,6 +54,21 @@ BUGS = [
     (G + "weekly.py", 'for x in set(r["labels"]):', 'for x in r["labels"]:', "同一条重复计数"),
     (G + "weekly.py", "s <= 2 for s in stars", "s < 2 for s in stars", "低分只算一星"),
     (G + "report.py", 'if "{{" in out:', "if False:", "模板漏填也不报错"),
+    (G + "fetch.py", "if p in pages or not older:", "if p in pages:", "历史更早的页也算缺口"),
+    (G + "fetch.py", 'VARIANTS[(r + start) % len(VARIANTS)]', "VARIANTS[r % len(VARIANTS)]", "下次运行不换网址写法"),
+    (G + "evidence.py", 'if len(parts) > 1 and all(', 'if len(parts) > 1 and any(', "拼接里有一段是编的也算拼接"),
+    # 实验脚本
+    ("experiments/make_sample.py", 'r["date"] < cut', 'r["date"] <= cut', "切分当天的评论放错段"),
+    ("experiments/compile_gold.py", "if missing:", "if False:", "两遍不同又没有裁定也放过"),
+    ("experiments/compile_gold.py", "return {k: decided.get(k, one[k]) for k in one}", "return dict(one)", "裁定没有生效"),
+    ("experiments/evaluate.py", "clean = ~G.any(1)", "clean = G.any(1)", "没问题的评论取反了"),
+    ("experiments/evaluate.py", "stats.macro_f1(G[i], B[i]) - stats.macro_f1(G[i], A[i])", "stats.macro_f1(G[i], A[i]) - stats.macro_f1(G[i], B[i])", "比较时减反了"),
+    ("experiments/evaluate.py", 'return {x: "rules" if f(R, j) >= f(M, j) else "model"', 'return {x: "model" if f(R, j) >= f(M, j) else "rules"', "每类挑了更差的一边"),
+    ("experiments/choose.py", "if v >= top - slack", "if v >= top", "差一点点也换成更复杂的"),
+    ("experiments/run_llm.py", '"check": q["check"], "chars": len(q["quote"])}', '"check": q["check"], "chars": len(q["quote"]), "quote": q["quote"]}', "依据原文写进了仓库"),
+    ("experiments/score_author.py", 'if v and k in g', 'if k in g', "作者没标的也算进去"),
+    ("experiments/alert_study.py", "lo = max(0, w - cfg[\"weeks_before\"])\n    n0, K0", "lo = max(0, w - cfg[\"weeks_before\"] - 3)\n    n0, K0", "报警研究里多看了三周"),
+    ("experiments/alert_study.py", "extra = (target - base[j]) / (1 - base[j])", "extra = 0", "人为加的问题没有加上"),
     (G + "report.py", "math.isinf(ratio)", "False", "之前没出现过的类写成无穷倍"),
 ]
 

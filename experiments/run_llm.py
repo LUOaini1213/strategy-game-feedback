@@ -44,8 +44,9 @@ def main():
     ap.add_argument("--prompt", required=True)
     ap.add_argument("--limit", type=int, default=0)
     ap.add_argument("--minutes", type=float, default=9.0)
+    ap.add_argument("--publish-only", action="store_true", help="不问模型，只把本机已有的结果重新整理一遍写进 data/llm")
     a = ap.parse_args()
-    busy = someone_else_is_using(a.model)
+    busy = [] if a.publish_only else someone_else_is_using(a.model)
     if busy:
         raise SystemExit(f"显卡上有别的模型在跑：{busy}，稍后再来")
     with open(DATA / "sample.csv", encoding="utf-8") as f:
@@ -59,7 +60,7 @@ def main():
     for k in keys:
         if k in done:
             continue
-        if time.time() > end:
+        if a.publish_only or time.time() > end:
             break
         store.append_jsonl(path, llm.classify(reviews[k], a.model, prompt, labels))
         n += 1

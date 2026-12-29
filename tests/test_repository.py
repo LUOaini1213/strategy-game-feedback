@@ -1,0 +1,77 @@
+"""仓库里的数据和文字守不守规矩：没有原文、没有昵称、切分没有串、说明里的数是最新的。"""
+import csv
+import json
+import re
+
+import pytest
+from conftest import ROOT, SKILL
+
+DATA = ROOT / "data"
+
+
+def rows(name):
+    with open(DATA / name, encoding="utf-8") as f:
+        return list(csv.DictReader(f))
+
+
+def test_tables_only_have_the_allowed_columns():
+    allowed = {"sample.csv": ["key", "game", "split", "date"], "gold.csv": ["key", "game", "split", "labels"],
+               "labeled.csv": ["key", "game", "date", "stars", "version", "chars", "labels"],
+               "rules_v1.csv": ["key", "labels"], "rules_v2.csv": ["key", "labels"],
+               "labeling/decisions.csv": ["key", "split", "final", "reason", "note"]}
+    for name, cols in allowed.items():
+        assert list(rows(name)[0]) == cols, name
+    for r in rows("labeled.csv"):
+        assert re.fullmatch(r"[0-9a-f]{16}", r["key"]) and re.fullmatch(r"\d{4}-\d\d-\d\d", r["date"]) and r["stars"] in "12345"
+
+
+def test_model_outputs_carry_no_quotes():
+    files = list((DATA / "llm").rglob("*.jsonl"))
+    assert files
+    for f in files:
+        for line in f.read_text(encoding="utf-8").splitlines():
+            for q in json.loads(line)["quotes"]:
+                assert set(q) <= {"turn", "label", "check", "chars", "why"}
+
+
+def test_every_test_review_is_later_than_every_development_review_of_the_same_game():
+    s = rows("sample.csv")
+    for g in {r["game"] for r in s if r["split"] == "dev"}:
+        dev = [r["date"] for r in s if r["game"] == g and r["split"] == "dev"]
+        test = [r["date"] for r in s if r["game"] == g and r["split"] == "test"]
+        assert max(dev) < min(test)
+    assert len({r["key"] for r in s}) == len(s)
+    assert not {r["game"] for r in s if r["split"] == "newgame"} & {r["game"] for r in s if r["split"] != "newgame"}
+
+
+def test_gold_covers_the_sample():
+    a, b = rows("gold.csv"), rows("sample.csv")
+    assert {(r["key"], r["split"], r["game"]) for r in a} == {(r["key"], r["split"], r["game"]) for r in b} and len(a) == len(b)
+
+
+def test_prompt_examples_and_keywords_name_only_known_labels(labels):
+    import yaml
+    for f in (SKILL / "config").glob("keywords_v*.yaml"):
+        assert set(yaml.safe_load(f.read_text(encoding="utf-8"))["labels"]) == set(labels)
+    for f in (SKILL / "prompts").glob("v*.md"):
+        used = set(re.findall(r'"label":"([a-z_]+)"', f.read_text(encoding="utf-8")))
+        assert used <= set(labels)
+
+
+def test_prompt_examples_quote_themselves_word_for_word():
+    """提示词里的例子也要守规矩：依据必须是例子评论里的原话。"""
+    from gfw import evidence
+    n = 0
+    for f in (SKILL / "prompts").glob("v*.md"):
+        for review, answer in re.findall(r"评论：(.+)\n回答：(\{.*\})", f.read_text(encoding="utf-8")):
+            for x in json.loads(answer)["problems"]:
+                assert evidence.check(x["quote"], review) == "exact"
+                n += 1
+    assert n >= 16
+
+
+@pytest.mark.skipif(not (ROOT / "README.md").exists(), reason="说明还没生成")
+def test_documents_match_the_results():
+    import build_docs
+    for name, text in build_docs.build().items():
+        assert (ROOT / name).read_text(encoding="utf-8") == text, f"{name} 不是最新的，运行 build_docs.py"
