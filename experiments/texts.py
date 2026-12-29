@@ -158,9 +158,9 @@ def values(d: dict, rows: list[dict]) -> dict:
         "n_true_all": sum(r["same_event"] for k in ("alerts", "volume") for r in d["real"][k]),
         "volume_table": volume_table(d), "v20": pct(F.volume(d, 20, 0.1)), "v40": pct(F.volume(d, 40, 0.1)), "v80": pct(F.volume(d, 80, 0.1)),
         "usable": sum(a.get("usable_weeks", 0) for a in al.values()),
-        "usable_note": (lambda some: f"周报用小模型的标签，每条评论要几秒，所以先跑完了 {len(some)} 个「游戏加地区」共 {sum(d['pull']['games'][g]['n'] for g in some):,} 条，"
+        "usable_note": (lambda some: f"周报用小模型的标签，{len(some)} 个「游戏加地区」共 {sum(d['pull']['games'][g]['n'] for g in some):,} 条评论都跑过一遍，"
                         f"其中够条数、能按占比判断的一共 {sum(al[g].get('usable_weeks', 0) for g in some)} 周。"
-                        + ("" if len(some) == len(al) else "其余的只参加总条数的计算：" + "、".join(F.GAMES[g]["name"] for g in al if g not in some) + "。"))(
+                        + ("" if len(some) == len(al) else "其余的没有跑，只参加总条数的计算：" + "、".join(F.GAMES[g]["name"] for g in al if g not in some) + "。"))(
             [g for g in al if d["pull"]["games"][g]["labeled"]]), "sgz_week": f"{al['sgz_tw']['median_per_week']:.0f}",
         "new_rules": f2(Rn["macro_f1"]), "new_rules_ci": ci2(Rn["macro_ci"]), "new_model": f2(Mn["macro_f1"]), "new_model_ci": ci2(Mn["macro_ci"]),
         "new_rules_micro": f2(Rn["micro_f1"]), "new_model_micro": f2(Mn["micro_f1"]), "new_hybrid": f2(Hn["macro_f1"]),
