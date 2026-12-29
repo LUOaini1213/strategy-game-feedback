@@ -45,6 +45,26 @@ def test_boot_covers_the_mean_and_repeats():
     assert lo < x.mean() < hi and (lo, hi) == stats.boot(f, 100, 500)
 
 
+def test_the_interval_really_is_95_percent():
+    x = np.arange(1000)
+    lo, hi = stats.boot(lambda i: x[i].mean(), 1000)
+    assert (hi - lo) / 2 == pytest.approx(1.96 * x.std() / math.sqrt(1000), rel=0.06)       # 90% 区间会窄 16%
+
+
+def test_recall_and_precision_are_not_mixed_up():
+    r = stats.prf([1, 1, 1, 0], [1, 0, 0, 0])
+    assert r["recall"] == pytest.approx(1 / 3) and r["precision"] == 1
+
+
+def test_group_resampling_takes_whole_groups():
+    seen, groups = set(), ["a", "a", "a", "b", "b"]
+    stats.boot_groups(lambda i: seen.add(tuple(sorted(i))) or 0.0, groups, 200)
+    assert seen == {(0, 0, 1, 1, 2, 2), (3, 3, 4, 4), (0, 1, 2, 3, 4)}
+    x = np.repeat([0.0, 1.0] * 10, 10)                       # 一组里的 10 条全一样，等于只有 20 条
+    one, whole = stats.boot(lambda i: x[i].mean(), 200), stats.boot_groups(lambda i: x[i].mean(), np.repeat(np.arange(20), 10))
+    assert whole[1] - whole[0] > 2.5 * (one[1] - one[0])
+
+
 def test_alert_needs_all_three_conditions_and_enough_reviews():
     assert alerts.check(8, 20, 8, 160)["alert"]
     assert alerts.check(8, 9, 8, 160)["reason"] == "评论太少"

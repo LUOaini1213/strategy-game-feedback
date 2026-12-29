@@ -69,6 +69,34 @@ def test_stars_shown_only_when_the_prompt_says_so(review, labels):
     assert "星级：1 星" in llm.build_messages({**p, "stars": True}, labels, review)[1]["content"]
 
 
+def test_title_and_text_are_both_shown_to_the_model(review, labels):
+    told = llm.build_messages(llm.load_prompt(SKILL / "prompts" / "v3.md"), labels, review)[1]["content"]
+    assert review["title"] in told and review["text"] in told
+
+
+def test_what_is_sent_to_the_local_model(monkeypatch):
+    sent = []
+
+    class Reply:
+        def __enter__(self):
+            return self
+
+        def __exit__(self, *a):
+            return False
+
+        def read(self):
+            return json.dumps({"message": {"content": "{}"}, "eval_count": 3, "prompt_eval_count": 7}).encode()
+
+    monkeypatch.setattr(llm.urllib.request, "urlopen", lambda req, timeout: sent.append((req, timeout)) or Reply())
+    out = llm.ollama("qwen3.5:4b", [{"role": "user", "content": "x"}], {"type": "object"})
+    llm.ollama("gemma3:4b", [])
+    first, second = (json.loads(r.data) for r, _ in sent)
+    assert first["options"]["temperature"] == 0 and first["options"]["seed"] == 1 and first["options"]["num_ctx"] == 4096
+    assert first["think"] is False and first["format"] == {"type": "object"} and first["stream"] is False
+    assert "think" not in second and "format" not in second and sent[0][1] == 60 and sent[0][0].full_url.startswith("http://127.0.0.1:")
+    assert (out["in"], out["out"]) == (7, 3)
+
+
 def test_long_reviews_are_cut_and_quotes_must_be_in_the_part_shown(labels):
     long = {"key": "k", "stars": 1, "title": "", "text": "好" * llm.MAX_CHARS + "一直閃退"}
     r = run(Fake(ans(("stability", "一直閃退")), ans()), long, labels)

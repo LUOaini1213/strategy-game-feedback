@@ -18,6 +18,7 @@ def test_tables_only_have_the_allowed_columns():
     allowed = {"sample.csv": ["key", "game", "split", "date"], "gold.csv": ["key", "game", "split", "labels"],
                "labeled.csv": ["key", "game", "date", "stars", "version", "chars", "labels"],
                "rules_v1.csv": ["key", "labels"], "rules_v2.csv": ["key", "labels"],
+               "trained.csv": ["key", "labels"],
                "labeling/decisions.csv": ["key", "split", "final", "reason", "note"]}
     for name, cols in allowed.items():
         assert list(rows(name)[0]) == cols, name
@@ -92,6 +93,18 @@ def test_hand_written_counts_in_the_samples():
     assert {(r["game"], r["week"], r["label"]) for r in review["alerts"]} == {
         (g, a["week"], a["label"]) for g, v in found.items() for a in v["real_alerts"]}
     assert {(r["game"], r["week"]) for r in review["volume"]} == {(g, a["week"]) for g, v in found.items() for a in v["volume"]["alerts"]}
+
+
+def test_every_confirmed_alert_names_the_event_it_belongs_to():
+    review = json.loads((DATA / "alert_review.json").read_text(encoding="utf-8"))
+    every = review["alerts"] + review["volume"]
+    assert all(("event" in r) == r["same_event"] for r in every)
+
+
+def test_licence_and_readme_say_the_same_thing_about_review_text():
+    licence, readme = (" ".join((ROOT / n).read_text(encoding="utf-8").split()) for n in ("LICENSE", "README.md"))
+    assert "No review text is included in this repository" in licence and "No review text is stored in this repository" in readme
+    assert "excerpts" not in licence and "评论原文只在本机，不进仓库" in readme
 
 
 def test_skill_ships_with_the_method_the_evaluation_recommends():

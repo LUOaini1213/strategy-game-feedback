@@ -4,6 +4,8 @@ from __future__ import annotations
 import facts as F
 from facts import NAMES, ci2, f2, md, pct, signed
 
+from gfw import stats
+
 GAP = 0.05          # 事先定的：更复杂的做法要多出这么多，才值得换
 
 
@@ -45,9 +47,9 @@ def health_table(d: dict) -> str:
             m, p = key.split("__")
             w = h["why"]
             rows.append([name, F.MODEL_NAME[m], "第 " + p[1] + " 版", h["n"], h["quotes"], f"{h['made_up']}（{pct(h['made_up_rate'], 1)}）",
-                         w["spliced"], w["script"] + w["reworded"], w["from_prompt"], w["absent"], h["bad_format"], h["timeouts"], h["no_result"],
+                         w["too_short"], w["spliced"], w["script"] + w["reworded"], w["from_prompt"], w["absent"], h["bad_format"], h["timeouts"], h["no_result"],
                          f"{h['seconds_median']:.1f}"])
-    return md(["在哪一段", "模型", "提示词", "评论", "依据", "找不到原话", "其中：用省略号拼接", "其中：改了字", "其中：抄了提示词", "其中：别的",
+    return md(["在哪一段", "模型", "提示词", "评论", "依据", "没过关", "其中：只抄了一个字", "其中：用省略号拼接", "其中：改了字", "其中：抄了提示词", "其中：别的",
                "格式错误", "超时", "没有结果", "每条用时（秒，中位数）"], rows)
 
 
@@ -71,6 +73,17 @@ def jump_rows(d: dict) -> str:
     return md(["游戏", "那一周的周一", "这一周条数", "前 8 周平均", "读原文：说的是同一件事吗", "发生了什么"], rows)
 
 
+def control_table(d: dict) -> str:
+    """三种报警规则放在一起比：误报（两种打乱办法）、漏报、真实数据里报了几周。"""
+    al = [a for a in d["alerts"]["games"].values() if "reports_simulated" in a]
+    names = (("ours", "false_alarm_per_report", "本项目的规则"), ("two_sigma", "two_sigma_false_alarm_per_report", "平均值加两倍标准差"),
+             ("two_sigma_guarded", "two_sigma_guarded_false_alarm_per_report", "平均值加两倍标准差，再要求至少 3 条、至少 2 倍"))
+    found = {"ours": pct(F.volume(d, 20, 0.1)), "two_sigma": "没有算", "two_sigma_guarded": pct(F.volume(d, 20, 0.1, "volume_guarded"))}
+    return md(["规则", "误报：一条一条打乱", "误报：整天整天打乱", "每周 20 条、平时占 10% 的问题翻到 3 倍，报得出来", "真实数据里报警的周"],
+              [[n, pct(F.false_alarms(d, k)[0], 1), pct(F.false_alarms(d, f"by_day/{r}")[0], 1), found[r], sum(a["real_weeks_by_rule"][r] for a in al)]
+               for r, k, n in names])
+
+
 def volume_table(d: dict) -> str:
     vs = d["alerts"]["volume"]
     return md(["每周评论条数"] + [f"平时占 {pct(b)}" for b in (0.05, 0.1, 0.2)],
@@ -88,6 +101,7 @@ NEW_STORY = (
     "- 小模型：宏平均 {new_model}（95% 区间 {new_model_ci}），微平均 {new_model_micro}。检验段上是 {model_macro} 和 {model_micro}。{new_model_say}\n"
     "{new_ones}- 关键词规则：宏平均 {new_rules}（95% 区间 {new_rules_ci}），微平均 {new_rules_micro}。检验段上是 {rules_macro} 和 {rules_micro}。小模型比它{new_vs}。\n"
     "- 评论最多的「玩法内容与时间投入」，小模型查全率 {new_content_recall}，查准率 {new_content_precision}。\n"
+    "- 复核时补算：两版关键词合起来用，微平均是 {more_new_micro}，小模型是 {new_model_micro}。所以在这个游戏上，没有证据说小模型比关键词好。\n"
     "- 出报告不用改代码，只改一个配置文件。但准确率要自己抽样核对，不能照搬原来的数。")
 
 
@@ -98,7 +112,9 @@ def values(d: dict, rows: list[dict]) -> dict:
     c, ch = d["pick"], d["choice"]
     base, ver = c["model"].split("__")
     ours, sig = F.false_alarms(d, "false_alarm_per_report"), F.false_alarms(d, "two_sigma_false_alarm_per_report")
-    h = t["health"][c["model"]]
+    by_day, guard = F.false_alarms(d, "by_day/ours"), F.false_alarms(d, "two_sigma_guarded_false_alarm_per_report")
+    h, ex, exn, again = t["health"][c["model"]], t["extra"], n["extra"], d["relabel"]
+    wrong_weeks = {(r["game"], r["week"]) for r in d["real"]["alerts"]} - {(r["game"], r["week"]) for r in d["real"]["alerts"] if r["same_event"]}
     al = d["alerts"]["games"]
     weak = F.weak(d)
     few = [x for x in F.LABELS if t["gold_counts"][x] < F.MIN_GOLD]
@@ -143,6 +159,7 @@ def values(d: dict, rows: list[dict]) -> dict:
         "per_label": "；".join(f"{NAMES[k]}听{'关键词' if s == 'rules' else '模型'}的" for k, s in c["per_label"].items()),
         "health": health_row(h), "health_table": health_table(d), "made_up": h["made_up"], "quotes": h["quotes"],
         "loose": h["loose"], "all_n": f"{d['all']['n']:,}", "all_quotes": f"{d['all']['quotes']:,}", "all_made_up": d["all"]["made_up"],
+        "all_short": d["all"]["why"]["too_short"], "all_not_there": d["all"]["made_up"] - d["all"]["why"]["too_short"],
         "all_rate": pct(d["all"]["made_up_rate"], 1), "all_prompt": d["all"]["why"]["from_prompt"], "all_noresult": d["all"]["no_result"],
         "all_bad": d["all"]["bad_format"], "all_timeouts": d["all"]["timeouts"],
         "rr_n": d["rerun"]["n"], "rr_same": d["rerun"]["same_all"], "rr_ci": f"{pct(d['rerun']['same_all_ci'][0])} 到 {pct(d['rerun']['same_all_ci'][1])}",
@@ -155,6 +172,23 @@ def values(d: dict, rows: list[dict]) -> dict:
         "fmt_free": d["basics"]["format"]["bad_without_schema"], "fmt_schema": d["basics"]["format"]["bad_with_schema"],
         "fmt_n": d["basics"]["format"]["asked"], "fmt_unwrapped": d["basics"]["format"]["bad_after_unwrapping"],
         "fa": pct(ours[0], 1), "fa_lo": pct(ours[1], 1), "fa_hi": pct(ours[2], 1), "sig": pct(sig[0]), "sig_hi": pct(sig[2]),
+        "fa_day": pct(by_day[0], 1), "fa_day_hi": pct(by_day[2]), "guard": pct(guard[0]), "g20": pct(F.volume(d, 20, 0.1, "volume_guarded")),
+        "control_table": control_table(d), "n_events": len({r["event"] for k in ("alerts", "volume") for r in d["real"][k] if r["same_event"]}),
+        "n_events_share": len({r["event"] for r in d["real"]["alerts"] if r["same_event"]}),
+        "wrong_weeks": len(wrong_weeks), "wrong_share": pct(len(wrong_weeks) / sum(a.get("usable_weeks", 0) for a in al.values()), 1),
+        "wrong_ci": "{} 到 {}".format(*(pct(x) for x in stats.wilson(len(wrong_weeks), sum(a.get("usable_weeks", 0) for a in al.values())))),
+        "more_diff": f"{ex['model_vs_more_rules']['diff']:.2f}", "model_diff": f"{t['vs_rules']['model']['diff']:.2f}",
+        "fa_day_over": sum(a["by_day"]["ours"] > 0.10 for a in al.values() if "by_day" in a),
+        "more_macro": f2(ex["more_rules"]["macro_f1"]), "more_vs": verdict(ex["model_vs_more_rules"]), "more_clean": pct(ex["more_rules"]["false_alarm_on_clean"]),
+        "more_gap": f"{ex['model_vs_more_rules']['diff']:.2f}（95% 区间 {signed(ex['model_vs_more_rules']['ci'][0])} 到 {signed(ex['model_vs_more_rules']['ci'][1])}）",
+        "trained_macro": f2(ex["trained"]["macro_f1"]), "trained_cv": f2(d["trained"]["dev_cv_macro_f1"]), "more_new_micro": f2(exn["more_rules"]["micro_f1"]),
+        "big_n": ex["big_labels"]["n"], "big_rules": f2(ex["big_labels"]["rules"]), "big_model": f2(ex["big_labels"]["model"]),
+        "big_gap": f"{ex['big_labels']['diff']:.2f}（95% 区间 {signed(ex['big_labels']['ci'][0])} 到 {signed(ex['big_labels']['ci'][1])}）",
+        "week_groups": ex["by_week"]["groups"], "week_ci": f"{signed(ex['by_week']['ci'][0])} 到 {signed(ex['by_week']['ci'][1])}",
+        "again_n": again["n"], "again_same": again["same_all"], "again_share": pct(again["same_all"] / again["n"]),
+        "again_ci": f"{pct(again['same_all_ci'][0])} 到 {pct(again['same_all_ci'][1])}", "again_kappa": f2(again["kappa_pooled"]),
+        "again_rules": f2(again["against_again"]["rules"]), "again_model": f2(again["against_again"]["model"]),
+        "again_gold_rules": f2(again["against_gold"]["rules"]), "again_gold_model": f2(again["against_gold"]["model"]),
         "fa_table": md(["游戏", "能判断的周", "一份周报误报的机会：本规则", "平均值加两倍标准差", "真实数据里报警的周"],
                        [[F.GAMES[g]["name"], a["usable_weeks"], pct(a["false_alarm_per_report"], 1), pct(a["two_sigma_false_alarm_per_report"]),
                          a["real_weeks_with_alert"]] for g, a in al.items() if "reports_simulated" in a]),
@@ -213,8 +247,8 @@ def page_data(d: dict, rows: list[dict]) -> dict:
                 k: {m: s["labels"][k][m] for m in ("recall", "precision", "f1")} for k in F.LABELS}} for i, n, s in three]},
             "check": {"source": SOURCE, "cases": CASES},
             "prompts": {"head": [[h, 1 if i > 2 else 0] for i, h in enumerate(F.PROMPT_HEAD)], "rows": F.prompt_rows(d)},
-            "alarm": {"tiles": [{"v": v["fa"], "k": "本规则：一份周报出现误报的机会"}, {"v": v["sig"], "k": "常见做法（平均值加两倍标准差）的误报机会"},
-                                {"v": f"{v['n_true']} / {v['n_alerts']}", "k": "真实数据里的报警，读原文后确认说的是同一件事"}],
+            "alarm": {"tiles": [{"v": f"{v['fa']} 到 {v['fa_day']}", "k": "本规则：一份周报出现误报的机会（两种打乱办法）"}, {"v": f"{v['guard']} 到 {v['sig']}", "k": "平均值加两倍标准差的误报机会（加不加条数和倍数的要求）"},
+                                {"v": f"{v['n_true']} / {v['n_alerts']}", "k": f"真实数据里的报警，AI 助手读原文后认为确有其事（合起来是 {v['n_events_share']} 件事）"}],
                       "volume": {"per_week": sorted({r["per_week"] for r in vol}), "lines": [
                           {"name": f"平时占 {pct(b)}", "v": [round(r["found"], 3) for r in vol if r["usual_share"] == b]} for b in (0.05, 0.1, 0.2)]}},
             "text": paragraphs(v)}

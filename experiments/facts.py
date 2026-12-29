@@ -51,7 +51,7 @@ def examples(rows: list[dict], para: dict) -> list[dict]:
 
 def load() -> dict:
     names = {"dev": "eval_dev", "test": "eval_test", "new": "eval_newgame", "choice": "choice_dev", "agree": "agreement",
-             "alerts": "alerts", "basics": "llm_basics", "mut": "mutation", "all": "health_all", "rerun": "rerun_check"}
+             "alerts": "alerts", "basics": "llm_basics", "mut": "mutation", "all": "health_all", "rerun": "rerun_check", "relabel": "relabel60", "trained": "trained"}
     out = {k: load_json(RESULTS / f"{v}.json") for k, v in names.items()}
     out["pick"], out["pull"] = load_json(DATA / "choices.json"), load_json(DATA / "pull_summary.json")
     out["real"] = load_json(DATA / "alert_review.json")
@@ -103,7 +103,7 @@ def prompt_rows(d: dict) -> list[list[str]]:
     return rows
 
 
-PROMPT_HEAD = ["版本", "改了什么", "为什么", "宏平均 F1", "微平均 F1", "没问题的被打标签", "找不到原话的依据", "每条用时"]
+PROMPT_HEAD = ["版本", "改了什么", "为什么", "宏平均 F1", "微平均 F1", "没问题的被打标签", "没过关的依据", "每条用时"]
 
 
 def in_gap(start: str, end: str, gaps: list) -> bool:
@@ -132,16 +132,16 @@ def weeks_for_page(rows: list[dict], cfg: dict, pull: dict) -> list[dict]:
     return out
 
 
-def volume(d: dict, per_week: int, base: float) -> float:
-    return next(r["found"] for r in d["alerts"]["volume"] if r["per_week"] == per_week and r["usual_share"] == base)
+def volume(d: dict, per_week: int, base: float, which: str = "volume") -> float:
+    return next(r["found"] for r in d["alerts"][which] if r["per_week"] == per_week and r["usual_share"] == base)
 
 
 def false_alarms(d: dict, key: str) -> tuple[float, float, float]:
-    """各游戏的误报率：按模拟份数加权的平均、最低、最高。"""
+    """各游戏的误报率：按模拟份数加权的平均、最低、最高。key 写成 by_day/ours 这样，就取「整天打乱」那一组。"""
     g = [v for v in d["alerts"]["games"].values() if "reports_simulated" in v]
     n = sum(v["reports_simulated"] for v in g)
-    vals = [v[key] for v in g]
-    return sum(v[key] * v["reports_simulated"] for v in g) / n, min(vals), max(vals)
+    vals = [v["by_day"][key.split("/")[1]] if "/" in key else v[key] for v in g]
+    return sum(x * v["reports_simulated"] for x, v in zip(vals, g)) / n, min(vals), max(vals)
 
 
 CFG = alerts.DEFAULT
