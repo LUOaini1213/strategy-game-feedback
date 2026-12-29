@@ -23,12 +23,15 @@ def check(quote: str, source: str) -> str:
 def why_not(quote: str, source: str, prompt: str = "") -> str:
     """没过关的依据，再分清是怎么回事。分类只用来统计，不改变「没过关」的结论。
 
+    too_short：只抄了一个字。字可能真在评论里，但说明不了什么，不算依据；
     spliced：用省略号把几段原话拼在一起，每一段都是真的；
     script：只是把繁体写成简体，或者反过来；
     from_prompt：评论里没有，是从提示词的例子或标签定义里抄来的；
     reworded：大部分字对得上，但改了、漏了或换了次序；
     absent：原文和提示词里都没有。
     """
+    if len(squeeze(quote or "")) < MIN_CHARS:
+        return "too_short"
     parts = [p for p in re.split(r"\.{2,}|…+", quote or "") if squeeze(p)]
     src = squeeze(source)
     if len(parts) > 1 and all(squeeze(p) in src for p in parts):
