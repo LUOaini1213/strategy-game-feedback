@@ -1,6 +1,6 @@
 {
- "planted": 55,
- "caught": 55,
+ "planted": 58,
+ "caught": 58,
  "rows": [
   {
    "file": "fetch.py",
@@ -174,13 +174,13 @@
    "file": "alerts.py",
    "bug": "前几周没取全也报总数",
    "caught": true,
-   "by": "FAILED tests/test_stats_alerts_weekly.py::test_volume_alert_for_games_with_few_reviews"
+   "by": "FAILED tests/test_repository.py::test_documents_match_the_results - Assertion..."
   },
   {
    "file": "alerts.py",
    "bug": "总数没变多也报",
    "caught": true,
-   "by": "FAILED tests/test_stats_alerts_weekly.py::test_volume_alert_for_games_with_few_reviews"
+   "by": "FAILED tests/test_repository.py::test_documents_match_the_results - Assertion..."
   },
   {
    "file": "weekly.py",
@@ -192,7 +192,7 @@
    "file": "weekly.py",
    "bug": "中间缺页也当作取全了",
    "caught": true,
-   "by": "FAILED tests/test_stats_alerts_weekly.py::test_history_must_reach_back_and_have_no_holes"
+   "by": "FAILED tests/test_repository.py::test_documents_match_the_results - Assertion..."
   },
   {
    "file": "alerts.py",
@@ -210,7 +210,7 @@
    "file": "weekly.py",
    "bug": "多看了一周",
    "caught": true,
-   "by": "FAILED tests/test_stats_alerts_weekly.py::test_summary_counts_shares_and_baseline"
+   "by": "FAILED tests/test_repository.py::test_documents_match_the_results - Assertion..."
   },
   {
    "file": "weekly.py",
@@ -228,7 +228,7 @@
    "file": "weekly.py",
    "bug": "低分只算一星",
    "caught": true,
-   "by": "FAILED tests/test_stats_alerts_weekly.py::test_summary_counts_shares_and_baseline"
+   "by": "FAILED tests/test_repository.py::test_documents_match_the_results - Assertion..."
   },
   {
    "file": "report.py",
@@ -247,6 +247,24 @@
    "bug": "下次运行不换网址写法",
    "caught": true,
    "by": "FAILED tests/test_fetch.py::test_next_run_starts_with_another_address_form - ..."
+  },
+  {
+   "file": "fetch.py",
+   "bug": "更新时没接上的一段没有记下来",
+   "caught": true,
+   "by": "FAILED tests/test_weekly_refresh.py::test_refresh_that_does_not_reach_the_old_reviews_is_recorded_until_it_doe"
+  },
+  {
+   "file": "fetch.py",
+   "bug": "每周更新后忘了以前的缺口",
+   "caught": true,
+   "by": "FAILED tests/test_weekly_refresh.py::test_old_holes_are_not_forgotten_by_a_refresh"
+  },
+  {
+   "file": "fetch_reviews.py",
+   "bug": "接上了还一直往前取",
+   "caught": true,
+   "by": "FAILED tests/test_weekly_refresh.py::test_first_run_then_a_refresh_that_joins_up_stops_early"
   },
   {
    "file": "evidence.py",
