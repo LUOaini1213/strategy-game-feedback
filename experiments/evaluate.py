@@ -8,7 +8,7 @@ import sys
 import numpy as np
 from common import DATA, RESULTS, SKILL, load_json, save_json, store
 
-from gfw import classify, llm, stats
+from gfw import classify, llm, stats, weekly
 
 LABELS = list(llm.load_labels(SKILL / "config"))
 CHOICE = DATA / "choices.json"
@@ -70,6 +70,32 @@ def diff(keys, g, a, b) -> dict:
     return {"diff": f(np.arange(len(keys))), "ci": stats.boot(f, len(keys))}
 
 
+def extra_checks(split: str, keys, g, chosen: dict, m: dict) -> dict:
+    """复核时补的几样，都是检验段打开以后才算的，只用来看结论稳不稳，没有拿来改选择。
+
+    more_rules：两版关键词合起来用（任一版命中就算）；trained：拿调试段训练的小分类器；
+    by_week：同一个游戏同一周的评论绑在一起重抽样；big_labels：只看标准答案不少于 10 条的类。
+    """
+    v1, v2 = rules("v1"), rules("v2")
+    both = {k: v1[k] | v2[k] for k in keys}
+    trained = {d["key"]: split_labels(d["labels"]) for d in read_csv(DATA / "trained.csv")}
+    when = {d["key"]: (d["game"], weekly.monday(d["date"])) for d in read_csv(DATA / "sample.csv")}
+    G, A, B = matrix(keys, g), matrix(keys, chosen), matrix(keys, m)
+    groups = ["{} {}".format(*when[k]) for k in keys]
+    f = lambda i: stats.macro_f1(G[i], B[i]) - stats.macro_f1(G[i], A[i])       # noqa: E731
+    out = {"more_rules": {k: score(keys, g, both)[k] for k in ("macro_f1", "micro_f1", "false_alarm_on_clean")},
+           "model_vs_more_rules": diff(keys, g, both, m),
+           "trained": {k: score(keys, g, trained)[k] for k in ("macro_f1", "micro_f1", "false_alarm_on_clean")},
+           "model_vs_trained": diff(keys, g, trained, m),
+           "by_week": {"groups": len(set(groups)), "diff": f(np.arange(len(keys))), "ci": stats.boot_groups(f, groups)}}
+    big = [j for j in range(len(LABELS)) if G[:, j].sum() >= 10]
+    if len(big) > 1:
+        h = lambda i: stats.macro_f1(G[i][:, big], B[i][:, big]) - stats.macro_f1(G[i][:, big], A[i][:, big])     # noqa: E731
+        out["big_labels"] = {"n": len(big), "rules": stats.macro_f1(G[:, big], A[:, big]), "model": stats.macro_f1(G[:, big], B[:, big]),
+                             "diff": h(np.arange(len(keys))), "ci": stats.boot(h, len(keys))}
+    return out
+
+
 def pick_per_label(keys, g, r, m) -> dict[str, str]:
     G, R, M = matrix(keys, g), matrix(keys, r), matrix(keys, m)
     f = lambda P, j: stats.prf(G[:, j], P[:, j])["f1"] or 0.0                   # noqa: E731
@@ -91,7 +117,7 @@ def model_health(split: str, name: str) -> dict:
     sec = np.array([r["seconds"] for r in rows])
     return {"n": len(rows), "quotes": len(q1), "exact": sum(q["check"] == "exact" for q in q1),
             "loose": sum(q["check"] == "loose" for q in q1), "made_up": made,
-            "why": {w: sum(q.get("why") == w for q in q1) for w in ("spliced", "script", "reworded", "from_prompt", "absent")},
+            "why": {w: sum(q.get("why") == w for q in q1) for w in ("too_short", "spliced", "script", "reworded", "from_prompt", "absent")},
             "made_up_rate": made / len(q1) if q1 else None, "made_up_ci": stats.wilson(made, len(q1)),
             "reviews_with_made_up": len(asked), "asked_again": len(asked),
             "labels_lost_after_check": sum(len(set(r["first"] or []) - set(r["final"])) for r in rows),
@@ -135,6 +161,7 @@ def main():
                     out["other_ways_afterwards"] = {w: score(keys, g, combine(w, r, m, keys, choice["per_label"]))["macro_f1"]
                                                     for w in ("fallback", "union", "both", "per_label")}
                     out["rules_v1_afterwards"] = score(keys, g, rules("v1"))["macro_f1"]
+                    out["extra"] = extra_checks(split, keys, g, r, m)
                 h = combine(choice["hybrid"], r, m, keys, choice["per_label"])
                 out["vs_rules"] = {"model": diff(keys, g, r, m), "hybrid": diff(keys, g, r, h)}
                 if split == "test":

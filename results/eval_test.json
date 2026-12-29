@@ -412,6 +412,7 @@
    "loose": 29,
    "made_up": 5,
    "why": {
+    "too_short": 0,
     "spliced": 0,
     "script": 0,
     "reworded": 3,
@@ -442,6 +443,50 @@
   "per_label": 0.5894555898
  },
  "rules_v1_afterwards": 0.5691517273,
+ "extra": {
+  "more_rules": {
+   "macro_f1": 0.6425638319,
+   "micro_f1": 0.6770833333,
+   "false_alarm_on_clean": 0.1935483871
+  },
+  "model_vs_more_rules": {
+   "diff": 0.1554350671,
+   "ci": [
+    0.0479430148,
+    0.261378319
+   ]
+  },
+  "trained": {
+   "macro_f1": 0.2248495572,
+   "micro_f1": 0.4373673036,
+   "false_alarm_on_clean": 0.3010752688
+  },
+  "model_vs_trained": {
+   "diff": 0.5731493418,
+   "ci": [
+    0.4785036442,
+    0.6392747141
+   ]
+  },
+  "by_week": {
+   "groups": 136,
+   "diff": 0.2197366487,
+   "ci": [
+    0.1416130482,
+    0.2985921402
+   ]
+  },
+  "big_labels": {
+   "n": 6,
+   "rules": 0.6883375167,
+   "model": 0.8391018064,
+   "diff": 0.1507642897,
+   "ci": [
+    0.0760039719,
+    0.2295112347
+   ]
+  }
+ },
  "vs_rules": {
   "model": {
    "diff": 0.2197366487,

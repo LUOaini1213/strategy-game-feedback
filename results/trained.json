@@ -1,0 +1,8 @@
+{
+ "trained_on": 162,
+ "folds": 5,
+ "strength": 3.0,
+ "cut": -0.6,
+ "dev_cv_macro_f1": 0.3217145493,
+ "dev_cv_micro_f1": 0.5144694534
+}

@@ -5,8 +5,9 @@
  "loose": 424,
  "made_up": 48,
  "why": {
+  "too_short": 5,
   "spliced": 8,
-  "script": 5,
+  "script": 0,
   "reworded": 26,
   "from_prompt": 7,
   "absent": 2

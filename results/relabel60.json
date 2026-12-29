@@ -1,0 +1,74 @@
+{
+ "who": "另一个 AI 助手会话，只看原文和标签定义",
+ "n": 60,
+ "same_all": 56,
+ "same_all_ci": [
+  0.8407464259,
+  0.9737713015
+ ],
+ "kappa_pooled": 0.9519138296,
+ "labels": {
+  "pay_balance": {
+   "again": 25,
+   "gold": 26
+  },
+  "stability": {
+   "again": 5,
+   "gold": 5
+  },
+  "account": {
+   "again": 1,
+   "gold": 1
+  },
+  "purchase": {
+   "again": 1,
+   "gold": 1
+  },
+  "support": {
+   "again": 3,
+   "gold": 3
+  },
+  "matchmaking": {
+   "again": 4,
+   "gold": 4
+  },
+  "content": {
+   "again": 12,
+   "gold": 10
+  },
+  "onboarding_ui": {
+   "again": 2,
+   "gold": 2
+  },
+  "translation": {
+   "again": 2,
+   "gold": 3
+  },
+  "cheating_env": {
+   "again": 2,
+   "gold": 3
+  }
+ },
+ "against_again": {
+  "rules": 0.5481497071,
+  "model": 0.8541699605,
+  "gap": {
+   "diff": 0.3060202534,
+   "ci": [
+    0.0853597196,
+    0.4383439724
+   ]
+  }
+ },
+ "against_gold": {
+  "rules": 0.5141958042,
+  "model": 0.8073716759,
+  "gap": {
+   "diff": 0.2931758717,
+   "ci": [
+    0.0727639807,
+    0.4135556708
+   ]
+  }
+ }
+}

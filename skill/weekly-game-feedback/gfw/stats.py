@@ -74,3 +74,12 @@ def boot(fn, n: int, reps: int = 2000, seed: int = 20261229) -> tuple[float, flo
     rng = np.random.default_rng(seed)
     vals = [fn(rng.integers(0, n, n)) for _ in range(reps)]
     return tuple(float(x) for x in np.percentile(vals, [2.5, 97.5]))
+
+
+def boot_groups(fn, groups, reps: int = 2000, seed: int = 20261229) -> tuple[float, float]:
+    """按组重抽样：同一周的评论常在说同一件事，不能当成互不相干的，所以一抽就抽一整组。groups 是每条评论属于哪一组。"""
+    groups = np.asarray(groups)
+    parts = [np.flatnonzero(groups == g) for g in np.unique(groups)]
+    rng = np.random.default_rng(seed)
+    vals = [fn(np.concatenate([parts[i] for i in rng.integers(0, len(parts), len(parts))])) for _ in range(reps)]
+    return tuple(float(x) for x in np.percentile(vals, [2.5, 97.5]))

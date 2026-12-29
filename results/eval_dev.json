@@ -1382,6 +1382,7 @@
    "loose": 5,
    "made_up": 8,
    "why": {
+    "too_short": 0,
     "spliced": 0,
     "script": 1,
     "reworded": 6,
@@ -1411,6 +1412,7 @@
    "loose": 8,
    "made_up": 4,
    "why": {
+    "too_short": 0,
     "spliced": 0,
     "script": 1,
     "reworded": 2,
@@ -1440,6 +1442,7 @@
    "loose": 5,
    "made_up": 12,
    "why": {
+    "too_short": 0,
     "spliced": 0,
     "script": 0,
     "reworded": 2,
@@ -1469,6 +1472,7 @@
    "loose": 25,
    "made_up": 5,
    "why": {
+    "too_short": 0,
     "spliced": 4,
     "script": 0,
     "reworded": 1,
@@ -1498,6 +1502,7 @@
    "loose": 23,
    "made_up": 5,
    "why": {
+    "too_short": 0,
     "spliced": 5,
     "script": 0,
     "reworded": 0,
@@ -1527,6 +1532,7 @@
    "loose": 17,
    "made_up": 3,
    "why": {
+    "too_short": 0,
     "spliced": 2,
     "script": 0,
     "reworded": 1,
@@ -1556,8 +1562,9 @@
    "loose": 29,
    "made_up": 5,
    "why": {
+    "too_short": 3,
     "spliced": 1,
-    "script": 3,
+    "script": 0,
     "reworded": 0,
     "from_prompt": 1,
     "absent": 0

@@ -7,7 +7,7 @@ import sys
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
-STEPS = ("compile_gold.py", "choose.py", "evaluate.py", "alert_study.py", "recheck.py", "build_docs.py")
+STEPS = ("compile_gold.py", "choose.py", "evaluate.py", "relabel_check.py", "alert_study.py", "recheck.py", "build_docs.py")
 
 
 def main():

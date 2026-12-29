@@ -25,14 +25,18 @@ def compare(old: dict[str, set], new: dict[str, set]) -> dict:
             "only_first": sum(len(old[k] - new[k]) for k in new), "only_again": sum(len(new[k] - old[k]) for k in new)}
 
 
+def pick_later(rows: list[dict], start: int = FAST_FROM, n: int = N) -> list[str]:
+    """只从后面的设置做的那些评论里随机抽。"""
+    return random.Random(SEED).sample(sorted(r["key"] for r in rows[start:]), n)
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--minutes", type=float, default=9.0)
     a = ap.parse_args()
     name = load_json(DATA / "choices.json")["model"]
     rows = store.read_jsonl(LOCAL / "llm" / "all" / f"{name}.jsonl")
-    later = [r["key"] for r in rows[FAST_FROM:]]
-    pick = random.Random(SEED).sample(sorted(later), N)
+    later, pick = rows[FAST_FROM:], pick_later(rows)
     path = LOCAL / "llm" / "rerun" / f"{name}.jsonl"
     done = {r["key"] for r in store.read_jsonl(path)}
     reviews, labels = raw_reviews(), llm.load_labels(SKILL / "config")
